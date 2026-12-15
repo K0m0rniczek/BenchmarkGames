@@ -1,5 +1,4 @@
 <app-nawigacja />
-
 <main class="podstrona">
   <header class="naglowek-podstrony">
     <p class="nadtytul">CODZIENNA SERIA / BENCHMARKGAMES</p>
@@ -12,9 +11,10 @@
     <section class="panel-glowny podsumowanie">
       <span class="znacznik">SERIA UKOŃCZONA</span>
       <h2>Wszystkie wyzwania za Tobą!</h2>
-      <p>Ukończyłeś dzisiejszy zestaw. Wróć jutro po nową serię.</p>
+      <p>{{ trybTestera() ? 'To była powtórka w trybie testera.' : 'Ukończyłeś dzisiejszy zestaw. Wróć jutro po nową serię.' }}</p>
       <div class="pasek-postepu"><span [style.width.%]="100"></span></div>
       <strong>100% ukończenia</strong>
+      <button class="przycisk-dalej" type="button" (click)="powtorzJakoTester()">↻ Powtórz wyzwanie (tryb testera)</button>
     </section>
   } @else if (aktywny(); as gra) {
     <div class="uklad-wyzwania">
@@ -33,29 +33,22 @@
         </ol>
         <div class="postep-opis"><span>Postęp serii</span><strong>{{ liczbaUkonczonych() }}/{{ etapy().length }}</strong></div>
         <div class="pasek-postepu" role="progressbar" [attr.aria-valuenow]="postep()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="postep()"></span></div>
+        @if (trybTestera()) { <p class="tryb-testera">TRYB TESTERA — POWTÓRKA</p> }
       </aside>
-
       <section class="panel-glowny">
         <div class="panel-meta"><span>WYZWANIE {{ (indeks() + 1).toString().padStart(2, '0') }}</span><span>{{ gra.nazwa }}</span></div>
         <span class="znacznik">SPECJALNA ZASADA ODKRYTA</span>
         <h2>{{ gra.nazwa }}</h2>
         <p class="quirk">{{ gra.quirk }}</p>
         <p class="opis">{{ gra.opis }}</p>
-
         @if (gra.slug === 'czas-reakcji') {
           <div class="reakcja">
             <div class="reakcja-info"><span>CEL</span><strong>3,00 s</strong><small>tolerancja ±100 ms · 3 próby</small></div>
-            @if (stan() === 'czekaj') {
-              <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">CZEKAJ NA ZIELONE...</button>
-            } @else if (stan() === 'gotowy') {
-              <button class="pole-reakcji gotowy" type="button" (click)="kliknijPole()">KLIKNIJ TERAZ!</button>
-            } @else if (stan() === 'falstart') {
-              <div class="pole-reakcji falstart">ZA WCZEŚNIE!</div>
-            } @else if (stan() === 'wynik') {
-              <div class="pole-reakcji wynik">RÓŻNICA: {{ najlepszaRoznica() }} ms</div>
-            } @else {
-              <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?' }}</button>
-            }
+            @if (stan() === 'czekaj') { <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">CZEKAJ NA ZIELONE...</button> }
+            @else if (stan() === 'gotowy') { <button class="pole-reakcji gotowy" type="button" (click)="kliknijPole()">KLIKNIJ TERAZ!</button> }
+            @else if (stan() === 'falstart') { <div class="pole-reakcji falstart">ZA WCZEŚNIE!</div> }
+            @else if (stan() === 'wynik') { <div class="pole-reakcji wynik">RÓŻNICA: {{ najlepszaRoznica() }} ms</div> }
+            @else { <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?' }}</button> }
             <p class="komunikat">{{ komunikat() || 'Kliknij, aby rozpocząć odliczanie. Nie klikaj, zanim pole zmieni kolor.' }}</p>
             <div class="proby">PRÓBY: <strong>{{ proby() }}/3</strong></div>
             @if (stan() === 'wynik' || stan() === 'falstart') {
@@ -64,13 +57,11 @@
           </div>
         } @else {
           <div class="placeholder">
-            <span class="placeholder-ikona">✳</span>
-            <strong>[Minigierka jest w trakcie pracy]</strong>
+            <span class="placeholder-ikona">✳</span><strong>[Minigierka jest w trakcie pracy]</strong>
             <p>Ta minigierka zostanie podłączona do Wyzwania dnia w kolejnej aktualizacji.</p>
             <button class="przycisk-dalej" type="button" (click)="pominWersjeRobocza()">Pomiń na czas prac →</button>
           </div>
         }
-
         @if (gra.ukonczona && !zakonczone()) {
           <div class="ukonczone-info">To wyzwanie zostało zaliczone.</div>
           <button class="przycisk-dalej" type="button" (click)="przejdzDalej()">Następne wyzwanie →</button>
@@ -78,6 +69,5 @@
       </section>
     </div>
   }
-
   <p class="uwaga">Dzisiejszy zestaw i kolejność są takie same dla wszystkich. Postęp zapisuje się lokalnie w tej przeglądarce.</p>
 </main>
