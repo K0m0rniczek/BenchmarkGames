@@ -6,6 +6,12 @@
     </a>
 
     <nav aria-label="Główna nawigacja">
+      <button type="button" class="przelacznik-motywu" role="switch"
+        [attr.aria-checked]="motyw.ciemny()" [attr.aria-label]="motyw.ciemny() ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'"
+        (click)="przelaczMotyw()">
+        <span class="ikona-motywu" aria-hidden="true">{{ motyw.ciemny() ? '☾' : '☀' }}</span>
+        <span class="tekst-motywu">{{ motyw.ciemny() ? 'Ciemny' : 'Jasny' }}</span>
+      </button>
       <a routerLink="/gry" routerLinkActive="aktywny">Gry</a>
       <a routerLink="/statystyki" routerLinkActive="aktywny">Statystyki</a>
       <a routerLink="/wyzwanie" routerLinkActive="aktywny">Wyzwanie dnia</a>

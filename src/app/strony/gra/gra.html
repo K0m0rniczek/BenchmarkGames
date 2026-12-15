@@ -9,7 +9,8 @@
         <h1>Szybkość pisania</h1>
         <p>Przepisz tekst możliwie szybko i dokładnie. Pomiar rozpocznie się po wpisaniu pierwszego znaku.</p>
       </header>
-      <div class="tekst-do-przepisania" aria-label="Tekst do przepisania">
+      <div class="tekst-do-przepisania" aria-label="Tekst do przepisania" (copy)="zablokujWklejenie($event)" (cut)="zablokujWklejenie($event)"
+        (contextmenu)="zablokujMenu($event)">
         @for (litera of literyTekstu(); track $index; let i = $index) {
           <span [class.poprawna]="wpisanyTekst().length > i && wpisanyTekst()[i] === litera"
                 [class.bledna]="wpisanyTekst().length > i && wpisanyTekst()[i] !== litera">{{ litera === ' ' ? ' ' : litera }}</span>
@@ -19,6 +20,7 @@
         <label class="etykieta-pisania" for="pole-pisania">WPISZ TEKST PONIŻEJ</label>
         <textarea id="pole-pisania" class="pole-pisania" rows="4" [value]="wpisanyTekst()"
           [attr.maxlength]="tekst().length" (input)="aktualizujPisanie($event)"
+          (paste)="zablokujWklejenie($event)" (drop)="zablokujUpuszczenie($event)"
           placeholder="Zacznij tutaj..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
         <div class="postep-pisania"><span>{{ wpisanyTekst().length }} / {{ tekst().length }} znaków</span><span>{{ dokladnosc() }}% dokładności</span></div>
       } @else {
@@ -31,6 +33,47 @@
         <button type="button" class="przycisk" (click)="nowaProbaPisania()">Następny tekst ↻</button>
       }
       <div class="instrukcja"><span>Tempo: słowa na minutę</span><span>Wynik zależy też od dokładności</span></div>
+    </section>
+  } @else if (czyTrenerCelnosci()) {
+    <section class="obszar-gry celnosc">
+      <header class="naglowek-gry">
+        <p class="nadtytul">TEST PRECYZJI / 03</p>
+        <h1>Trener celności</h1>
+        <p>Traf 30 celów możliwie szybko. Kliknięcie poza celem zwiększa liczbę pudel.</p>
+      </header>
+
+      @if (stanCelnosci() === 'start') {
+        <button type="button" class="plansza-celnosci start-celnosci" (click)="rozpocznijTrenerCelnosci()">
+          <span>30 CELÓW</span><strong>Rozpocznij trening</strong>
+        </button>
+      } @else if (stanCelnosci() === 'gra') {
+        <div class="plansza-celnosci plansza-aktywna" (click)="kliknijPlanszeCelnosci()"
+          role="application" [attr.aria-label]="'Plansza celu. Trafienia: ' + trafienia() + ' z 30'">
+          <div class="pasek-celnosci">
+            <span>Trafienia: <strong>{{ trafienia() }}/30</strong></span>
+            <span>Pudla: <strong>{{ pudla() }}</strong></span>
+            <span>Czas: <strong>{{ (czasCelnosci() / 1000).toFixed(1) }} s</strong></span>
+          </div>
+          <button type="button" class="cel"
+            [style.left.%]="celX()" [style.top.%]="celY()"
+            [style.width.px]="rozmiarCelu()" [style.height.px]="rozmiarCelu()"
+            (click)="kliknijCel($event)" [attr.aria-label]="'Cel nr ' + (trafienia() + 1)">⌖</button>
+        </div>
+      } @else {
+        <div class="wynik-celnosci">
+          <p class="nadtytul">TRENING UKOŃCZONY</p>
+          <strong class="czas-celnosci">{{ (wynikCelnosci()! / 1000).toFixed(2) }} s</strong>
+          <div class="wyniki-celnosci">
+            <div><strong>{{ trafienia() }}</strong><span>Trafienia</span></div>
+            <div><strong>{{ dokladnoscCelnosci() }}%</strong><span>Dokładność</span></div>
+            <div><strong>{{ pudla() }}</strong><span>Pudla</span></div>
+            <div><strong>{{ sredniaMiedzyKlikami() }} ms</strong><span>Śr. czas między klikami</span></div>
+          </div>
+          <button type="button" class="przycisk" (click)="rozpocznijTrenerCelnosci()">Trenuj ponownie</button>
+          <a class="link-statystyki" routerLink="/statystyki">Zobacz statystyki →</a>
+        </div>
+      }
+      <div class="instrukcja"><span>30 losowych celów</span><span>Cele stopniowo maleją</span><span>Minimalizuj pudła</span></div>
     </section>
   } @else if (czyCzasReakcji()) {
     <section class="obszar-gry">
@@ -67,8 +110,8 @@
   } @else {
     <section class="obszar-gry niedostepna">
       <p class="nadtytul">BENCHMARKGAMES / TEST</p><div class="symbol">✦</div><h1>{{ nazwa() }}</h1><p>{{ opis() }}</p>
-      <div class="separator"></div><strong>TA MINIGRA JEST W PRZYGOTOWANIU</strong>
-      <p class="informacja">Na ten moment działają test czasu reakcji i szybkości pisania. Pozostałe gry będą dodawane osobno.</p>
+      <div class="separator"></div><strong>MINIGRA NIE JEST JESZCZE URUCHOMIONA</strong>
+      <p class="informacja">Ta pozycja znajduje się w przygotowaniu. Dostępne gry możesz znaleźć w katalogu.</p>
       <a routerLink="/gry" class="przycisk">Wróć do katalogu gier</a>
     </section>
   }

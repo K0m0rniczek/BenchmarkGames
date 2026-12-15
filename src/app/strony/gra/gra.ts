@@ -6,6 +6,7 @@ import { WynikiService } from '../../uslugi/wyniki.service';
 import { ReakcjaService } from '../../uslugi/reakcja.service';
 
 type StanReakcji = 'start' | 'czekanie' | 'teraz' | 'zaWczesnie' | 'wynik';
+type StanCelnosci = 'start' | 'gra' | 'wynik';
 const TEKSTY = [
   'Szybkość to nie wszystko, liczy się również dokładność i spokojny rytm.',
   'Każda kolejna próba pomaga poprawić tempo pisania oraz kontrolę nad klawiaturą.',
@@ -27,6 +28,7 @@ export class Gra implements OnInit, OnDestroy {
   readonly slug = signal('');
   readonly czyCzasReakcji = signal(false);
   readonly czySzybkoscPisania = signal(false);
+  readonly czyTrenerCelnosci = signal(false);
   readonly stan = signal<StanReakcji>('start');
   readonly ostatniCzas = signal<number | null>(null);
   readonly tekst = signal(TEKSTY[0]);
@@ -37,6 +39,19 @@ export class Gra implements OnInit, OnDestroy {
   readonly czasyProb = signal<number[]>([]);
   readonly dzwiekWlaczone = this.reakcjaService.dzwiekWlaczone;
   readonly medianaCzasu = computed(() => this.mediana(this.czasyProb()));
+  readonly stanCelnosci = signal<StanCelnosci>('start');
+  readonly celX = signal(50);
+  readonly celY = signal(50);
+  readonly rozmiarCelu = signal(64);
+  readonly trafienia = signal(0);
+  readonly pudla = signal(0);
+  readonly czasCelnosci = signal(0);
+  readonly wynikCelnosci = signal<number | null>(null);
+  readonly sredniaMiedzyKlikami = signal<number | null>(null);
+  readonly dokladnoscCelnosci = computed(() => {
+    const razem = this.trafienia() + this.pudla();
+    return razem ? Math.round(this.trafienia() / razem * 100) : 100;
+  });
   readonly literyTekstu = computed(() => Array.from(this.tekst()));
   readonly poprawneZnaki = computed(() => Array.from(this.wpisanyTekst()).filter((znak, i) => znak === this.literyTekstu()[i]).length);
   readonly bledyPisania = computed(() => Array.from(this.wpisanyTekst()).filter((znak, i) => znak !== this.literyTekstu()[i]).length);
@@ -49,6 +64,10 @@ export class Gra implements OnInit, OnDestroy {
   });
 
   private momentStartu = 0;
+  private startCelnosci = 0;
+  private ostatniKlikCelu = 0;
+  private przerwyMiedzyKlikami: number[] = [];
+  private timerCelnosci: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
@@ -57,9 +76,62 @@ export class Gra implements OnInit, OnDestroy {
     this.slug.set(slug); this.nazwa.set(gra.nazwa); this.opis.set(gra.opis);
     this.czyCzasReakcji.set(gra.slug === 'czas-reakcji');
     this.czySzybkoscPisania.set(gra.slug === 'szybkosc-pisania');
+    this.czyTrenerCelnosci.set(gra.slug === 'trener-celnosci');
   }
 
-  ngOnDestroy(): void { this.reakcjaService.anuluj(); }
+  ngOnDestroy(): void {
+    this.reakcjaService.anuluj();
+    if (this.timerCelnosci !== null) clearInterval(this.timerCelnosci);
+  }
+
+  rozpocznijTrenerCelnosci(): void {
+    if (this.timerCelnosci !== null) clearInterval(this.timerCelnosci);
+    this.trafienia.set(0); this.pudla.set(0); this.czasCelnosci.set(0);
+    this.wynikCelnosci.set(null); this.sredniaMiedzyKlikami.set(null); this.rozmiarCelu.set(64);
+    this.przerwyMiedzyKlikami = [];
+    this.startCelnosci = performance.now();
+    this.ostatniKlikCelu = this.startCelnosci;
+    this.stanCelnosci.set('gra');
+    this.przesunCel();
+    this.timerCelnosci = setInterval(() => {
+      this.czasCelnosci.set(Math.round(performance.now() - this.startCelnosci));
+    }, 50);
+  }
+
+  kliknijCel(event: Event): void {
+    event.stopPropagation();
+    if (this.stanCelnosci() !== 'gra') return;
+    const teraz = performance.now();
+    if (this.trafienia() > 0) this.przerwyMiedzyKlikami.push(teraz - this.ostatniKlikCelu);
+    this.ostatniKlikCelu = teraz;
+    const noweTrafienia = this.trafienia() + 1;
+    this.trafienia.set(noweTrafienia);
+    if (noweTrafienia >= 30) {
+      const wynik = Math.round(performance.now() - this.startCelnosci);
+      if (this.timerCelnosci !== null) clearInterval(this.timerCelnosci);
+      this.timerCelnosci = null;
+      this.czasCelnosci.set(wynik); this.wynikCelnosci.set(wynik);
+      const srednia = this.przerwyMiedzyKlikami.length
+        ? Math.round(this.przerwyMiedzyKlikami.reduce((suma, przerwa) => suma + przerwa, 0) / this.przerwyMiedzyKlikami.length)
+        : 0;
+      this.sredniaMiedzyKlikami.set(srednia);
+      this.stanCelnosci.set('wynik');
+      this.wynikiService.dodajWynikCelnosci(wynik, noweTrafienia, this.pudla(), srednia);
+      return;
+    }
+    this.rozmiarCelu.set(Math.max(28, 64 - noweTrafienia * 1.2));
+    this.przesunCel();
+  }
+
+  kliknijPlanszeCelnosci(): void {
+    if (this.stanCelnosci() === 'gra') this.pudla.update(pudla => pudla + 1);
+  }
+
+  private przesunCel(): void {
+    const margines = 9;
+    this.celX.set(margines + Math.random() * (100 - margines * 2));
+    this.celY.set(margines + Math.random() * (100 - margines * 2));
+  }
 
   kliknijPlansze(): void {
     const stan = this.stan();
@@ -102,7 +174,22 @@ export class Gra implements OnInit, OnDestroy {
       const start = this.startPisania() ?? performance.now();
       this.czasPisania.set(Math.max(1, Math.round(performance.now() - start)));
       this.zakonczonePisanie.set(true);
+      const czas = this.czasPisania()!;
+      const wpm = Math.round((this.poprawneZnaki() / 5) / (czas / 60000));
+      this.wynikiService.dodajWynikPisania(wpm, this.dokladnosc(), this.bledyPisania(), czas);
     }
+  }
+
+  zablokujWklejenie(event: ClipboardEvent): void {
+    event.preventDefault();
+  }
+
+  zablokujUpuszczenie(event: DragEvent): void {
+    event.preventDefault();
+  }
+
+  zablokujMenu(event: Event): void {
+    event.preventDefault();
   }
 
   nowaProbaPisania(): void {

@@ -8,13 +8,13 @@ type GraDnia = { slug: string; nazwa: string; quirk: string; opis: string; ukonc
 type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
 const GRY: Omit<GraDnia, 'ukonczona'>[] = [
   { slug: 'czas-reakcji', nazwa: 'Czas reakcji', quirk: 'Wykonaj 3 próby i zareaguj jak najszybciej po zielonym sygnale.', opis: 'Kliknij przycisk, poczekaj na zielony sygnał i kliknij ponownie możliwie szybko.' },
-  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 celów, a każdy kolejny będzie mniejszy.', opis: 'Specjalna wersja Trenera celności jest jeszcze przygotowywana.' },
-  { slug: 'pamiec-kwadraty', nazwa: 'Pamięć: kwadraty', quirk: 'Zapamiętaj układ po krótkim podglądzie.', opis: 'Specjalna wersja Pamięci kwadratów jest jeszcze przygotowywana.' },
-  { slug: 'pamiec-liczb', nazwa: 'Pamięć liczb', quirk: 'Zapamiętaj ciąg cyfr bez ponownego podglądu.', opis: 'Specjalna wersja Pamięci liczb jest jeszcze przygotowywana.' },
-  { slug: 'test-stroopa', nazwa: 'Test Stroopa', quirk: 'Odpowiedz poprawnie na 10 pytań z krótkim limitem czasu.', opis: 'Specjalna wersja Testu Stroopa jest jeszcze przygotowywana.' },
-  { slug: 'szybkosc-pisania', nazwa: 'Szybkość pisania', quirk: 'Przepisz tekst bez żadnego błędu.', opis: 'Specjalna wersja Szybkości pisania jest jeszcze przygotowywana.' },
-  { slug: 'roznica-kolorow', nazwa: 'Różnica kolorów', quirk: 'Znajdź odmienny kolor wśród bardzo podobnych odcieni.', opis: 'Specjalna wersja Różnicy kolorów jest jeszcze przygotowywana.' },
-  { slug: 'uderz-krecika', nazwa: 'Uderz krecika', quirk: 'Zdobądź wymagany wynik i unikaj fałszywych celów.', opis: 'Specjalna wersja Uderz krecika jest jeszcze przygotowywana.' }
+  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 30 celów, a każdy kolejny będzie coraz mniej dostrzegalny.', opis: 'Klikaj pojawiające się cele możliwie szybko i precyzyjnie. Pudła obniżają dokładność.' },
+  { slug: 'pamiec-kwadraty', nazwa: 'Pamięć: kwadraty', quirk: 'Zapamiętaj układ po krótkim podglądzie.', opis: 'To zadanie jest planowane i zostanie dodane w kolejnej aktualizacji.' },
+  { slug: 'pamiec-liczb', nazwa: 'Pamięć liczb', quirk: 'Zapamiętaj ciąg cyfr bez ponownego podglądu.', opis: 'To zadanie jest planowane i zostanie dodane w kolejnej aktualizacji.' },
+  { slug: 'test-stroopa', nazwa: 'Test Stroopa', quirk: 'Odpowiedz poprawnie na 10 pytań z krótkim limitem czasu.', opis: 'To zadanie jest planowane i zostanie dodane w kolejnej aktualizacji.' },
+  { slug: 'szybkosc-pisania', nazwa: 'Szybkość pisania', quirk: 'Przepisz tekst bez żadnego błędu.', opis: 'Ta specjalna wersja zadania zostanie dodana w kolejnej aktualizacji.' },
+  { slug: 'roznica-kolorow', nazwa: 'Różnica kolorów', quirk: 'Znajdź odmienny kolor wśród bardzo podobnych odcieni.', opis: 'To zadanie jest planowane i zostanie dodane w kolejnej aktualizacji.' },
+  { slug: 'uderz-krecika', nazwa: 'Uderz krecika', quirk: 'Zdobądź wymagany wynik i unikaj fałszywych celów.', opis: 'To zadanie jest planowane i zostanie dodane w kolejnej aktualizacji.' }
 ];
 
 @Component({ selector: 'app-wyzwanie', imports: [Nawigacja], templateUrl: './wyzwanie.html', styleUrl: './wyzwanie.css' })

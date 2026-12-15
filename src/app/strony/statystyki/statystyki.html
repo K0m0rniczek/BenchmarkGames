@@ -5,10 +5,31 @@
     <p>Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.</p>
   </header>
 
-  <section class="podsumowanie">
-    <article class="kafelek-stat"><span>Wykonane próby</span><strong>{{ liczbaProb() }}</strong><small>łącznie zapisanych wyników</small></article>
-    <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy czas reakcji</small></article>
-    <article class="kafelek-stat"><span>Mediana</span><strong>{{ medianaWyniku() === null ? '—' : medianaWyniku() + ' ms' }}</strong><small>środkowy wynik ze wszystkich prób</small></article>
+  <section class="sekcja-statystyk" aria-labelledby="statystyki-reakcji">
+    <div class="naglowek-sekcji"><div><p class="nadtytul">MINIGRA 01</p><h2 id="statystyki-reakcji">Czas reakcji</h2></div><a routerLink="/gra/czas-reakcji">Zagraj ponownie →</a></div>
+    <div class="podsumowanie">
+      <article class="kafelek-stat"><span>Wykonane próby</span><strong>{{ liczbaProb() }}</strong><small>łącznie zapisanych wyników</small></article>
+      <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy czas reakcji</small></article>
+      <article class="kafelek-stat"><span>Mediana</span><strong>{{ medianaWyniku() === null ? '—' : medianaWyniku() + ' ms' }}</strong><small>środkowy wynik ze wszystkich prób</small></article>
+    </div>
+  </section>
+
+  <section class="sekcja-statystyk" aria-labelledby="statystyki-celnosci">
+    <div class="naglowek-sekcji"><div><p class="nadtytul">MINIGRA 02</p><h2 id="statystyki-celnosci">Trener celności</h2></div><a routerLink="/gra/trener-celnosci">Trenuj ponownie →</a></div>
+    <div class="podsumowanie">
+      <article class="kafelek-stat"><span>Najszybszy trening</span><strong>{{ najlepszyWynikCelnosci() === null ? '—' : (najlepszyWynikCelnosci()! / 1000).toFixed(2) + ' s' }}</strong><small>30 trafionych celów</small></article>
+      <article class="kafelek-stat"><span>Średni czas między klikami</span><strong>{{ sredniaMiedzyKlikamiCelnosci() === null ? '—' : sredniaMiedzyKlikamiCelnosci() + ' ms' }}</strong><small>średnia ze wszystkich treningów</small></article>
+      <article class="kafelek-stat"><span>Ukończone treningi</span><strong>{{ liczbaProbCelnosci() }}</strong><small>{{ liczbaProbCelnosci() === 1 ? 'zapisane podejście' : 'zapisane podejścia' }}</small></article>
+    </div>
+  </section>
+
+  <section class="sekcja-statystyk" aria-labelledby="statystyki-pisania">
+    <div class="naglowek-sekcji"><div><p class="nadtytul">MINIGRA 03</p><h2 id="statystyki-pisania">Szybkość pisania</h2></div><a routerLink="/gra/szybkosc-pisania">Ćwicz ponownie →</a></div>
+    <div class="podsumowanie">
+      <article class="kafelek-stat"><span>Najszybszy wynik</span><strong>{{ najlepszyWpm() === null ? '—' : najlepszyWpm() + ' WPM' }}</strong><small>najwyższe tempo pisania</small></article>
+      <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>we wszystkich zapisanych podejściach</small></article>
+      <article class="kafelek-stat"><span>Ukończone teksty</span><strong>{{ wynikiPisania().length }}</strong><small>zapisane podejścia pisania</small></article>
+    </div>
   </section>
 
   <section class="historia historia-wyzwan">

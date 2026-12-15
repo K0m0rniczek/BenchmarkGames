@@ -14,6 +14,7 @@ export class Statystyki {
   private readonly wynikiService = inject(WynikiService);
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
+  readonly wynikiCelnosci = computed(() => [...this.wynikiService.wynikiCelnosci()].reverse());
   readonly historiaWyzwan = computed(() => [...this.wyzwaniaService.historia()]
     .sort((a, b) => Number(b.przypiete) - Number(a.przypiete) || Date.parse(b.data) - Date.parse(a.data)));
 
@@ -35,6 +36,28 @@ export class Statystyki {
       : Math.round((czasy[srodek - 1] + czasy[srodek]) / 2);
   });
   readonly ostatnieWyniki = computed(() => [...this.wyniki()].reverse().slice(0, 10));
+  readonly najlepszyWynikCelnosci = computed(() => {
+    const czasy = this.wynikiService.wynikiCelnosci().map(wynik => wynik.czas);
+    return czasy.length ? Math.min(...czasy) : null;
+  });
+  readonly liczbaProbCelnosci = computed(() => this.wynikiService.wynikiCelnosci().length);
+  readonly wynikiPisania = computed(() => [...this.wynikiService.wynikiPisania()].reverse());
+  readonly najlepszyWpm = computed(() => {
+    const wyniki = this.wynikiPisania();
+    return wyniki.length ? Math.max(...wyniki.map(wynik => wynik.wpm)) : null;
+  });
+  readonly sredniaDokladnoscPisania = computed(() => {
+    const wyniki = this.wynikiPisania();
+    return wyniki.length
+      ? Math.round(wyniki.reduce((suma, wynik) => suma + wynik.dokladnosc, 0) / wyniki.length)
+      : null;
+  });
+  readonly sredniaMiedzyKlikamiCelnosci = computed(() => {
+    const srednie = this.wynikiService.wynikiCelnosci()
+      .map(wynik => wynik.sredniaMiedzyKlikami)
+      .filter((wartosc): wartosc is number => typeof wartosc === 'number' && Number.isFinite(wartosc));
+    return srednie.length ? Math.round(srednie.reduce((suma, wartosc) => suma + wartosc, 0) / srednie.length) : null;
+  });
 
   formatujDate(data: string): string {
     return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });

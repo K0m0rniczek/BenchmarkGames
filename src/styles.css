@@ -51,5 +51,305 @@ h1,h2,h3,h4,.nadtytul,.karta-dol strong,.karta-katalogu h2,.panel-glowny h2,.nag
 }
 p,small,button,a,input,td,th,label,strong,span{font-family:'Patrick Hand','Segoe UI',Arial,sans-serif}
 
+html[data-theme="dark"]{color-scheme:dark}
+body[data-theme="dark"],
+html[data-theme="dark"] body{
+  --bg:#171625;
+  --paper:#242236;
+  --ink:#f5f1ff;
+  --muted:#bbb3cf;
+  --purple:#b49aff;
+  --purple-dark:#ece6ff;
+  --coral:#ff806d;
+  --mint:#79d3c4;
+  --yellow:#f6d66b;
+  --line:#4d4968;
+  color:var(--ink);
+  background-color:#171625;
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(180,154,255,.12) 32px,transparent 33px),
+    radial-gradient(ellipse at 18% 12%,rgba(117,70,200,.12),transparent 58%);
+}
+html[data-theme="dark"] body:before{background:rgba(255,128,109,.28)}
+html[data-theme="dark"] ::selection{color:#171625;background:#b49aff}
+
+html[data-theme="dark"] app-glowna,
+html[data-theme="dark"] app-gra,
+html[data-theme="dark"] app-wyzwanie,
+html[data-theme="dark"] app-wszystkie-gry,
+html[data-theme="dark"] app-statystyki{
+  color:var(--ink);
+}
+html[data-theme="dark"] .obszar-gry,
+html[data-theme="dark"] .podstrona,
+html[data-theme="dark"] .lista-panel,
+html[data-theme="dark"] .panel-glowny,
+html[data-theme="dark"] .historia,
+html[data-theme="dark"] .kafelek-stat,
+html[data-theme="dark"] .sekcja-statystyk,
+html[data-theme="dark"] .karta-katalogu,
+html[data-theme="dark"] .wpis-wyzwania,
+html[data-theme="dark"] .reakcja,
+html[data-theme="dark"] .wynik-celnosci,
+html[data-theme="dark"] .wynik-pisania>div{
+  background:rgba(36,34,54,.96)!important;
+  color:#f5f1ff;
+  border-color:#77708f!important;
+  box-shadow:4px 4px 0 #171625;
+}
+html[data-theme="dark"] .naglowek-podstrony,
+html[data-theme="dark"] .naglowek-gry,
+html[data-theme="dark"] .karta-dnia,
+html[data-theme="dark"] .lista-etapow li,
+html[data-theme="dark"] .tekst-do-przepisania,
+html[data-theme="dark"] .pole-pisania,
+html[data-theme="dark"] .plansza-aktywna,
+html[data-theme="dark"] .pasek-celnosci{
+  background:rgba(36,34,54,.96)!important;
+  color:#f5f1ff!important;
+  border-color:#77708f!important;
+}
+html[data-theme="dark"] .pole-pisania{color:#f5f1ff!important}
+html[data-theme="dark"] p,
+html[data-theme="dark"] small,
+html[data-theme="dark"] td,
+html[data-theme="dark"] th,
+html[data-theme="dark"] .opis,
+html[data-theme="dark"] .wprowadzenie,
+html[data-theme="dark"] .naglowek-gry>p:last-child,
+html[data-theme="dark"] .wynik-komunikat p,
+html[data-theme="dark"] .instrukcja,
+html[data-theme="dark"] .komunikat,
+html[data-theme="dark"] .niedostepna>p:not(.nadtytul){
+  color:#bbb3cf!important;
+}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] .marka,
+html[data-theme="dark"] .nazwa,
+html[data-theme="dark"] .liczba-gier{
+  color:#f5f1ff;
+}
+html[data-theme="dark"] table,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td{border-color:#4d4968!important}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea{background:#242236!important;color:#f5f1ff!important;border-color:#77708f!important}
+
+/* Kompletny motyw ciemny dla wszystkich podstron */
+html[data-theme="dark"] .host,
+html[data-theme="dark"] .strona-glowna,
+html[data-theme="dark"] .stopka,
+html[data-theme="dark"] .stopka-podstrony,
+html[data-theme="dark"] .dolny-pasek,
+html[data-theme="dark"] .losowa-minigra,
+html[data-theme="dark"] .status-gry,
+html[data-theme="dark"] .pusta-historia,
+html[data-theme="dark"] .brak-wynikow,
+html[data-theme="dark"] .wynik-pisania,
+html[data-theme="dark"] .postep-pisania,
+html[data-theme="dark"] .wyniki-celnosci>div,
+html[data-theme="dark"] .numer,
+html[data-theme="dark"] .tryb-testera,
+html[data-theme="dark"] .zrobiony .numer,
+html[data-theme="dark"] .wpis-wyzwania.przypiety{
+  background:#242236!important;
+  color:#f5f1ff!important;
+  border-color:#77708f!important;
+}
+html[data-theme="dark"] .dolny-pasek{background:#263844!important}
+html[data-theme="dark"] .losowa-minigra{background:#4a3153!important;color:#fff!important}
+html[data-theme="dark"] .status-gry{background:#332d49!important;color:#cfc5eb!important}
+html[data-theme="dark"] .numer{color:#cfc5ff!important}
+html[data-theme="dark"] .lista-etapow li{background:#242236!important;color:#f5f1ff!important}
+html[data-theme="dark"] .lista-etapow li.aktywny{background:#332d49!important;border-color:#b49aff!important;box-shadow:2px 2px 0 #b49aff}
+html[data-theme="dark"] .lista-etapow li.zrobiony{background:#263844!important;border-color:#79d3b9!important}
+html[data-theme="dark"] .zrobiony .numer{background:#79d3b9!important;color:#182b27!important}
+
+html[data-theme="dark"] .nadtytul,
+html[data-theme="dark"] .karta-meta,
+html[data-theme="dark"] .karta-top,
+html[data-theme="dark"] .licznik-wynikow,
+html[data-theme="dark"] .karta-status,
+html[data-theme="dark"] .postep-opis,
+html[data-theme="dark"] .proby,
+html[data-theme="dark"] .status,
+html[data-theme="dark"] .status.ukryte,
+html[data-theme="dark"] .data-wpisu,
+html[data-theme="dark"] .licznik-historii,
+html[data-theme="dark"] .etiketa-przypiety,
+html[data-theme="dark"] .etykieta-testowe,
+html[data-theme="dark"] .informacja-o-danych,
+html[data-theme="dark"] .uwaga,
+html[data-theme="dark"] .dopisek-losowania,
+html[data-theme="dark"] .stopka,
+html[data-theme="dark"] .stopka-podstrony,
+html[data-theme="dark"] .pusta-historia p,
+html[data-theme="dark"] .brak-wynikow p,
+html[data-theme="dark"] .karta-dol small,
+html[data-theme="dark"] .karta-katalogu p,
+html[data-theme="dark"] .wyniki-celnosci span,
+html[data-theme="dark"] .wynik-pisania span,
+html[data-theme="dark"] .kafelek-stat small,
+html[data-theme="dark"] .kafelek-stat>span,
+html[data-theme="dark"] .reakcja-info small,
+html[data-theme="dark"] .reakcja-info span,
+html[data-theme="dark"] .pasek-celnosci,
+html[data-theme="dark"] .placeholder p{
+  color:#bbb3cf!important;
+}
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .naglowek-sekcji h2,
+html[data-theme="dark"] .dolny-pasek h2,
+html[data-theme="dark"] .naglowek-podstrony h1,
+html[data-theme="dark"] .naglowek-historii h2,
+html[data-theme="dark"] .kafelek-stat strong,
+html[data-theme="dark"] .karta-dol strong,
+html[data-theme="dark"] .karta-katalogu h2,
+html[data-theme="dark"] .licznik-wynikow strong,
+html[data-theme="dark"] .wyniki-celnosci strong,
+html[data-theme="dark"] .wynik-pisania strong,
+html[data-theme="dark"] .liczba-gier,
+html[data-theme="dark"] td.czas,
+html[data-theme="dark"] .nazwa-marki,
+html[data-theme="dark"] .losowa-minigra strong{
+  color:#f5f1ff!important;
+}
+html[data-theme="dark"] .nadtytul,
+html[data-theme="dark"] .nazwa-marki small,
+html[data-theme="dark"] .link-wszystkie,
+html[data-theme="dark"] .link-prosty,
+html[data-theme="dark"] .link-statystyki,
+html[data-theme="dark"] .stopka-podstrony a,
+html[data-theme="dark"] .naglowek-historii>a,
+html[data-theme="dark"] .naglowek-sekcji>a,
+html[data-theme="dark"] .pusta-historia a,
+html[data-theme="dark"] .karta-status,
+html[data-theme="dark"] .status.teraz,
+html[data-theme="dark"] .zrobiony .numer,
+html[data-theme="dark"] .wpis-wyzwania ol,
+html[data-theme="dark"] .wpis-wyzwania li{
+  color:#cfc5ff!important;
+}
+html[data-theme="dark"] .karta-status .gotowa,
+html[data-theme="dark"] td span.szybko,
+html[data-theme="dark"] .ukonczone-info{color:#8edbbd!important}
+html[data-theme="dark"] .karta-status .w-przygotowaniu,
+html[data-theme="dark"] td span.normalnie{color:#dfb873!important}
+
+html[data-theme="dark"] .quirk,
+html[data-theme="dark"] .pasek-celnosci,
+html[data-theme="dark"] .wynik-celnosci,
+html[data-theme="dark"] .placeholder,
+html[data-theme="dark"] .tekst-do-przepisania,
+html[data-theme="dark"] .etykieta-przypiety,
+html[data-theme="dark"] .etykieta-testowe,
+html[data-theme="dark"] .przypnij,
+html[data-theme="dark"] .filtry button,
+html[data-theme="dark"] .wyszukiwarka,
+html[data-theme="dark"] .przelacznik-dzwieku,
+html[data-theme="dark"] .brak-wynikow{
+  background:#242236!important;
+  color:#f5f1ff!important;
+  border-color:#77708f!important;
+}
+html[data-theme="dark"] .quirk{background:#332d49!important;color:#ddd5f4!important}
+html[data-theme="dark"] .etykieta-przypiety{background:#4b4025!important;color:#f6d66b!important}
+html[data-theme="dark"] .etykieta-testowe{background:#332d49!important;color:#cfc5ff!important}
+html[data-theme="dark"] .filtry button.aktywny{background:#7546c8!important;color:#fff!important;border-color:#b49aff!important}
+html[data-theme="dark"] .filtry button:not(.aktywny):hover{background:#332d49!important;color:#cfc5ff!important}
+html[data-theme="dark"] .przypnij:hover{background:#332d49!important}
+html[data-theme="dark"] .wyszukiwarka input::placeholder{color:#9189a8!important}
+
+html[data-theme="dark"] .pole-reakcji.start,
+html[data-theme="dark"] .plansza-celnosci.start-celnosci,
+html[data-theme="dark"] .plansza,
+html[data-theme="dark"] .karta-dnia,
+html[data-theme="dark"] .naglowek-podstrony{
+  background:#332d49!important;
+  color:#f5f1ff!important;
+  border-color:#77708f!important;
+}
+html[data-theme="dark"] .pole-reakcji.czekaj,
+html[data-theme="dark"] .plansza.czekanie{background:#7a3f40!important;color:#fff!important}
+html[data-theme="dark"] .pole-reakcji.gotowy,
+html[data-theme="dark"] .plansza.teraz{background:#315f55!important;color:#effff9!important}
+html[data-theme="dark"] .pole-reakcji.falstart,
+html[data-theme="dark"] .plansza.falstart{background:#7a3f40!important;color:#fff!important}
+html[data-theme="dark"] .pole-reakcji.wynik,
+html[data-theme="dark"] .plansza.rezultat{background:#67572d!important;color:#fff7cf!important}
+html[data-theme="dark"] .wynik-celnosci .nadtytul{color:#cfc5ff!important}
+html[data-theme="dark"] .cel{background:#79d3a6!important;color:#182b27!important;border-color:#ddd4f7!important}
+html[data-theme="dark"] .cel:hover{background:#8ce1ba!important}
+
+html[data-theme="dark"] .przycisk,
+html[data-theme="dark"] .przycisk-dalej,
+html[data-theme="dark"] .przycisk-glowny,
+html[data-theme="dark"] .brak-wynikow button{background:#7546c8!important;color:#fff!important;border-color:#ddd4f7!important;box-shadow:3px 3px 0 #171625}
+html[data-theme="dark"] .przycisk:hover,
+html[data-theme="dark"] .przycisk-dalej:hover,
+html[data-theme="dark"] .przycisk-glowny:hover{background:#8a61d6!important;color:#fff!important}
+html[data-theme="dark"] .postep-pisania,
+html[data-theme="dark"] .tekst-do-przepisania,
+html[data-theme="dark"] .komunikat-pisania{color:#bbb3cf!important}
+
+/* Sekcja "Na co masz ochotę?" na stronie głównej */
+html[data-theme="dark"] .sekcja-gier,
+html[data-theme="dark"] .naglowek-sekcji,
+html[data-theme="dark"] .siatka-gier{
+  color:#f5f1ff;
+}
+html[data-theme="dark"] .karta-gry{
+  background:#242236!important;
+  color:#f5f1ff!important;
+  border-color:#77708f!important;
+  box-shadow:3px 3px 0 var(--kolor)!important;
+}
+html[data-theme="dark"] .karta-gry:before{
+  background:color-mix(in srgb,var(--kolor) 18%,#242236)!important;
+  border-color:var(--kolor)!important;
+  opacity:.8;
+}
+html[data-theme="dark"] .karta-gry:hover{
+  box-shadow:7px 8px 0 var(--kolor)!important;
+}
+html[data-theme="dark"] .karta-meta,
+html[data-theme="dark"] .karta-dol small,
+html[data-theme="dark"] .dopisek-losowania{
+  color:#bbb3cf!important;
+}
+html[data-theme="dark"] .karta-dol strong,
+html[data-theme="dark"] .losowa-minigra strong,
+html[data-theme="dark"] .naglowek-sekcji h2{
+  color:#f5f1ff!important;
+}
+html[data-theme="dark"] .status-gry{
+  background:#332d49!important;
+  color:#cfc5eb!important;
+  border-color:#77708f!important;
+}
+html[data-theme="dark"] .losowa-minigra{
+  background:#65394e!important;
+  color:#fff!important;
+  border-color:#ddd4f7!important;
+  box-shadow:4px 4px 0 #171625!important;
+}
+html[data-theme="dark"] .losowa-minigra small,
+html[data-theme="dark"] .losowa-minigra>span{
+  color:#eee3ff!important;
+}
+html[data-theme="dark"] .losowa-minigra>span b,
+html[data-theme="dark"] .link-wszystkie span,
+html[data-theme="dark"] .karta-meta i{
+  color:#f6d66b!important;
+}
+html[data-theme="dark"] .dekoracje-gier .rysunek-fioletowy{stroke:#b49aff}
+html[data-theme="dark"] .dekoracje-gier .rysunek-koralowy{stroke:#ff806d}
+html[data-theme="dark"] .dekoracje-gier .rysunek-mietowy{stroke:#79d3c4}
+html[data-theme="dark"] .dekoracje-gier .rysunek-zolty{stroke:#f6d66b}
+
 /* Czytelniejsze pismo zeszytowe */
 h1,h2,h3,h4{line-height:1.12}

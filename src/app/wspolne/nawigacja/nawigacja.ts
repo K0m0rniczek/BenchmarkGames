@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { MotywService } from '../../uslugi/motyw.service';
 
 @Component({
   selector: 'app-nawigacja',
@@ -7,4 +8,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './nawigacja.html',
   styleUrl: './nawigacja.css'
 })
-export class Nawigacja {}
+export class Nawigacja {
+  readonly motyw = inject(MotywService);
+
+  przelaczMotyw(): void {
+    this.motyw.przelacz();
+  }
+}
