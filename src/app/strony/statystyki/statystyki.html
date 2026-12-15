@@ -1,10 +1,8 @@
 <app-nawigacja />
-
 <main class="podstrona">
   <header class="naglowek-podstrony">
-    <p class="nadtytul">TWOJE WYNIKI</p>
-    <h1>Statystyki</h1>
-    <p>Twoje rezultaty z testu czasu reakcji. Na razie zapisywane są tylko w tej przeglądarce — nie potrzebujesz konta.</p>
+    <p class="nadtytul">TWOJE WYNIKI</p><h1>Statystyki</h1>
+    <p>Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.</p>
   </header>
 
   <section class="podsumowanie">
@@ -13,33 +11,42 @@
     <article class="kafelek-stat"><span>Średni wynik</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>średnia ze wszystkich prób</small></article>
   </section>
 
-  <section class="historia">
-    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia wyników</h2></div><a routerLink="/gra/czas-reakcji">Zagraj ponownie →</a></div>
-
-    @if (ostatnieWyniki().length > 0) {
-      <div class="tabela-przewijana">
-        <table>
-          <thead><tr><th>Data</th><th>Czas reakcji</th><th>Ocena</th></tr></thead>
-          <tbody>
-            @for (wynik of ostatnieWyniki(); track wynik.data) {
-              <tr>
-                <td>{{ formatujDate(wynik.data) }}</td>
-                <td class="czas">{{ wynik.czas }} ms</td>
-                <td><span [class.szybko]="wynik.czas <= 250" [class.normalnie]="wynik.czas > 250 && wynik.czas <= 400">{{ wynik.czas <= 250 ? 'Bardzo szybko' : wynik.czas <= 400 ? 'Dobry wynik' : 'Kolejna próba' }}</span></td>
-              </tr>
-            }
-          </tbody>
-        </table>
+  <section class="historia historia-wyzwan">
+    <div class="naglowek-historii"><div><p class="nadtytul">TWOJE SERIE</p><h2>Historia wyzwań dnia</h2></div><span class="licznik-historii">{{ historiaWyzwan().length }} zapisów</span></div>
+    @if (historiaWyzwan().length) {
+      <div class="lista-historii-wyzwan">
+        @for (wpis of historiaWyzwan(); track wpis.id) {
+          <article class="wpis-wyzwania" [class.przypiety]="wpis.przypiete">
+            <div class="wpis-wyzwania-gora">
+              <div><span class="data-wpisu">{{ formatujDate(wpis.data) }}</span>
+                @if (wpis.przypiete) { <span class="etykieta-przypiety">★ PRZYPIĘTE</span> }
+                @if (wpis.testowe) { <span class="etykieta-testowe">TRYB TESTERA</span> }
+              </div>
+              <button type="button" class="przypnij" [attr.aria-label]="wpis.przypiete ? 'Odepnij wyzwanie' : 'Przypnij wyzwanie'"
+                (click)="przelaczPrzypiecie(wpis.id)">{{ wpis.przypiete ? '★ Odznacz' : '☆ Przypnij' }}</button>
+            </div>
+            <strong class="liczba-gier">{{ wpis.liczbaGier }} minigier w serii</strong>
+            <ol>@for (nazwa of wpis.nazwyGier; track $index) { <li>{{ nazwa }}</li> }</ol>
+          </article>
+        }
       </div>
     } @else {
-      <div class="pusta-historia">
-        <span>◷</span>
-        <h3>Nie ma jeszcze wyników</h3>
-        <p>Wykonaj pierwszą próbę w teście czasu reakcji, a Twoje pomiary pojawią się tutaj.</p>
-        <a routerLink="/gra/czas-reakcji">Uruchom test czasu reakcji →</a>
-      </div>
+      <div class="pusta-historia"><span>✎</span><h3>Brak ukończonych wyzwań</h3><p>Gdy ukończysz dzienną serię, pojawi się tutaj. Możesz przypinać ważne podejścia, aby łatwo je odnaleźć.</p><a routerLink="/wyzwanie">Przejdź do wyzwania dnia →</a></div>
     }
   </section>
 
+  <section class="historia historia-wynikow">
+    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia wyników</h2></div><a routerLink="/gra/czas-reakcji">Zagraj ponownie →</a></div>
+    @if (ostatnieWyniki().length > 0) {
+      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Czas reakcji</th><th>Ocena</th></tr></thead><tbody>
+        @for (wynik of ostatnieWyniki(); track wynik.data) {
+          <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.czas }} ms</td>
+            <td><span [class.szybko]="wynik.czas <= 250" [class.normalnie]="wynik.czas > 250 && wynik.czas <= 400">{{ wynik.czas <= 250 ? 'Bardzo szybko' : wynik.czas <= 400 ? 'Dobry wynik' : 'Kolejna próba' }}</span></td></tr>
+        }
+      </tbody></table></div>
+    } @else {
+      <div class="pusta-historia"><span>◷</span><h3>Nie ma jeszcze wyników</h3><p>Wykonaj pierwszą próbę w teście czasu reakcji, a Twoje pomiary pojawią się tutaj.</p><a routerLink="/gra/czas-reakcji">Uruchom test czasu reakcji →</a></div>
+    }
+  </section>
   <p class="informacja-o-danych">Dane są przechowywane lokalnie w pamięci przeglądarki. Wyczyszczenie danych witryny może usunąć historię.</p>
 </main>
