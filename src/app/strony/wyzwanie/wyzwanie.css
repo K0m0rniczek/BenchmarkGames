@@ -60,3 +60,17 @@
 .uwaga{margin:22px 0 0;color:#948ba5;font-size:10px;font-weight:700}
 @media(max-width:800px){.uklad-wyzwania{grid-template-columns:1fr}.lista-panel{order:1}.panel-glowny{order:0}}
 @media(max-width:600px){.podstrona{padding:35px 16px 55px}.naglowek-podstrony h1{font-size:43px}.panel-glowny{padding:21px 17px}.panel-glowny h2{font-size:29px}.lista-panel{padding:16px}}
+
+
+/* Motyw zeszytu — zachowany dotychczasowy układ */
+:host{background:transparent!important;color:#34313a}
+.podstrona{background:transparent}
+.naglowek-podstrony,.lista-panel,.panel-glowny{background:rgba(255,254,249,.94);border-style:dashed;border-radius:5px 8px 4px 7px}
+.naglowek-podstrony{background:rgba(255,231,157,.48)}
+.naglowek-podstrony h1,.panel-glowny h2,.podsumowanie h2,.placeholder strong{font-family:'Caveat',cursive!important}
+.nadtytul,.lista-naglowek,.panel-meta,.status,.znacznik,.proby{font-family:'Patrick Hand',cursive;letter-spacing:1px}
+.wprowadzenie,.data-wyzwania,.nazwa,.opis,.komunikat,.placeholder p,.uwaga{font-family:'Patrick Hand',cursive;font-size:15px}
+.lista-etapow li,.reakcja,.placeholder{border-style:dashed;border-radius:4px 7px 5px 8px}
+.quirk{background:rgba(222,211,255,.48);border-left-style:dashed;font-family:'Patrick Hand',cursive;font-size:17px}
+.pole-reakcji{border-style:dashed;border-radius:4px 7px 5px 8px;font-family:'Caveat',cursive;font-size:30px}
+.przycisk-dalej{border-style:dashed;border-radius:4px 7px 5px 8px;font-family:'Patrick Hand',cursive;font-size:15px}
