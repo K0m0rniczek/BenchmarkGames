@@ -35,3 +35,14 @@
 .stopka-podstrony a{color:#6840b3;text-decoration:none;font-weight:1000}
 @media(max-width:850px){.siatka-katalogu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.podstrona{padding:38px 17px 55px}.naglowek-podstrony h1{font-size:45px}.siatka-katalogu{grid-template-columns:1fr}.karta-katalogu{min-height:190px}.stopka-podstrony{padding-left:17px;padding-right:17px;gap:15px;flex-direction:column}}
+
+
+/* Motyw zeszytu — zachowany dotychczasowy układ */
+:host{background:transparent!important;color:#34313a}
+.podstrona{background:transparent}
+.naglowek-podstrony{background:rgba(255,231,157,.48);border-style:dashed;border-radius:4px 7px 5px 8px}
+.naglowek-podstrony h1,.karta-katalogu h2,.brak-wynikow strong{font-family:'Caveat',cursive!important}
+.nadtytul,.karta-top,.karta-status,.licznik-wynikow{font-family:'Patrick Hand',cursive;letter-spacing:1px}
+.naglowek-podstrony>p:last-child,.karta-katalogu p,.wyszukiwarka input,.filtry button{font-family:'Patrick Hand',cursive;font-size:15px}
+.wyszukiwarka,.karta-katalogu,.brak-wynikow{background:rgba(255,254,249,.94);border-style:dashed;border-radius:4px 7px 5px 8px}
+.filtry button{border-style:dashed;border-radius:4px 7px 5px 8px}
