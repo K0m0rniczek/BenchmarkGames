@@ -44,3 +44,23 @@ td span.normalnie{color:#a46b32;font-weight:900}
 .naglowek-podstrony>p:last-child,.kafelek-stat>span,.kafelek-stat small,td,th,.pusta-historia p{font-family:'Patrick Hand',cursive;font-size:15px}
 .kafelek-stat{box-shadow:3px 3px 0 #c8b8df}
 .kafelek-stat.wyróżniony{background:rgba(255,128,109,.14);box-shadow:3px 3px 0 #ff806d}
+
+
+/* Historia codziennych wyzwań */
+.historia-wyzwan{margin-bottom:28px}
+.licznik-historii{color:#7b6d91;font-family:'Patrick Hand',cursive;font-size:15px}
+.lista-historii-wyzwan{display:grid;gap:13px}
+.wpis-wyzwania{padding:17px 18px;background:rgba(255,254,249,.95);border:1.5px dashed #bca9dc;border-radius:5px 8px 4px 7px}
+.wpis-wyzwania.przypiety{background:rgba(255,239,183,.36);border:2px solid #d5ad42;box-shadow:3px 3px 0 rgba(213,173,66,.35)}
+.wpis-wyzwania-gora{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.data-wpisu{color:#625977;font-size:15px}
+.etykieta-przypiety,.etykieta-testowe{display:inline-block;margin-left:9px;padding:3px 7px;border-radius:4px;font-size:11px;font-weight:700}
+.etykieta-przypiety{background:#ffedb2;color:#775817}
+.etykieta-testowe{background:#e8ddff;color:#6942a1}
+.przypnij{padding:6px 10px;background:#fffef9;border:1.5px dashed #9679c4;border-radius:5px;color:#6840a4;font-size:14px;cursor:pointer}
+.przypnij:hover{background:#f0e9ff}
+.liczba-gier{display:block;margin:11px 0 5px;color:#35254f;font-family:'Kalam',cursive;font-size:19px}
+.wpis-wyzwania ol{display:flex;flex-wrap:wrap;gap:6px 23px;margin:6px 0 0;padding-left:20px;color:#756e88}
+.wpis-wyzwania li{font-size:14px}
+.historia-wynikow{margin-top:28px}
+@media(max-width:600px){.wpis-wyzwania-gora{align-items:flex-start}.data-wpisu{display:block}.etykieta-przypiety,.etykieta-testowe{margin:6px 5px 0 0}.wpis-wyzwania ol{display:block}.wpis-wyzwania li{margin:3px 0}}
