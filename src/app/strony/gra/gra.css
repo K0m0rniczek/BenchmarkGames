@@ -42,3 +42,20 @@
 .naglowek-gry>p:last-child,.wynik-komunikat p,.niedostepna>p:not(.nadtytul){font-family:'Patrick Hand',cursive;font-size:16px}
 .plansza{border-style:dashed;border-radius:5px 8px 4px 7px}
 .przycisk{border-style:dashed;border-radius:4px 7px 5px 8px;font-size:15px}
+
+
+/* Minigra szybkości pisania */
+.pisanie{max-width:760px}
+.tekst-do-przepisania{margin:27px 0 18px;padding:22px 23px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 31px,rgba(117,169,211,.25) 32px,transparent 33px),#fffdf5;border:1.5px dashed #b8a5d7;border-radius:5px 8px 4px 7px;color:#4a4355;font-family:'Patrick Hand',cursive;font-size:21px;line-height:1.65;overflow-wrap:anywhere}
+.tekst-do-przepisania span.poprawna{color:#36866c;background:rgba(121,211,196,.18)}
+.tekst-do-przepisania span.bledna{color:#c74747;background:rgba(255,128,109,.22);text-decoration:underline;text-decoration-color:#c74747}
+.etykieta-pisania{display:block;margin:0 0 8px;color:#756e88;font-size:14px;font-weight:700;letter-spacing:.5px}
+.pole-pisania{width:100%;resize:vertical;padding:14px 16px;background:#fffef9;border:2px dashed #a992ce;border-radius:5px 8px 4px 7px;color:#34313a;font-family:'Patrick Hand',cursive;font-size:19px;line-height:1.5;outline:none}
+.pole-pisania:focus{border-color:#7546c8;box-shadow:0 0 0 3px rgba(117,70,200,.12)}
+.postep-pisania{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:#81768f;font-size:13px}
+.wynik-pisania{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.wynik-pisania>div{display:flex;flex-direction:column;align-items:center;padding:15px 8px;background:#f4efff;border:1.5px dashed #bba8da;border-radius:5px}
+.wynik-pisania strong{color:#7546c8;font-family:'Kalam',cursive;font-size:32px}
+.wynik-pisania span{color:#756e88;font-size:13px}
+.komunikat-pisania{text-align:center;color:#625977;font-size:16px}
+@media(max-width:600px){.tekst-do-przepisania{padding:16px;font-size:18px}.wynik-pisania strong{font-size:26px}.postep-pisania{font-size:12px}}
