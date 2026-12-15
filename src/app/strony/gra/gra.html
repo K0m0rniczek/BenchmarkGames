@@ -22,11 +22,11 @@
         (click)="kliknijPlansze()"
         aria-live="polite">
         @switch (stan()) {
-          @case ('start') { <span>GOTOWY?</span><strong>Kliknij, aby rozpocząć</strong></> }
-          @case ('czekanie') { <span>CHWILA CIERPLIWOŚCI</span><strong>Czekaj na zielone...</strong></> }
-          @case ('teraz') { <span>TERAZ!</span><strong>KLIKNIJ!</strong></> }
-          @case ('zaWczesnie') { <span>FALSTART</span><strong>Za wcześnie!</strong></> }
-          @case ('wynik') { <span>TWÓJ CZAS</span><strong>{{ ostatniCzas() }} ms</strong></> }
+          @case ('start') { <span>GOTOWY?</span><strong>Kliknij, aby rozpocząć</strong> }
+          @case ('czekanie') { <span>CHWILA CIERPLIWOŚCI</span><strong>Czekaj na zielone...</strong> }
+          @case ('teraz') { <span>TERAZ!</span><strong>KLIKNIJ!</strong> }
+          @case ('zaWczesnie') { <span>FALSTART</span><strong>Za wcześnie!</strong> }
+          @case ('wynik') { <span>TWÓJ CZAS</span><strong>{{ ostatniCzas() }} ms</strong> }
         }
       </button>
 
