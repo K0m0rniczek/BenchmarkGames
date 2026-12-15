@@ -1,7 +1,28 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
-import { WynikiService } from '../../uslugi/wyniki.service';
+
+type GraDnia = {
+  slug: string;
+  nazwa: string;
+  quirk: string;
+  opis: string;
+  ukonczona: boolean;
+};
+
+type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
+
+const GRY: Omit<GraDnia, 'ukonczona'>[] = [
+  { slug: 'czas-reakcji', nazwa: 'Czas reakcji', quirk: 'Zatrzymaj licznik jak najbliżej 3,00 sekundy. Masz 3 próby, a idealny wynik mieści się w granicy ±100 ms.', opis: 'Kliknij przycisk, aby rozpocząć. Poczekaj na sygnał i kliknij ponownie możliwie blisko 3 sekund.' },
+  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 celów, a każdy kolejny będzie mniejszy.', opis: 'Specjalna wersja Trenera celności jest jeszcze przygotowywana.' },
+  { slug: 'pamiec-kwadraty', nazwa: 'Pamięć: kwadraty', quirk: 'Zapamiętaj układ po krótkim podglądzie.', opis: 'Specjalna wersja Pamięci kwadratów jest jeszcze przygotowywana.' },
+  { slug: 'pamiec-liczb', nazwa: 'Pamięć liczb', quirk: 'Zapamiętaj ciąg cyfr bez ponownego podglądu.', opis: 'Specjalna wersja Pamięci liczb jest jeszcze przygotowywana.' },
+  { slug: 'test-stroopa', nazwa: 'Test Stroopa', quirk: 'Odpowiedz poprawnie na 10 pytań z krótkim limitem czasu.', opis: 'Specjalna wersja Testu Stroopa jest jeszcze przygotowywana.' },
+  { slug: 'szybkosc-pisania', nazwa: 'Szybkość pisania', quirk: 'Przepisz tekst bez żadnego błędu.', opis: 'Specjalna wersja Szybkości pisania jest jeszcze przygotowywana.' },
+  { slug: 'roznica-kolorow', nazwa: 'Różnica kolorów', quirk: 'Znajdź odmienny kolor wśród bardzo podobnych odcieni.', opis: 'Specjalna wersja Różnicy kolorów jest jeszcze przygotowywana.' },
+  { slug: 'uderz-krecika', nazwa: 'Uderz krecika', quirk: 'Zdobądź wymagany wynik i unikaj fałszywych celów.', opis: 'Specjalna wersja Uderz krecika jest jeszcze przygotowywana.' }
+];
 
 @Component({
   selector: 'app-wyzwanie',
@@ -9,26 +30,135 @@ import { WynikiService } from '../../uslugi/wyniki.service';
   templateUrl: './wyzwanie.html',
   styleUrl: './wyzwanie.css'
 })
-export class Wyzwanie {
-  private readonly wynikiService = inject(WynikiService);
-  readonly wyniki = this.wynikiService.wyniki;
-  readonly dzisiaj = new Date().toLocaleDateString('pl-PL', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long'
-  });
+export class Wyzwanie implements OnInit, OnDestroy {
+  private readonly platformId = inject(PLATFORM_ID);
+  private timer: ReturnType<typeof setTimeout> | null = null;
+  private startedAt = 0;
+  private readonly klucz = 'benchmarkgames-wyzwanie-dnia-v2';
 
-  readonly liczbaProbDzisiaj = computed(() => {
-    const dzis = new Date().toDateString();
-    return this.wyniki().filter(wynik => new Date(wynik.data).toDateString() === dzis).length;
-  });
-  readonly postep = computed(() => Math.min(100, Math.round((this.liczbaProbDzisiaj() / 5) * 100)));
-  readonly ukonczone = computed(() => this.liczbaProbDzisiaj() >= 5);
-  readonly najlepszyDzisiaj = computed(() => {
-    const dzis = new Date().toDateString();
-    const czasy = this.wyniki()
-      .filter(wynik => new Date(wynik.data).toDateString() === dzis)
-      .map(wynik => wynik.czas);
-    return czasy.length ? Math.min(...czasy) : null;
-  });
+  readonly dzisiaj = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
+  readonly etapy = signal<GraDnia[]>([]);
+  readonly indeks = signal(0);
+  readonly stan = signal<StanReakcji>('start');
+  readonly proby = signal(0);
+  readonly roznice = signal<number[]>([]);
+  readonly komunikat = signal('');
+  readonly aktywny = computed(() => this.etapy()[this.indeks()] ?? null);
+  readonly zakonczone = computed(() => this.etapy().length > 0 && this.etapy().every(g => g.ukonczona));
+  readonly postep = computed(() => this.etapy().length ? Math.round((this.etapy().filter(g => g.ukonczona).length / this.etapy().length) * 100) : 0);
+  readonly najlepszaRoznica = computed(() => this.roznice().length ? Math.min(...this.roznice()) : null);
+
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.platformId)) this.wczytajLubLosuj();
+  }
+
+  ngOnDestroy(): void {
+    this.wyczyscTimer();
+  }
+
+  rozpocznijProbe(): void {
+    if (this.stan() !== 'start' && this.stan() !== 'wynik' && this.stan() !== 'falstart') return;
+    if (this.proby() >= 3) return;
+    this.komunikat.set('Obserwuj pole. Kliknij ponownie, gdy zmieni kolor.');
+    this.stan.set('czekaj');
+    this.timer = setTimeout(() => {
+      this.stan.set('gotowy');
+      this.startedAt = performance.now();
+    }, 1400 + Math.random() * 2600);
+  }
+
+  kliknijPole(): void {
+    if (this.stan() === 'czekaj') {
+      this.wyczyscTimer();
+      this.proby.update(v => v + 1);
+      this.stan.set('falstart');
+      this.komunikat.set('Za wcześnie! To była próba.');
+      return;
+    }
+    if (this.stan() !== 'gotowy') return;
+    const roznica = Math.round(Math.abs((performance.now() - this.startedAt) - 3000));
+    this.roznice.update(v => [...v, roznica]);
+    this.proby.update(v => v + 1);
+    this.stan.set('wynik');
+    this.komunikat.set(roznica <= 100 ? 'Świetnie! Trafiłeś w tolerancję ±100 ms.' : `Różnica od celu: ${roznica} ms. Spróbuj ponownie.`);
+  }
+
+  kolejnaProbaLubDalej(): void {
+    if (this.proby() < 3) {
+      this.stan.set('start');
+      this.komunikat.set('');
+      return;
+    }
+    this.ukonczBiezace();
+  }
+
+  pominWersjeRobocza(): void {
+    this.ukonczBiezace();
+  }
+
+  przejdzDalej(): void {
+    this.indeks.update(v => v + 1);
+    this.resetReakcji();
+    this.zapisz();
+  }
+
+  private ukonczBiezace(): void {
+    const aktualne = this.aktywny();
+    if (!aktualne) return;
+    this.etapy.update(lista => lista.map((gra, i) => i === this.indeks() ? { ...gra, ukonczona: true } : gra));
+    this.zapisz();
+  }
+
+  private resetReakcji(): void {
+    this.wyczyscTimer();
+    this.stan.set('start');
+    this.proby.set(0);
+    this.roznice.set([]);
+    this.komunikat.set('');
+  }
+
+  private wczytajLubLosuj(): void {
+    const dzien = new Date().toISOString().slice(0, 10);
+    try {
+      const zapis = localStorage.getItem(this.klucz);
+      if (zapis) {
+        const dane = JSON.parse(zapis) as { dzien?: string; etapy?: GraDnia[]; indeks?: number };
+        if (dane.dzien === dzien && Array.isArray(dane.etapy) && dane.etapy.length >= 3) {
+          this.etapy.set(dane.etapy);
+          this.indeks.set(Math.min(dane.indeks ?? 0, dane.etapy.length - 1));
+          return;
+        }
+      }
+    } catch { /* Uszkodzony zapis zostanie zastąpiony nowym zestawem. */ }
+
+    // Stałe losowanie dla danego dnia: każdy gracz otrzymuje ten sam zestaw i kolejność.
+    let seed = Number(dzien.replaceAll('-', ''));
+    const losuj = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const pula = [...GRY];
+    for (let i = pula.length - 1; i > 0; i--) {
+      const j = Math.floor(losuj() * (i + 1));
+      [pula[i], pula[j]] = [pula[j], pula[i]];
+    }
+    const liczba = 3 + Math.floor(losuj() * 3);
+    this.etapy.set(pula.slice(0, liczba).map(g => ({ ...g, ukonczona: false })));
+    this.indeks.set(0);
+    this.zapisz();
+  }
+
+  private zapisz(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    localStorage.setItem(this.klucz, JSON.stringify({
+      dzien: new Date().toISOString().slice(0, 10),
+      etapy: this.etapy(),
+      indeks: this.indeks()
+    }));
+  }
+
+  private wyczyscTimer(): void {
+    if (this.timer !== null) clearTimeout(this.timer);
+    this.timer = null;
+  }
 }
