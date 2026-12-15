@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WynikiService } from '../../uslugi/wyniki.service';
+import { WyzwaniaService } from '../../uslugi/wyzwania.service';
 
 @Component({
   selector: 'app-statystyki',
@@ -11,7 +12,10 @@ import { WynikiService } from '../../uslugi/wyniki.service';
 })
 export class Statystyki {
   private readonly wynikiService = inject(WynikiService);
+  private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
+  readonly historiaWyzwan = computed(() => [...this.wyzwaniaService.historia()]
+    .sort((a, b) => Number(b.przypiete) - Number(a.przypiete) || Date.parse(b.data) - Date.parse(a.data)));
 
   readonly liczbaProb = computed(() => this.wyniki().length);
   readonly najlepszyWynik = computed(() => {
@@ -25,11 +29,7 @@ export class Statystyki {
   readonly ostatnieWyniki = computed(() => [...this.wyniki()].reverse().slice(0, 10));
 
   formatujDate(data: string): string {
-    return new Date(data).toLocaleString('pl-PL', {
-      day: '2-digit',
-      month: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
+    return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
+  przelaczPrzypiecie(id: string): void { this.wyzwaniaService.przelaczPrzypiecie(id); }
 }
