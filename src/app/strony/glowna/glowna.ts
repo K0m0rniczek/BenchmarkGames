@@ -16,6 +16,7 @@ export class Glowna implements OnInit,OnDestroy {
  {slug:'uderz-krecika',nazwa:'Uderz krecika',opis:'Klikaj szybko pojawiające się cele.',kategoria:'REFLEKS',symbol:'✳',kolor:'czerwony',poziom:'Szybkość'}
  ];
  readonly widoczneGry=signal<MiniGra[]>([]);
+ readonly losowaMinigra=signal<MiniGra>(this.wszystkieGry[0]);
  readonly uruchamianaGra=signal<string|null>(null);
  private zegar:ReturnType<typeof setTimeout>|undefined;
  private opoznienie:ReturnType<typeof setTimeout>|undefined;
@@ -24,6 +25,6 @@ export class Glowna implements OnInit,OnDestroy {
  ngOnDestroy(){if(this.zegar)clearTimeout(this.zegar);if(this.opoznienie)clearTimeout(this.opoznienie);}
  otworzGre(gra:MiniGra){if(this.uruchamianaGra())return;this.uruchamianaGra.set(gra.slug);this.opoznienie=setTimeout(()=>void this.router.navigate(['/gra',gra.slug]),520);}
  get codzienneWyzwanie(){return this.wszystkieGry[3];}
- private losujGry(){const pula=[...this.wszystkieGry],wynik:MiniGra[]=[];while(wynik.length<4){wynik.push(pula.splice(Math.floor(Math.random()*pula.length),1)[0]);}this.widoczneGry.set(wynik);}
+ private losujGry(){const pula=[...this.wszystkieGry],wynik:MiniGra[]=[];while(wynik.length<4){wynik.push(pula.splice(Math.floor(Math.random()*pula.length),1)[0]);}this.widoczneGry.set(wynik);const pozostale=this.wszystkieGry.filter(g=>!wynik.some(w=>w.slug===g.slug));this.losowaMinigra.set(pozostale[Math.floor(Math.random()*pozostale.length)]);}
  private zaplanujLosowanie(){this.zegar=setTimeout(()=>{this.losujGry();this.zaplanujLosowanie();},20000+Math.floor(Math.random()*10001));}
 }
