@@ -70,3 +70,17 @@
 @media(max-width:760px){.strona-glowna{padding:36px 18px 52px}.strona-glowna:before{width:65px;height:65px;right:7px;top:5px}.hero{grid-template-columns:1fr;gap:35px;padding-bottom:48px}.hero h1{font-size:64px}.karta-dnia{min-height:285px}.sekcja-gier{padding-top:43px}.naglowek-sekcji h2{font-size:30px}.siatka-gier{grid-template-columns:1fr 1fr;grid-template-rows:145px 94px 145px;gap:12px;margin-top:22px}.karta-gry:nth-child(1){grid-column:1;grid-row:1}.karta-gry:nth-child(2){grid-column:2;grid-row:1}.karta-gry:nth-child(3){grid-column:1;grid-row:3}.karta-gry:nth-child(4){grid-column:2;grid-row:3}.losowa-minigra{grid-column:1/3;grid-row:2;justify-self:center;width:190px}.karta-dol{max-width:100%}.karta-symbol{right:25px;top:45px;font-size:30px}.karta-dol strong{font-size:16px}.karta-dol small{max-width:85%;font-size:9px}.status-gry{position:static;align-self:flex-start;margin-top:5px}.dolny-pasek{align-items:flex-start;flex-direction:column;margin-top:45px;padding:23px}.stopka{padding:22px 18px 28px;align-items:flex-start;flex-direction:column}}
 @media(max-width:390px){.hero h1{font-size:54px}.hero-akcje{gap:15px;flex-wrap:wrap}.naglowek-sekcji h2{font-size:27px}.karta-gry{padding:12px}.karta-dol strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* Motyw zeszytu — bez zmian w układzie i wymiarach elementów */
+:host{background:transparent!important;color:#34313a}
+.strona-glowna{background:transparent}
+.hero h1,.naglowek-sekcji h2,.dolny-pasek h2{font-family:'Caveat',cursive;font-weight:700;letter-spacing:0}
+.nadtytul{font-family:'Patrick Hand',cursive;letter-spacing:1.2px;text-transform:none;font-size:15px}
+.opis-hero,.karta-dol small,.dopisek-losowania,.dolny-pasek p:last-child{font-family:'Patrick Hand',cursive;font-size:15px}
+.przycisk-glowny,.link-prosty,.link-wszystkie,.karta-meta,.status-gry,.losowa-minigra small,.losowa-minigra>span{font-family:'Patrick Hand',cursive;font-size:14px}
+.karta-gry{background:rgba(255,254,249,.93);border-style:dashed;border-width:2px;border-radius:4px 8px 5px 7px;box-shadow:3px 3px 0 var(--kolor)}
+.karta-gry:before{border-style:dashed;opacity:.8}
+.karta-dnia{border-style:dashed;border-radius:5px 8px 4px 7px}
+.przycisk-glowny,.losowa-minigra,.dolny-pasek{border-style:dashed;border-radius:5px 7px 4px 8px}
+.stopka{border-top-style:dashed;font-family:'Patrick Hand',cursive}
