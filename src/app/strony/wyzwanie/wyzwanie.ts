@@ -45,7 +45,8 @@ export class Wyzwanie implements OnInit, OnDestroy {
   readonly komunikat = signal('');
   readonly aktywny = computed(() => this.etapy()[this.indeks()] ?? null);
   readonly zakonczone = computed(() => this.etapy().length > 0 && this.etapy().every(g => g.ukonczona));
-  readonly postep = computed(() => this.etapy().length ? Math.round((this.etapy().filter(g => g.ukonczona).length / this.etapy().length) * 100) : 0);
+  readonly liczbaUkonczonych = computed(() => this.etapy().filter(g => g.ukonczona).length);
+  readonly postep = computed(() => this.etapy().length ? Math.round((this.liczbaUkonczonych() / this.etapy().length) * 100) : 0);
   readonly najlepszaRoznica = computed(() => this.roznice().length ? Math.min(...this.roznice()) : null);
 
   ngOnInit(): void {
