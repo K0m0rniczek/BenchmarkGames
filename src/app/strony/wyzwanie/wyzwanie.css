@@ -74,3 +74,6 @@
 .quirk{background:rgba(222,211,255,.48);border-left-style:dashed;font-family:'Patrick Hand',cursive;font-size:17px}
 .pole-reakcji{border-style:dashed;border-radius:4px 7px 5px 8px;font-family:'Caveat',cursive;font-size:30px}
 .przycisk-dalej{border-style:dashed;border-radius:4px 7px 5px 8px;font-family:'Patrick Hand',cursive;font-size:15px}
+
+
+.tryb-testera{margin:14px 0 0;padding:7px 9px;background:#eee6ff;border:1px dashed #9d80c6;border-radius:5px;color:#6842a2;font-size:13px;font-weight:700}
