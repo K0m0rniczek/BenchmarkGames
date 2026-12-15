@@ -22,9 +22,11 @@
     <span class="dol"><span><strong>{{gra.nazwa}}</strong><small>{{gra.opis}}</small></span><em>{{gra.poziom}}</em></span>
    </button>
   }
-  <div class="srodek"><i></i> WYBIERZ<br> WYZWANIE</div>
+  <button type="button" class="losowa-karta kolor-{{losowaMinigra().kolor}}" [class.uruchamiana]="uruchamianaGra()===losowaMinigra().slug" [disabled]="uruchamianaGra()!==null" (click)="otworzGre(losowaMinigra())">
+   <small>LOSOWA MINIGRA</small><strong>{{losowaMinigra().nazwa}}</strong><span>Sprawdź się <b>↗</b></span>
+  </button>
  </div>
- <p class="podpis">Karty zmieniają się losowo. Kliknij wybraną grę, aby przejść do testu.</p>
+ <p class="podpis">Cztery gry tworzą główny układ, a pośrodku czeka dodatkowa losowa minigra.</p>
 </section>
 <section class="dolne" id="wszystkie-gry">
  <article class="wstep"><p class="etykieta">TWOJE WYNIKI</p><h2>Każdy wynik to <span>nowy rekord do pobicia.</span></h2><p>Graj bez zakładania konta. W przyszłości dodamy możliwość zapisywania rekordów i porównywania wyników w globalnych rankingach.</p></article>
