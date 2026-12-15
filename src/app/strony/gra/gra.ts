@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WSZYSTKIE_GRY } from '../../dane/gry';
 import { WynikiService } from '../../uslugi/wyniki.service';
+import { ReakcjaService } from '../../uslugi/reakcja.service';
 
 type StanReakcji = 'start' | 'czekanie' | 'teraz' | 'zaWczesnie' | 'wynik';
 const TEKSTY = [
@@ -20,6 +21,7 @@ const TEKSTY = [
 export class Gra implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly wynikiService = inject(WynikiService);
+  private readonly reakcjaService = inject(ReakcjaService);
   readonly nazwa = signal('Nie znaleziono gry');
   readonly opis = signal('Ta gra nie istnieje w katalogu.');
   readonly slug = signal('');
@@ -32,6 +34,9 @@ export class Gra implements OnInit, OnDestroy {
   readonly czasPisania = signal<number | null>(null);
   readonly zakonczonePisanie = signal(false);
   readonly startPisania = signal<number | null>(null);
+  readonly czasyProb = signal<number[]>([]);
+  readonly dzwiekWlaczone = this.reakcjaService.dzwiekWlaczone;
+  readonly medianaCzasu = computed(() => this.mediana(this.czasyProb()));
   readonly literyTekstu = computed(() => Array.from(this.tekst()));
   readonly poprawneZnaki = computed(() => Array.from(this.wpisanyTekst()).filter((znak, i) => znak === this.literyTekstu()[i]).length);
   readonly bledyPisania = computed(() => Array.from(this.wpisanyTekst()).filter((znak, i) => znak !== this.literyTekstu()[i]).length);
@@ -43,7 +48,6 @@ export class Gra implements OnInit, OnDestroy {
     return czasy.length ? Math.min(...czasy) : null;
   });
 
-  private timer: ReturnType<typeof setTimeout> | undefined;
   private momentStartu = 0;
 
   ngOnInit(): void {
@@ -55,27 +59,38 @@ export class Gra implements OnInit, OnDestroy {
     this.czySzybkoscPisania.set(gra.slug === 'szybkosc-pisania');
   }
 
-  ngOnDestroy(): void { if (this.timer) clearTimeout(this.timer); }
+  ngOnDestroy(): void { this.reakcjaService.anuluj(); }
 
   kliknijPlansze(): void {
     const stan = this.stan();
     if (stan === 'start') { this.rozpocznijTest(); return; }
     if (stan === 'czekanie') {
-      if (this.timer) clearTimeout(this.timer);
+      this.reakcjaService.anuluj();
       this.stan.set('zaWczesnie'); return;
     }
     if (stan === 'teraz') {
       const czas = Math.round(performance.now() - this.momentStartu);
+      if (czas < 80) {
+        this.reakcjaService.anuluj();
+        this.stan.set('zaWczesnie');
+        return;
+      }
       this.ostatniCzas.set(czas); this.wynikiService.dodajWynik(czas); this.stan.set('wynik');
+      this.czasyProb.update(czasy => [...czasy, czas].slice(-3));
     }
   }
 
   rozpocznijTest(): void {
-    if (this.timer) clearTimeout(this.timer);
+    this.reakcjaService.anuluj();
+    if (this.czasyProb().length >= 3) this.czasyProb.set([]);
     this.ostatniCzas.set(null); this.stan.set('czekanie');
-    const opoznienie = 1200 + Math.floor(Math.random() * 2600);
-    this.timer = setTimeout(() => { this.momentStartu = performance.now(); this.stan.set('teraz'); }, opoznienie);
+    this.reakcjaService.zaplanujSygnal(moment => {
+      this.momentStartu = moment;
+      this.stan.set('teraz');
+    });
   }
+
+  przelaczDzwiek(): void { this.reakcjaService.przelaczDzwiek(); }
 
   aktualizujPisanie(event: Event): void {
     if (this.zakonczonePisanie()) return;
@@ -95,5 +110,14 @@ export class Gra implements OnInit, OnDestroy {
     const nowy = pozostale[Math.floor(Math.random() * pozostale.length)] ?? TEKSTY[0];
     this.tekst.set(nowy); this.wpisanyTekst.set(''); this.czasPisania.set(null);
     this.startPisania.set(null); this.zakonczonePisanie.set(false);
+  }
+
+  private mediana(czasy: number[]): number | null {
+    if (!czasy.length) return null;
+    const posortowane = [...czasy].sort((a, b) => a - b);
+    const srodek = Math.floor(posortowane.length / 2);
+    return posortowane.length % 2
+      ? posortowane[srodek]
+      : Math.round((posortowane[srodek - 1] + posortowane[srodek]) / 2);
   }
 }

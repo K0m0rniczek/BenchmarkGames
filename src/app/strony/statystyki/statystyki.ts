@@ -26,6 +26,14 @@ export class Statystyki {
     const czasy = this.wyniki().map(wynik => wynik.czas);
     return czasy.length ? Math.round(czasy.reduce((suma, czas) => suma + czas, 0) / czasy.length) : null;
   });
+  readonly medianaWyniku = computed(() => {
+    const czasy = this.wyniki().map(wynik => wynik.czas).sort((a, b) => a - b);
+    if (!czasy.length) return null;
+    const srodek = Math.floor(czasy.length / 2);
+    return czasy.length % 2
+      ? czasy[srodek]
+      : Math.round((czasy[srodek - 1] + czasy[srodek]) / 2);
+  });
   readonly ostatnieWyniki = computed(() => [...this.wyniki()].reverse().slice(0, 10));
 
   formatujDate(data: string): string {

@@ -38,21 +38,29 @@
         <p class="nadtytul">TEST REFLEKSU / 01</p><h1>Czas reakcji</h1>
         <p>Po rozpoczęciu poczekaj na zielony sygnał. Kliknij pole dopiero wtedy — wcześniejszy klik oznacza falstart.</p>
       </header>
+      <button type="button" class="przelacznik-dzwieku" [attr.aria-pressed]="dzwiekWlaczone()" (click)="przelaczDzwiek()">
+        {{ dzwiekWlaczone() ? 'Dźwięk: włączony' : 'Dźwięk: wyłączony' }}
+      </button>
       <button type="button" class="plansza" [class.czekanie]="stan() === 'czekanie'" [class.teraz]="stan() === 'teraz'"
         [class.falstart]="stan() === 'zaWczesnie'" [class.rezultat]="stan() === 'wynik'"
-        [disabled]="stan() === 'zaWczesnie' || stan() === 'wynik'" (click)="kliknijPlansze()" aria-live="polite">
+        [disabled]="stan() === 'zaWczesnie' || stan() === 'wynik'" (click)="kliknijPlansze()"
+        [attr.aria-label]="stan() === 'teraz' ? 'Sygnal zielony. Kliknij teraz!' : stan() === 'czekanie' ? 'Czekaj na sygnał zielony' : 'Pole testu czasu reakcji'"
+        aria-live="polite">
         @switch (stan()) {
           @case ('start') { <span>GOTOWY?</span><strong>Kliknij, aby rozpocząć</strong> }
           @case ('czekanie') { <span>CHWILA CIERPLIWOŚCI</span><strong>Czekaj na zielone...</strong> }
           @case ('teraz') { <span>TERAZ!</span><strong>KLIKNIJ!</strong> }
           @case ('zaWczesnie') { <span>FALSTART</span><strong>Za wcześnie!</strong> }
-          @case ('wynik') { <span>TWÓJ CZAS</span><strong>{{ ostatniCzas() }} ms</strong> }
+          @case ('wynik') {
+            @if (czasyProb().length >= 3) { <span>MEDIANA Z 3 PRÓB</span><strong>{{ medianaCzasu() }} ms</strong> }
+            @else { <span>TWÓJ CZAS · PRÓBA {{ czasyProb().length }}/3</span><strong>{{ ostatniCzas() }} ms</strong> }
+          }
         }
       </button>
-      @if (stan() === 'zaWczesnie') { <div class="wynik-komunikat"><p>Nie klikaj, dopóki pole nie zmieni się na zielone. Spróbuj jeszcze raz.</p><button type="button" class="przycisk" (click)="rozpocznijTest()">Spróbuj ponownie</button></div> }
+      @if (stan() === 'zaWczesnie') { <div class="wynik-komunikat"><p>Falstart — nie klikaj, dopóki pole nie zmieni się na zielone. Próba nie została zaliczona.</p><button type="button" class="przycisk" (click)="rozpocznijTest()">Spróbuj ponownie</button></div> }
       @if (stan() === 'wynik') {
         <div class="wynik-komunikat"><p>{{ najlepszyWynik() === ostatniCzas() ? 'To Twój najlepszy zapisany wynik!' : 'Dobra próba. Sprawdź, czy następnym razem uda się szybciej.' }}</p>
-          <button type="button" class="przycisk" (click)="rozpocznijTest()">Jeszcze raz</button><a class="link-statystyki" routerLink="/statystyki">Zobacz swoje statystyki →</a></div>
+          <button type="button" class="przycisk" (click)="rozpocznijTest()">{{ czasyProb().length >= 3 ? 'Jeszcze 3 próby' : 'Następna próba' }}</button><a class="link-statystyki" routerLink="/statystyki">Zobacz swoje statystyki →</a></div>
       }
       <div class="instrukcja"><span>1. Kliknij pole</span><span>2. Poczekaj na zielony kolor</span><span>3. Kliknij najszybciej, jak potrafisz</span></div>
     </section>

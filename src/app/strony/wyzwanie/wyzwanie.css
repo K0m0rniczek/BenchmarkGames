@@ -36,7 +36,9 @@
 .reakcja-info span{color:#887f9c;font-size:8px;font-weight:1000;letter-spacing:1px}
 .reakcja-info strong{font-family:'Fredoka',sans-serif;font-size:22px}
 .reakcja-info small{color:#887f9c;font-size:9px;font-weight:800}
-.pole-reakcji{width:100%;min-height:155px;display:grid;place-items:center;border:2px solid #2c2440;border-radius:11px;color:#2c2440;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;cursor:pointer;transition:background .12s}
+.pole-reakcji{width:100%;min-height:155px;display:grid;place-items:center;border:2px solid #2c2440;border-radius:11px;color:#2c2440;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;cursor:pointer;transition:none}
+.przelacznik-dzwieku{display:block;margin:0 0 12px auto;padding:7px 10px;border:1.5px solid #2c2440;border-radius:8px;background:#fff;color:#35254f;font-size:10px;font-weight:900;cursor:pointer}
+.przelacznik-dzwieku[aria-pressed="true"]{background:#e3d7ff}
 .pole-reakcji.start{background:#ded3ff}
 .pole-reakcji.czekaj{background:#ffb6a9}
 .pole-reakcji.gotowy{background:#83dfb9}

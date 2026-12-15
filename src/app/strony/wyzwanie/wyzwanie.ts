@@ -2,11 +2,12 @@ import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, signal } f
 import { isPlatformBrowser } from '@angular/common';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
+import { ReakcjaService } from '../../uslugi/reakcja.service';
 
 type GraDnia = { slug: string; nazwa: string; quirk: string; opis: string; ukonczona: boolean; };
 type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
 const GRY: Omit<GraDnia, 'ukonczona'>[] = [
-  { slug: 'czas-reakcji', nazwa: 'Czas reakcji', quirk: 'Zatrzymaj licznik jak najbliżej 3,00 sekundy. Masz 3 próby, a idealny wynik mieści się w granicy ±100 ms.', opis: 'Kliknij przycisk, aby rozpocząć. Poczekaj na sygnał i kliknij ponownie możliwie blisko 3 sekund.' },
+  { slug: 'czas-reakcji', nazwa: 'Czas reakcji', quirk: 'Wykonaj 3 próby i zareaguj jak najszybciej po zielonym sygnale.', opis: 'Kliknij przycisk, poczekaj na zielony sygnał i kliknij ponownie możliwie szybko.' },
   { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 celów, a każdy kolejny będzie mniejszy.', opis: 'Specjalna wersja Trenera celności jest jeszcze przygotowywana.' },
   { slug: 'pamiec-kwadraty', nazwa: 'Pamięć: kwadraty', quirk: 'Zapamiętaj układ po krótkim podglądzie.', opis: 'Specjalna wersja Pamięci kwadratów jest jeszcze przygotowywana.' },
   { slug: 'pamiec-liczb', nazwa: 'Pamięć liczb', quirk: 'Zapamiętaj ciąg cyfr bez ponownego podglądu.', opis: 'Specjalna wersja Pamięci liczb jest jeszcze przygotowywana.' },
@@ -20,7 +21,7 @@ const GRY: Omit<GraDnia, 'ukonczona'>[] = [
 export class Wyzwanie implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly historiaService = inject(WyzwaniaService);
-  private timer: ReturnType<typeof setTimeout> | null = null;
+  private readonly reakcjaService = inject(ReakcjaService);
   private startedAt = 0;
   private readonly klucz = 'benchmarkgames-wyzwanie-dnia-v2';
   private zapisanoHistorie = false;
@@ -33,31 +34,44 @@ export class Wyzwanie implements OnInit, OnDestroy {
   readonly roznice = signal<number[]>([]);
   readonly komunikat = signal('');
   readonly trybTestera = signal(false);
+  readonly dzwiekWlaczone = this.reakcjaService.dzwiekWlaczone;
   readonly aktywny = computed(() => this.etapy()[this.indeks()] ?? null);
   readonly zakonczone = computed(() => this.etapy().length > 0 && this.etapy().every(g => g.ukonczona));
   readonly liczbaUkonczonych = computed(() => this.etapy().filter(g => g.ukonczona).length);
   readonly postep = computed(() => this.etapy().length ? Math.round((this.liczbaUkonczonych() / this.etapy().length) * 100) : 0);
   readonly najlepszaRoznica = computed(() => this.roznice().length ? Math.min(...this.roznice()) : null);
+  readonly medianaCzasu = computed(() => this.mediana(this.roznice()));
+  przelaczDzwiek(): void { this.reakcjaService.przelaczDzwiek(); }
 
   ngOnInit(): void { if (isPlatformBrowser(this.platformId)) this.wczytajLubLosuj(); }
-  ngOnDestroy(): void { this.wyczyscTimer(); }
+  ngOnDestroy(): void { this.reakcjaService.anuluj(); }
 
   rozpocznijProbe(): void {
     if (!['start', 'wynik', 'falstart'].includes(this.stan()) || this.proby() >= 3) return;
     this.komunikat.set('Obserwuj pole. Kliknij ponownie, gdy zmieni kolor.');
     this.stan.set('czekaj');
-    this.timer = setTimeout(() => { this.stan.set('gotowy'); this.startedAt = performance.now(); }, 1400 + Math.random() * 2600);
+    this.reakcjaService.zaplanujSygnal(moment => {
+      this.startedAt = moment;
+      this.stan.set('gotowy');
+    });
   }
 
   kliknijPole(): void {
     if (this.stan() === 'czekaj') {
-      this.wyczyscTimer(); this.proby.update(v => v + 1); this.stan.set('falstart');
+      this.reakcjaService.anuluj(); this.proby.update(v => v + 1); this.stan.set('falstart');
       this.komunikat.set('Za wcześnie! To była próba.'); return;
     }
     if (this.stan() !== 'gotowy') return;
-    const roznica = Math.round(Math.abs((performance.now() - this.startedAt) - 3000));
-    this.roznice.update(v => [...v, roznica]); this.proby.update(v => v + 1); this.stan.set('wynik');
-    this.komunikat.set(roznica <= 100 ? 'Świetnie! Trafiłeś w tolerancję ±100 ms.' : `Różnica od celu: ${roznica} ms. Spróbuj ponownie.`);
+    const czas = Math.round(performance.now() - this.startedAt);
+    if (czas < 80) {
+      this.reakcjaService.anuluj();
+      this.proby.update(v => v + 1);
+      this.stan.set('falstart');
+      this.komunikat.set('Zbyt szybki klik! To falstart i próba nie zostanie zaliczona.');
+      return;
+    }
+    this.roznice.update(v => [...v, czas]); this.proby.update(v => v + 1); this.stan.set('wynik');
+    this.komunikat.set(czas <= 250 ? 'Bardzo szybka reakcja!' : czas <= 400 ? 'Dobry wynik!' : 'Spróbuj ponownie — możesz być szybszy.');
   }
 
   kolejnaProbaLubDalej(): void {
@@ -70,7 +84,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   }
 
   powtorzJakoTester(): void {
-    this.wyczyscTimer();
+    this.reakcjaService.anuluj();
     this.etapy.update(lista => lista.map(g => ({ ...g, ukonczona: false })));
     this.indeks.set(0); this.trybTestera.set(true); this.zapisanoHistorie = false;
     this.resetReakcji(); this.zapisz();
@@ -88,7 +102,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   }
 
   private resetReakcji(): void {
-    this.wyczyscTimer(); this.stan.set('start'); this.proby.set(0); this.roznice.set([]); this.komunikat.set('');
+    this.reakcjaService.anuluj(); this.stan.set('start'); this.proby.set(0); this.roznice.set([]); this.komunikat.set('');
   }
 
   private wczytajLubLosuj(): void {
@@ -124,5 +138,14 @@ export class Wyzwanie implements OnInit, OnDestroy {
       }));
     } catch { /* Pamięć przeglądarki może być niedostępna. */ }
   }
-  private wyczyscTimer(): void { if (this.timer !== null) clearTimeout(this.timer); this.timer = null; }
+  private wyczyscTimer(): void { this.reakcjaService.anuluj(); }
+
+  private mediana(czasy: number[]): number | null {
+    if (!czasy.length) return null;
+    const posortowane = [...czasy].sort((a, b) => a - b);
+    const srodek = Math.floor(posortowane.length / 2);
+    return posortowane.length % 2
+      ? posortowane[srodek]
+      : Math.round((posortowane[srodek - 1] + posortowane[srodek]) / 2);
+  }
 }

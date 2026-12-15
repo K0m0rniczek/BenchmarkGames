@@ -8,7 +8,7 @@
 .nadtytul{margin:0 0 10px;color:#7546c8;font-size:9px;font-weight:1000;letter-spacing:2.3px}
 .naglowek-gry h1,.niedostepna h1{margin:0;font-family:'Fredoka',sans-serif;font-size:46px;font-weight:600;letter-spacing:-1px}
 .naglowek-gry>p:last-child{max-width:500px;margin:12px auto 0;color:#756e88;font-size:12px;line-height:1.65;font-weight:700}
-.plansza{width:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:28px 0 0;padding:20px;background:#ded3ff;border:2px solid #2c2440;border-radius:15px;color:#35254f;cursor:pointer;transition:background .12s,color .12s,transform .12s}
+.plansza{width:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:28px 0 0;padding:20px;background:#ded3ff;border:2px solid #2c2440;border-radius:15px;color:#35254f;cursor:pointer;transition:none}
 .plansza:hover{transform:scale(1.01)}
 .plansza span{font-size:9px;font-weight:1000;letter-spacing:2px}
 .plansza strong{font-family:'Fredoka',sans-serif;font-size:29px;font-weight:600}
@@ -17,6 +17,8 @@
 .plansza.falstart{background:#ce5969;color:#fff;cursor:default}
 .plansza.rezultat{background:#f6d66b;color:#35254f;cursor:default}
 .plansza:focus-visible,.przycisk:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
+.przelacznik-dzwieku{display:block;margin:14px auto -14px;padding:7px 10px;border:1.5px solid #2c2440;border-radius:8px;background:#fff;color:#35254f;font-size:10px;font-weight:900;cursor:pointer}
+.przelacznik-dzwieku[aria-pressed="true"]{background:#e3d7ff}
 .wynik-komunikat{padding:17px 10px 0;text-align:center}
 .wynik-komunikat p{margin:0 0 13px;color:#756e88;font-size:12px;font-weight:700}
 .przycisk{display:inline-block;padding:11px 17px;background:#7546c8;border:2px solid #2c2440;border-radius:9px;color:#fff;text-decoration:none;font-size:11px;font-weight:1000;cursor:pointer;box-shadow:3px 3px 0 #2c2440}

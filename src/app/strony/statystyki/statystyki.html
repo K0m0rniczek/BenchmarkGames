@@ -8,7 +8,7 @@
   <section class="podsumowanie">
     <article class="kafelek-stat"><span>Wykonane próby</span><strong>{{ liczbaProb() }}</strong><small>łącznie zapisanych wyników</small></article>
     <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy czas reakcji</small></article>
-    <article class="kafelek-stat"><span>Średni wynik</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>średnia ze wszystkich prób</small></article>
+    <article class="kafelek-stat"><span>Mediana</span><strong>{{ medianaWyniku() === null ? '—' : medianaWyniku() + ' ms' }}</strong><small>środkowy wynik ze wszystkich prób</small></article>
   </section>
 
   <section class="historia historia-wyzwan">

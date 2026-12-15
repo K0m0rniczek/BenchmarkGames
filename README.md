@@ -1,59 +1,52 @@
-# BenchmarkGames
+# BenchmarkGames - ulepszenie minigry Czas reakcji
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+## Zakres zmian
 
-## Development server
+Minigra "Czas reakcji" została poprawiona pod kątem sprawiedliwego i szybkiego pomiaru reakcji.
 
-To start a local development server, run:
+### Natychmiastowa zmiana koloru
 
-```bash
-ng serve
-```
+- Usunięto animację i przejścia CSS zmieniające czerwony stan na zielony.
+- Pole przełącza się bez opóźnienia, dzięki czemu użytkownik otrzymuje zielony sygnał natychmiast.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Precyzyjny pomiar
 
-## Code scaffolding
+- Dodano wspólny serwis odpowiedzialny za losowanie opóźnienia i wyświetlanie sygnału.
+- Sygnal jest uruchamiany z poziomu `requestAnimationFrame`.
+- Moment pojawienia się zielonego pola jest zapisywany przez `performance.now()`.
+- Oba widoki minigry używają teraz tej samej logiki pomiaru.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Poprawiona losowość
 
-```bash
-ng generate component component-name
-```
+- Zastąpiono jeden ciągły zakres losowym wyborem jednego z kilku przedziałów czasowych.
+- Opóźnienia są trudniejsze do przewidzenia i nie zaczynają się natychmiast po starcie.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Falstarty i niepoprawne kliknięcia
 
-```bash
-ng generate --help
-```
+- Kliknięcie przed zielonym sygnałem oznacza falstart i kończy bieżącą próbę.
+- Kliknięcie szybsze niż 80 ms jest traktowane jako nieprawidłowa reakcja.
+- Falstart blokuje ponowne wliczenie próby do wyniku.
 
-## Building
+### Trzy próby i mediana
 
-To build the project run:
+- Dodano grupę trzech prób w widoku testu.
+- Wynik jednego testu jest zapisywany z numerem bieżącej próby.
+- Po trzech próbach wyświetlana jest mediana pomiarów.
+- Mediana została dodana do strony statystyk.
 
-```bash
-ng build
-```
+### Dźwiękowy sygnał
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- Dodano opcjonalny dźwięk pojawiający się jednocześnie z zielonym sygnałem.
+- Użytkownik może włączyć lub wyłączyć dźwięk przyciskiem.
+- Dźwięk jest wyłącznie dodatkiem i nie może blokować pomiaru.
 
-## Running unit tests
+### Dostępność i czytelność
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Zielony stan zawiera jednoznaczną informację tekstową "KLIKNIJ TERAZ!".
+- Dodano opis dźwięku i stan przycisku dla technologii wspomagających.
+- Stany czerwony, zielony i falstartu mają jasno opisane komunikaty.
 
-```bash
-ng test
-```
+### Statystyki
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Dodano mediana czasu reakcji obok najlepszego i średniego wyniku.
+- Zapisane wyniki pozostają zgodne z dotychczasowym formatem historii.
