@@ -84,3 +84,21 @@
 .karta-dnia{border-style:dashed;border-radius:5px 8px 4px 7px}
 .przycisk-glowny,.losowa-minigra,.dolny-pasek{border-style:dashed;border-radius:5px 7px 4px 8px}
 .stopka{border-top-style:dashed;font-family:'Patrick Hand',cursive}
+
+
+/* Odręczne dekoracje w tle siatki — nie wpływają na układ kafelków */
+.siatka-gier{position:relative;isolation:isolate}
+.dekoracje-gier{position:absolute;z-index:-1;inset:-38px -34px;width:calc(100% + 68px);height:calc(100% + 76px);overflow:visible;pointer-events:none}
+.dekoracje-gier path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 7;opacity:.78}
+.dekoracje-gier .rysunek-fioletowy{stroke:#8d68ca}
+.dekoracje-gier .rysunek-koralowy{stroke:#f17d6b}
+.dekoracje-gier .rysunek-mietowy{stroke:#62bcae}
+.dekoracje-gier .rysunek-zolty{stroke:#d9ae3d}
+.karta-gry,.losowa-minigra{z-index:1}
+.hero h1{font-size:clamp(62px,7vw,91px)}
+.naglowek-sekcji h2,.dolny-pasek h2{font-size:clamp(39px,4vw,45px)}
+.opis-hero,.karta-dol small,.dopisek-losowania,.dolny-pasek p:last-child{font-size:16px;line-height:1.55}
+.karta-dol strong{font-size:23px}
+.karta-dol small{font-size:13px}
+.karta-meta,.status-gry,.losowa-minigra small,.losowa-minigra>span,.przycisk-glowny,.link-prosty,.link-wszystkie{font-size:15px}
+@media(max-width:760px){.dekoracje-gier{inset:-20px -10px;width:calc(100% + 20px);height:calc(100% + 40px)}.karta-dol small{font-size:12px}.hero h1{font-size:64px}}
