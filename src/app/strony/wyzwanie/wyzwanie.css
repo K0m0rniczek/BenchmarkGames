@@ -1,31 +1,62 @@
 :host{display:block;min-height:100vh;background:#f2efff;color:#2c2440}
 *{box-sizing:border-box}
-.podstrona{max-width:960px;margin:0 auto;padding:54px 28px 75px}
-.naglowek-podstrony{padding:23px 25px 25px;background:#ded3ff;border:2px solid #2c2440;border-radius:18px 13px 19px 12px;box-shadow:5px 5px 0 #2c2440}
-.nadtytul{margin:0 0 10px;color:#7546c8;font-size:10px;font-weight:1000;letter-spacing:2px}
-.naglowek-podstrony h1{margin:0;font-family:'Fredoka',sans-serif;font-size:56px;font-weight:600;letter-spacing:-1.3px}
-.data-wyzwania{margin:9px 0 0;color:#756e88;font-size:12px;font-weight:800;text-transform:capitalize}
-.karta-wyzwania{position:relative;max-width:690px;margin:34px auto 0;padding:27px 34px 32px;background:#fffefe;border:2px solid #2c2440;border-radius:18px 13px 19px 12px;box-shadow:7px 7px 0 #7546c8}
-.numer-wyzwania{display:flex;justify-content:space-between;color:#887f9c;font-size:9px;font-weight:1000;letter-spacing:2px}
-.numer-wyzwania b{color:#ff806d;font-size:13px}
-.symbol-wyzwania{width:77px;height:77px;display:grid;place-items:center;margin:23px 0 14px;background:#f6d66b;border:2px solid #2c2440;border-radius:22px;color:#7546c8;font-size:45px;line-height:1;transform:rotate(-6deg);box-shadow:4px 4px 0 #2c2440}
-.etykieta{margin:0 0 8px;color:#7546c8;font-size:9px;font-weight:1000;letter-spacing:2px}
-.karta-wyzwania h2{max-width:540px;margin:0;font-family:'Fredoka',sans-serif;font-size:36px;font-weight:600;line-height:1.08;letter-spacing:-.5px}
-.opis-wyzwania{max-width:550px;margin:14px 0 22px;color:#756e88;font-size:13px;line-height:1.7;font-weight:700}
-.cel{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#d9f2ec;border:1.5px solid #2c2440;border-radius:11px}
-.cel span{color:#5f7480;font-size:8px;font-weight:1000;letter-spacing:1.5px}
-.cel strong{font-family:'Fredoka',sans-serif;font-size:21px;font-weight:600}
-.cel small{color:#687181;font-size:10px;font-weight:700}
-.postep-opis{display:flex;justify-content:space-between;margin:23px 0 8px;color:#756e88;font-size:11px;font-weight:900}
-.postep-opis strong{color:#35254f;font-family:'Fredoka',sans-serif;font-size:16px}
-.pasek-postepu{height:11px;background:#e8e1f4;border:1.5px solid #2c2440;border-radius:20px;overflow:hidden}
+.podstrona{max-width:1120px;margin:0 auto;padding:48px 28px 76px}
+.naglowek-podstrony{padding:25px 28px 27px;background:#ded3ff;border:2px solid #2c2440;border-radius:18px 13px 19px 12px;box-shadow:5px 5px 0 #2c2440}
+.nadtytul{margin:0 0 9px;color:#7546c8;font-size:10px;font-weight:1000;letter-spacing:2px}
+.naglowek-podstrony h1{margin:0;font-family:'Fredoka',sans-serif;font-size:54px;font-weight:600;letter-spacing:-1.3px}
+.data-wyzwania{margin:7px 0 0;color:#756e88;font-size:12px;font-weight:800;text-transform:capitalize}
+.wprowadzenie{max-width:700px;margin:13px 0 0;color:#655b79;font-size:13px;line-height:1.6;font-weight:700}
+.uklad-wyzwania{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start;margin-top:28px}
+.lista-panel,.panel-glowny{background:#fffefe;border:2px solid #2c2440;border-radius:17px 12px 18px 13px;box-shadow:6px 6px 0 #7546c8}
+.lista-panel{padding:20px}
+.lista-naglowek,.panel-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#887f9c;font-size:9px;font-weight:1000;letter-spacing:1.3px}
+.lista-naglowek strong{color:#7546c8;font-size:9px}
+.lista-etapow{display:grid;gap:9px;margin:18px 0 22px;padding:0;list-style:none}
+.lista-etapow li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center;min-height:49px;padding:8px 9px;border:1.5px solid #e6e0ef;border-radius:10px;background:#fbfaff}
+.lista-etapow li.aktywny{background:#eee7ff;border-color:#7546c8;box-shadow:2px 2px 0 #7546c8}
+.lista-etapow li.zrobiony{background:#e2f5ee;border-color:#8bcdb9}
+.numer{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#eee8f8;color:#7546c8;font-size:10px;font-weight:1000}
+.zrobiony .numer{background:#79d3b9;color:#244a40}
+.nazwa{font-size:11px;font-weight:900}
+.status{color:#8b829b;font-size:7px;font-weight:1000;letter-spacing:.7px}
+.status.teraz{color:#7546c8}
+.status.ukryte{color:#aaa3b5}
+.postep-opis{display:flex;justify-content:space-between;margin:0 0 8px;color:#756e88;font-size:10px;font-weight:900}
+.postep-opis strong{color:#35254f;font-family:'Fredoka',sans-serif;font-size:15px}
+.pasek-postepu{height:10px;overflow:hidden;border:1.5px solid #2c2440;border-radius:20px;background:#e8e1f4}
 .pasek-postepu span{display:block;height:100%;background:#79d3c4;border-right:2px solid #2c2440;transition:width .2s}
-.komunikat-postep,.komunikat-gotowe{margin:9px 0 0;color:#8a819a;font-size:10px;font-weight:700}
-.komunikat-gotowe{color:#3f896d;font-weight:1000}
-.dzisiejszy-rekord{margin:12px 0 0;color:#756e88;font-size:11px}
-.dzisiejszy-rekord strong{color:#35254f}
-.przycisk{display:inline-flex;align-items:center;gap:22px;margin-top:24px;padding:13px 18px;background:#7546c8;border:2px solid #2c2440;color:white;text-decoration:none;border-radius:10px;font-size:11px;font-weight:1000;box-shadow:4px 4px 0 #2c2440}
-.przycisk span{color:#f6d66b}
-.przycisk:hover{background:#6335b3;color:white}
-.uwaga{max-width:690px;margin:18px auto 0;color:#948ba5;font-size:10px;font-weight:700}
-@media(max-width:600px){.podstrona{padding:38px 17px 55px}.naglowek-podstrony h1{font-size:45px}.karta-wyzwania{padding:23px 19px 27px}.karta-wyzwania h2{font-size:29px}}
+.panel-glowny{padding:24px 27px 28px}
+.panel-meta{margin-bottom:20px}
+.znacznik{display:inline-block;padding:6px 9px;background:#f6d66b;border:1px solid #2c2440;border-radius:6px;color:#5a4520;font-size:8px;font-weight:1000;letter-spacing:1px}
+.panel-glowny h2{margin:13px 0 8px;font-family:'Fredoka',sans-serif;font-size:35px;font-weight:600;line-height:1.1}
+.quirk{margin:0;padding:13px 15px;border-left:4px solid #7546c8;background:#f0eaff;color:#46345f;font-size:13px;line-height:1.6;font-weight:900}
+.opis{margin:14px 0 20px;color:#756e88;font-size:12px;line-height:1.7;font-weight:700}
+.reakcja{padding:17px;background:#faf8ff;border:1.5px solid #ded5ed;border-radius:13px}
+.reakcja-info{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+.reakcja-info span{color:#887f9c;font-size:8px;font-weight:1000;letter-spacing:1px}
+.reakcja-info strong{font-family:'Fredoka',sans-serif;font-size:22px}
+.reakcja-info small{color:#887f9c;font-size:9px;font-weight:800}
+.pole-reakcji{width:100%;min-height:155px;display:grid;place-items:center;border:2px solid #2c2440;border-radius:11px;color:#2c2440;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;cursor:pointer;transition:background .12s}
+.pole-reakcji.start{background:#ded3ff}
+.pole-reakcji.czekaj{background:#ffb6a9}
+.pole-reakcji.gotowy{background:#83dfb9}
+.pole-reakcji.falstart{background:#ffb6a9;cursor:default}
+.pole-reakcji.wynik{background:#f6d66b;cursor:default}
+.komunikat{min-height:34px;margin:11px 0;color:#756e88;font-size:11px;font-weight:800}
+.proby{color:#887f9c;font-size:9px;font-weight:1000;letter-spacing:1px}
+.proby strong{color:#7546c8}
+.przycisk-dalej{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:11px 15px;background:#7546c8;border:2px solid #2c2440;border-radius:9px;color:white;font-size:10px;font-weight:1000;cursor:pointer;box-shadow:3px 3px 0 #2c2440}
+.przycisk-dalej:hover{background:#6335b3}
+.placeholder{display:grid;justify-items:start;gap:10px;padding:24px;background:#fbf8ff;border:2px dashed #b6a5d6;border-radius:12px}
+.placeholder-ikona{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#f6d66b;color:#7546c8;font-size:25px}
+.placeholder strong{font-family:'Fredoka',sans-serif;font-size:20px}
+.placeholder p{margin:0;color:#756e88;font-size:11px;line-height:1.6}
+.ukonczone-info{margin-top:14px;color:#3f896d;font-size:11px;font-weight:900}
+.podsumowanie{max-width:650px;margin:30px auto;padding:32px}
+.podsumowanie h2{font-size:38px}
+.podsumowanie p{color:#756e88;font-size:13px}
+.podsumowanie .pasek-postepu{margin:22px 0 9px}
+.podsumowanie>strong{font-size:11px;color:#3f896d}
+.uwaga{margin:22px 0 0;color:#948ba5;font-size:10px;font-weight:700}
+@media(max-width:800px){.uklad-wyzwania{grid-template-columns:1fr}.lista-panel{order:1}.panel-glowny{order:0}}
+@media(max-width:600px){.podstrona{padding:35px 16px 55px}.naglowek-podstrony h1{font-size:43px}.panel-glowny{padding:21px 17px}.panel-glowny h2{font-size:29px}.lista-panel{padding:16px}}
