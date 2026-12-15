@@ -1,4 +1,4 @@
-# BenchmarkGames
+# BenchmarkGames [![Website](https://img.shields.io/badge/GitHub%20Pages-Visit%20Website-blue?logo=github&logoColor=white)](https://m0bli.github.io/BenchmarkGames/)
 
 ## Nowe funkcje
 
