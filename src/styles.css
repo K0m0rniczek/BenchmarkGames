@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;500;600;700&family=Patrick+Hand&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900;1000&display=swap');
 @import "bootstrap/dist/css/bootstrap.css";
 
@@ -21,7 +21,7 @@ body{
   min-width:320px;
   color:var(--ink);
   font-family:'Patrick Hand','Segoe UI',Arial,sans-serif;
-  font-size:17px;
+  font-size:18px;
   font-weight:400;
   background-color:#fffdf5;
   background-image:
@@ -45,8 +45,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit}
 ::selection{color:#fff;background:#7546c8}
 h1,h2,h3,h4,.nadtytul,.karta-dol strong,.karta-katalogu h2,.panel-glowny h2,.naglowek-gry h1,.niedostepna h1{
-  font-family:'Caveat','Patrick Hand',cursive!important;
+  font-family:'Kalam','Patrick Hand',cursive!important;
   font-weight:700!important;
   letter-spacing:0!important;
 }
 p,small,button,a,input,td,th,label,strong,span{font-family:'Patrick Hand','Segoe UI',Arial,sans-serif}
+
+/* Czytelniejsze pismo zeszytowe */
+h1,h2,h3,h4{line-height:1.12}
