@@ -31,3 +31,14 @@
 .niedostepna>strong{color:#7546c8;font-size:9px;font-weight:1000;letter-spacing:1.8px}
 .niedostepna>p.informacja{margin:12px auto 20px;font-size:11px}
 @media(max-width:600px){.ekran-gry{padding:25px 16px 55px}.obszar-gry{margin-top:27px;padding:25px 17px 22px}.naglowek-gry h1,.niedostepna h1{font-size:37px}.plansza{min-height:190px}.plansza strong{font-size:23px}.instrukcja{flex-direction:column;gap:7px}.link-statystyki{display:block;margin:13px 0 0}}
+
+
+/* Motyw zeszytu — zachowany dotychczasowy układ */
+:host{background:transparent!important;color:#34313a}
+.ekran-gry{background:transparent}
+.obszar-gry{background:rgba(255,254,249,.95);border-style:dashed;border-radius:5px 8px 4px 7px}
+.naglowek-gry h1,.niedostepna h1,.plansza strong{font-family:'Caveat',cursive!important}
+.nadtytul,.powrot,.przycisk,.instrukcja{font-family:'Patrick Hand',cursive}
+.naglowek-gry>p:last-child,.wynik-komunikat p,.niedostepna>p:not(.nadtytul){font-family:'Patrick Hand',cursive;font-size:16px}
+.plansza{border-style:dashed;border-radius:5px 8px 4px 7px}
+.przycisk{border-style:dashed;border-radius:4px 7px 5px 8px;font-size:15px}
