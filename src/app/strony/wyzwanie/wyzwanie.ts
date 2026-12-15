@@ -144,7 +144,13 @@ export class Wyzwanie implements OnInit, OnDestroy {
       [pula[i], pula[j]] = [pula[j], pula[i]];
     }
     const liczba = 3 + Math.floor(losuj() * 3);
-    this.etapy.set(pula.slice(0, liczba).map(g => ({ ...g, ukonczona: false })));
+    // Czas reakcji jest jedyną obecnie gotową minigrą, więc zawsze znajduje się w zestawie.
+    const wybrane = [GRY[0], ...pula.filter(g => g.slug !== 'czas-reakcji').slice(0, liczba - 1)];
+    for (let i = wybrane.length - 1; i > 0; i--) {
+      const j = Math.floor(losuj() * (i + 1));
+      [wybrane[i], wybrane[j]] = [wybrane[j], wybrane[i]];
+    }
+    this.etapy.set(wybrane.map(g => ({ ...g, ukonczona: false })));
     this.indeks.set(0);
     this.zapisz();
   }
