@@ -81,7 +81,7 @@ export class Gra implements OnInit, OnDestroy {
     if (this.zakonczonePisanie()) return;
     const pole = event.target as HTMLTextAreaElement;
     const wartosc = pole.value.slice(0, this.tekst().length);
-    if (wartosc.length > 0 && this.startPisania() === null) this.startPisania(performance.now());
+    if (wartosc.length > 0 && this.startPisania() === null) this.startPisania.set(performance.now());
     this.wpisanyTekst.set(wartosc);
     if (wartosc.length === this.tekst().length) {
       const start = this.startPisania() ?? performance.now();
