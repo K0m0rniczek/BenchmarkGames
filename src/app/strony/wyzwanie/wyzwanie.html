@@ -31,7 +31,7 @@
             </li>
           }
         </ol>
-        <div class="postep-opis"><span>Postęp serii</span><strong>{{ etapy().filter(g => g.ukonczona).length }}/{{ etapy().length }}</strong></div>
+        <div class="postep-opis"><span>Postęp serii</span><strong>{{ liczbaUkonczonych() }}/{{ etapy().length }}</strong></div>
         <div class="pasek-postepu" role="progressbar" [attr.aria-valuenow]="postep()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="postep()"></span></div>
       </aside>
 
@@ -71,8 +71,9 @@
           </div>
         }
 
-        @if (gra.ukonczona) {
-          <div class="ukonczone-info">To wyzwanie zostało już zaliczone.</div>
+        @if (gra.ukonczona && !zakonczone()) {
+          <div class="ukonczone-info">To wyzwanie zostało zaliczone.</div>
+          <button class="przycisk-dalej" type="button" (click)="przejdzDalej()">Następne wyzwanie →</button>
         }
       </section>
     </div>
