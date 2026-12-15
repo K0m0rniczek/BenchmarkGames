@@ -2,35 +2,81 @@
 
 <main class="podstrona">
   <header class="naglowek-podstrony">
-    <p class="nadtytul">JEDNO ZADANIE NA DZIEŃ</p>
+    <p class="nadtytul">CODZIENNA SERIA / BENCHMARKGAMES</p>
     <h1>Wyzwanie dnia</h1>
     <p class="data-wyzwania">{{ dzisiaj }}</p>
+    <p class="wprowadzenie">Kilka minigierek, jedna seria. Znasz kolejność, ale specjalne zasady poznasz dopiero przed każdym zadaniem.</p>
   </header>
 
-  <section class="karta-wyzwania">
-    <div class="numer-wyzwania"><span>WYZWANIE</span><b>01</b></div>
-    <div class="symbol-wyzwania">◉</div>
-    <p class="etykieta">REFLEKS / CZAS REAKCJI</p>
-    <h2>Pięć prób. Jak szybko potrafisz zareagować?</h2>
-    <p class="opis-wyzwania">Wykonaj pięć pomiarów czasu reakcji. Poczekaj, aż pole zmieni kolor na zielony, i kliknij tak szybko, jak potrafisz.</p>
+  @if (zakonczone()) {
+    <section class="panel-glowny podsumowanie">
+      <span class="znacznik">SERIA UKOŃCZONA</span>
+      <h2>Wszystkie wyzwania za Tobą!</h2>
+      <p>Ukończyłeś dzisiejszy zestaw. Wróć jutro po nową serię.</p>
+      <div class="pasek-postepu"><span [style.width.%]="100"></span></div>
+      <strong>100% ukończenia</strong>
+    </section>
+  } @else if (aktywny(); as gra) {
+    <div class="uklad-wyzwania">
+      <aside class="lista-panel">
+        <div class="lista-naglowek"><span>DZISIEJSZA KOLEJNOŚĆ</span><strong>{{ etapy().length }} WYZWANIA</strong></div>
+        <ol class="lista-etapow">
+          @for (etap of etapy(); track etap.slug; let i = $index) {
+            <li [class.aktywny]="i === indeks()" [class.zrobiony]="etap.ukonczona">
+              <span class="numer">{{ etap.ukonczona ? '✓' : (i + 1).toString().padStart(2, '0') }}</span>
+              <span class="nazwa">{{ etap.nazwa }}</span>
+              @if (etap.ukonczona) { <span class="status">GOTOWE</span> }
+              @else if (i === indeks()) { <span class="status teraz">TERAZ</span> }
+              @else { <span class="status ukryte">W KOLEJCE</span> }
+            </li>
+          }
+        </ol>
+        <div class="postep-opis"><span>Postęp serii</span><strong>{{ etapy().filter(g => g.ukonczona).length }}/{{ etapy().length }}</strong></div>
+        <div class="pasek-postepu" role="progressbar" [attr.aria-valuenow]="postep()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="postep()"></span></div>
+      </aside>
 
-    <div class="cel"><span>CEL DZIŚ</span><strong>Wykonaj 5 pomiarów</strong><small>Bonus: spróbuj uzyskać wynik 300 ms lub mniej.</small></div>
+      <section class="panel-glowny">
+        <div class="panel-meta"><span>WYZWANIE {{ (indeks() + 1).toString().padStart(2, '0') }}</span><span>{{ gra.nazwa }}</span></div>
+        <span class="znacznik">SPECJALNA ZASADA ODKRYTA</span>
+        <h2>{{ gra.nazwa }}</h2>
+        <p class="quirk">{{ gra.quirk }}</p>
+        <p class="opis">{{ gra.opis }}</p>
 
-    <div class="postep-opis"><span>Twój dzisiejszy postęp</span><strong>{{ liczbaProbDzisiaj() }}/5</strong></div>
-    <div class="pasek-postepu" role="progressbar" [attr.aria-valuenow]="postep()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="postep()"></span></div>
+        @if (gra.slug === 'czas-reakcji') {
+          <div class="reakcja">
+            <div class="reakcja-info"><span>CEL</span><strong>3,00 s</strong><small>tolerancja ±100 ms · 3 próby</small></div>
+            @if (stan() === 'czekaj') {
+              <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">CZEKAJ NA ZIELONE...</button>
+            } @else if (stan() === 'gotowy') {
+              <button class="pole-reakcji gotowy" type="button" (click)="kliknijPole()">KLIKNIJ TERAZ!</button>
+            } @else if (stan() === 'falstart') {
+              <div class="pole-reakcji falstart">ZA WCZEŚNIE!</div>
+            } @else if (stan() === 'wynik') {
+              <div class="pole-reakcji wynik">RÓŻNICA: {{ najlepszaRoznica() }} ms</div>
+            } @else {
+              <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?' }}</button>
+            }
+            <p class="komunikat">{{ komunikat() || 'Kliknij, aby rozpocząć odliczanie. Nie klikaj, zanim pole zmieni kolor.' }}</p>
+            <div class="proby">PRÓBY: <strong>{{ proby() }}/3</strong></div>
+            @if (stan() === 'wynik' || stan() === 'falstart') {
+              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ proby() < 3 ? 'Następna próba' : 'Zakończ wyzwanie' }} →</button>
+            }
+          </div>
+        } @else {
+          <div class="placeholder">
+            <span class="placeholder-ikona">✳</span>
+            <strong>[Minigierka jest w trakcie pracy]</strong>
+            <p>Ta minigierka zostanie podłączona do Wyzwania dnia w kolejnej aktualizacji.</p>
+            <button class="przycisk-dalej" type="button" (click)="pominWersjeRobocza()">Pomiń na czas prac →</button>
+          </div>
+        }
 
-    @if (ukonczone()) {
-      <p class="komunikat-gotowe">Wyzwanie wykonane. Dobra robota — jutro pojawi się kolejne zadanie.</p>
-    } @else {
-      <p class="komunikat-postep">Do ukończenia zostało {{ 5 - liczbaProbDzisiaj() }} {{ 5 - liczbaProbDzisiaj() === 1 ? 'pomiar' : 'pomiary' }}.</p>
-    }
+        @if (gra.ukonczona) {
+          <div class="ukonczone-info">To wyzwanie zostało już zaliczone.</div>
+        }
+      </section>
+    </div>
+  }
 
-    @if (najlepszyDzisiaj() !== null) {
-      <p class="dzisiejszy-rekord">Twój najlepszy dzisiejszy czas: <strong>{{ najlepszyDzisiaj() }} ms</strong></p>
-    }
-
-    <a class="przycisk" routerLink="/gra/czas-reakcji">{{ ukonczone() ? 'Zagraj ponownie' : 'Rozpocznij wyzwanie' }} <span>→</span></a>
-  </section>
-
-  <p class="uwaga">Postęp jest liczony na podstawie wyników zapisanych lokalnie w tej przeglądarce.</p>
+  <p class="uwaga">Dzisiejszy zestaw i kolejność są takie same dla wszystkich. Postęp zapisuje się lokalnie w tej przeglądarce.</p>
 </main>
