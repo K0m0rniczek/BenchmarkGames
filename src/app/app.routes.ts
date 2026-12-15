@@ -1,9 +1,15 @@
 import { Routes } from '@angular/router';
 import { Glowna } from './strony/glowna/glowna';
 import { Gra } from './strony/gra/gra';
+import { Statystyki } from './strony/statystyki/statystyki';
+import { Wyzwanie } from './strony/wyzwanie/wyzwanie';
+import { WszystkieGry } from './strony/wszystkie-gry/wszystkie-gry';
 
 export const routes: Routes = [
   { path: '', component: Glowna, title: 'BenchmarkGames — sprawdź swoje możliwości' },
-  { path: 'gra/:slug', component: Gra, title: 'Test — BenchmarkGames' },
+  { path: 'gry', component: WszystkieGry, title: 'Wszystkie gry — BenchmarkGames' },
+  { path: 'statystyki', component: Statystyki, title: 'Statystyki — BenchmarkGames' },
+  { path: 'wyzwanie', component: Wyzwanie, title: 'Wyzwanie dnia — BenchmarkGames' },
+  { path: 'gra/:slug', component: Gra, title: 'Minigra — BenchmarkGames' },
   { path: '**', redirectTo: '' }
 ];

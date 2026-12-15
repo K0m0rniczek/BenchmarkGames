@@ -1,0 +1,36 @@
+<app-nawigacja />
+
+<main class="podstrona">
+  <header class="naglowek-podstrony">
+    <p class="nadtytul">JEDNO ZADANIE NA DZIEŃ</p>
+    <h1>Wyzwanie dnia</h1>
+    <p class="data-wyzwania">{{ dzisiaj }}</p>
+  </header>
+
+  <section class="karta-wyzwania">
+    <div class="numer-wyzwania"><span>WYZWANIE</span><b>01</b></div>
+    <div class="symbol-wyzwania">◉</div>
+    <p class="etykieta">REFLEKS / CZAS REAKCJI</p>
+    <h2>Pięć prób. Jak szybko potrafisz zareagować?</h2>
+    <p class="opis-wyzwania">Wykonaj pięć pomiarów czasu reakcji. Poczekaj, aż pole zmieni kolor na zielony, i kliknij tak szybko, jak potrafisz.</p>
+
+    <div class="cel"><span>CEL DZIŚ</span><strong>Wykonaj 5 pomiarów</strong><small>Bonus: spróbuj uzyskać wynik 300 ms lub mniej.</small></div>
+
+    <div class="postep-opis"><span>Twój dzisiejszy postęp</span><strong>{{ liczbaProbDzisiaj() }}/5</strong></div>
+    <div class="pasek-postepu" role="progressbar" [attr.aria-valuenow]="postep()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="postep()"></span></div>
+
+    @if (ukonczone()) {
+      <p class="komunikat-gotowe">Wyzwanie wykonane. Dobra robota — jutro pojawi się kolejne zadanie.</p>
+    } @else {
+      <p class="komunikat-postep">Do ukończenia zostało {{ 5 - liczbaProbDzisiaj() }} {{ 5 - liczbaProbDzisiaj() === 1 ? 'pomiar' : 'pomiary' }}.</p>
+    }
+
+    @if (najlepszyDzisiaj() !== null) {
+      <p class="dzisiejszy-rekord">Twój najlepszy dzisiejszy czas: <strong>{{ najlepszyDzisiaj() }} ms</strong></p>
+    }
+
+    <a class="przycisk" routerLink="/gra/czas-reakcji">{{ ukonczone() ? 'Zagraj ponownie' : 'Rozpocznij wyzwanie' }} <span>→</span></a>
+  </section>
+
+  <p class="uwaga">Postęp jest liczony na podstawie wyników zapisanych lokalnie w tej przeglądarce.</p>
+</main>

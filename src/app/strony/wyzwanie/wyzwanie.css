@@ -1,0 +1,31 @@
+:host{display:block;min-height:100vh;background:#f3f0e9;color:#29252f}
+*{box-sizing:border-box}
+.podstrona{max-width:960px;margin:0 auto;padding:54px 28px 75px}
+.naglowek-podstrony{padding-bottom:25px;border-bottom:1px solid #d9d2c8}
+.nadtytul{margin:0 0 10px;color:#805cae;font-size:10px;font-weight:900;letter-spacing:2.4px}
+.naglowek-podstrony h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:54px;letter-spacing:-2px}
+.data-wyzwania{margin:9px 0 0;color:#8b838d;font-size:12px;text-transform:capitalize}
+.karta-wyzwania{position:relative;max-width:690px;margin:34px auto 0;padding:27px 34px 32px;background:#fffefa;border:1px solid #dcd6cc;border-top:5px solid #7655a4;box-shadow:7px 7px 0 #e3dcd2}
+.numer-wyzwania{display:flex;justify-content:space-between;color:#8b818e;font-size:9px;font-weight:900;letter-spacing:2px}
+.numer-wyzwania b{color:#d9774d;font-size:12px}
+.symbol-wyzwania{margin:23px 0 10px;color:#7655a4;font-size:49px;line-height:1}
+.etykieta{margin:0 0 8px;color:#8c6ab0;font-size:9px;font-weight:900;letter-spacing:2px}
+.karta-wyzwania h2{max-width:540px;margin:0;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.12;letter-spacing:-.7px}
+.opis-wyzwania{max-width:550px;margin:14px 0 22px;color:#716b75;font-size:13px;line-height:1.7}
+.cel{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#eee8df;border-left:3px solid #d9774d}
+.cel span{color:#8c7c82;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.cel strong{font-family:Georgia,'Times New Roman',serif;font-size:19px}
+.cel small{color:#77717b;font-size:10px}
+.postep-opis{display:flex;justify-content:space-between;margin:23px 0 8px;color:#746d78;font-size:11px}
+.postep-opis strong{color:#332b40;font-size:12px}
+.pasek-postepu{height:9px;background:#e9e3da;border:1px solid #ded7ce}
+.pasek-postepu span{display:block;height:100%;background:#7655a4;transition:width .2s}
+.komunikat-postep,.komunikat-gotowe{margin:9px 0 0;color:#8a818c;font-size:10px}
+.komunikat-gotowe{color:#477c59;font-weight:800}
+.dzisiejszy-rekord{margin:12px 0 0;color:#77717b;font-size:11px}
+.dzisiejszy-rekord strong{color:#332b40}
+.przycisk{display:inline-flex;align-items:center;gap:22px;margin-top:24px;padding:13px 18px;background:#332b40;color:white;text-decoration:none;border-radius:3px;font-size:11px;font-weight:900;box-shadow:4px 4px 0 #e6a078}
+.przycisk span{color:#efb18b}
+.przycisk:hover{background:#4b3b5f}
+.uwaga{max-width:690px;margin:18px auto 0;color:#948c96;font-size:10px}
+@media(max-width:600px){.podstrona{padding:38px 17px 55px}.naglowek-podstrony h1{font-size:43px}.karta-wyzwania{padding:23px 19px 27px}.karta-wyzwania h2{font-size:28px}}

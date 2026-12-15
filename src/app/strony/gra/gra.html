@@ -1,1 +1,72 @@
-<main class="ekran"><a routerLink="/" class="powrot">← Wróć na stronę główną</a><section class="karta"><span class="symbol">{{symbol()}}</span><p class="etykieta">BENCHMARKGAMES / TEST</p><h1>{{nazwa()}}</h1><p>{{opis()}}</p><div class="linia"></div><b class="status">MINIGRA W PRZYGOTOWANIU</b><p class="informacja">Nawigacja jest gotowa. Mechanika tego testu zostanie dodana w kolejnym etapie.</p><a routerLink="/" class="przycisk">Wróć do gier</a></section></main>
+<app-nawigacja />
+
+<main class="ekran-gry">
+  <a routerLink="/gry" class="powrot">← Wszystkie gry</a>
+
+  @if (czyCzasReakcji()) {
+    <section class="obszar-gry">
+      <header class="naglowek-gry">
+        <p class="nadtytul">TEST REFLEKSU / 01</p>
+        <h1>Czas reakcji</h1>
+        <p>Po rozpoczęciu poczekaj na zielony sygnał. Kliknij pole dopiero wtedy — wcześniejszy klik oznacza falstart.</p>
+      </header>
+
+      <button
+        type="button"
+        class="plansza"
+        [class.czekanie]="stan() === 'czekanie'"
+        [class.teraz]="stan() === 'teraz'"
+        [class.falstart]="stan() === 'zaWczesnie'"
+        [class.rezultat]="stan() === 'wynik'"
+        [disabled]="stan() === 'zaWczesnie' || stan() === 'wynik'"
+        (click)="kliknijPlansze()"
+        aria-live="polite">
+        @switch (stan()) {
+          @case ('start') { <><span>GOTOWY?</span><strong>Kliknij, aby rozpocząć</strong></> }
+          @case ('czekanie') { <><span>CHWILA CIERPLIWOŚCI</span><strong>Czekaj na zielone...</strong></> }
+          @case ('teraz') { <><span>TERAZ!</span><strong>KLIKNIJ!</strong></> }
+          @case ('zaWczesnie') { <><span>FALSTART</span><strong>Za wcześnie!</strong></> }
+          @case ('wynik') { <><span>TWÓJ CZAS</span><strong>{{ ostatniCzas() }} ms</strong></> }
+        }
+      </button>
+
+      @if (stan() === 'zaWczesnie') {
+        <div class="wynik-komunikat">
+          <p>Nie klikaj, dopóki pole nie zmieni się na zielone. Spróbuj jeszcze raz.</p>
+          <button type="button" class="przycisk" (click)="rozpocznijTest()">Spróbuj ponownie</button>
+        </div>
+      }
+
+      @if (stan() === 'wynik') {
+        <div class="wynik-komunikat">
+          <p>
+            @if (najlepszyWynik() === ostatniCzas()) {
+              To Twój najlepszy zapisany wynik!
+            } @else {
+              Dobra próba. Sprawdź, czy następnym razem uda się szybciej.
+            }
+          </p>
+          <button type="button" class="przycisk" (click)="rozpocznijTest()">Jeszcze raz</button>
+          <a class="link-statystyki" routerLink="/statystyki">Zobacz swoje statystyki →</a>
+        </div>
+      }
+
+      <div class="instrukcja">
+        <span>1. Kliknij pole</span>
+        <span>2. Poczekaj na zielony kolor</span>
+        <span>3. Kliknij najszybciej, jak potrafisz</span>
+      </div>
+    </section>
+  } @else {
+    <section class="obszar-gry niedostepna">
+      <p class="nadtytul">BENCHMARKGAMES / TEST</p>
+      <div class="symbol">✦</div>
+      <h1>{{ nazwa() }}</h1>
+      <p>{{ opis() }}</p>
+      <div class="separator"></div>
+      <strong>TA MINIGRA JEST W PRZYGOTOWANIU</strong>
+      <p class="informacja">Na ten moment działa test czasu reakcji. Pozostałe gry są już widoczne w katalogu, a ich mechaniki będą dodawane osobno.</p>
+      <a routerLink="/gry" class="przycisk">Wróć do katalogu gier</a>
+    </section>
+  }
+</main>

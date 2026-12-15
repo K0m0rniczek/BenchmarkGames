@@ -1,0 +1,52 @@
+<app-nawigacja />
+
+<main class="podstrona">
+  <header class="naglowek-podstrony">
+    <p class="nadtytul">KATALOG TESTÓW</p>
+    <h1>Wszystkie gry</h1>
+    <p>Wybierz kategorię albo wyszukaj test. Kolejne minigry będą pojawiać się tutaj w miarę rozwoju projektu.</p>
+  </header>
+
+  <section class="narzedzia">
+    <label class="wyszukiwarka">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Szukaj gry lub kategorii..." [value]="szukanaFraza()" (input)="ustawFraze($event)" aria-label="Szukaj gry" />
+    </label>
+
+    <div class="filtry" aria-label="Filtruj według kategorii">
+      @for (kategoria of kategorie; track kategoria) {
+        <button type="button" [class.aktywny]="wybranaKategoria() === kategoria" (click)="ustawKategorie(kategoria)">{{ kategoria }}</button>
+      }
+    </div>
+  </section>
+
+  <section class="katalog">
+    <div class="licznik-wynikow"><strong>{{ przefiltrowaneGry().length }}</strong> gier w katalogu</div>
+    <div class="siatka-katalogu">
+      @for (gra of przefiltrowaneGry(); track gra.slug) {
+        <a class="karta-katalogu" [routerLink]="['/gra', gra.slug]" [style.--kolor]="gra.kolor">
+          <div class="karta-top"><span>{{ gra.kategoria }}</span><b>↗</b></div>
+          <div class="symbol-karty">{{ gra.symbol }}</div>
+          <h2>{{ gra.nazwa }}</h2>
+          <p>{{ gra.opis }}</p>
+          <div class="karta-status">
+            @if (gra.gotowa) {
+              <span class="gotowa">Dostępna</span>
+            } @else {
+              <span class="w-przygotowaniu">W przygotowaniu</span>
+            }
+            <span>Otwórz →</span>
+          </div>
+        </a>
+      } @empty {
+        <div class="brak-wynikow">
+          <strong>Nie znaleziono takiej gry.</strong>
+          <p>Zmień wyszukiwaną frazę albo wybierz inną kategorię.</p>
+          <button type="button" (click)="ustawFraze($event); ustawKategorie('Wszystkie')">Wyczyść filtry</button>
+        </div>
+      }
+    </div>
+  </section>
+</main>
+
+<footer class="stopka-podstrony"><a routerLink="/">← Strona główna</a><span>BenchmarkGames · katalog gier</span></footer>

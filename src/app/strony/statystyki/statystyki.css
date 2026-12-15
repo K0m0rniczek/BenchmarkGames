@@ -1,0 +1,34 @@
+:host{display:block;min-height:100vh;background:#f3f0e9;color:#29252f}
+*{box-sizing:border-box}
+.podstrona{max-width:1120px;margin:0 auto;padding:54px 28px 75px}
+.naglowek-podstrony{max-width:700px;padding-bottom:29px;border-bottom:1px solid #d9d2c8}
+.nadtytul{margin:0 0 10px;color:#805cae;font-size:10px;font-weight:900;letter-spacing:2.4px}
+.naglowek-podstrony h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:54px;letter-spacing:-2px}
+.naglowek-podstrony>p:last-child{max-width:620px;margin:13px 0 0;color:#716b75;font-size:14px;line-height:1.7}
+.podsumowanie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 52px}
+.kafelek-stat{display:flex;flex-direction:column;align-items:flex-start;min-height:140px;padding:20px;background:#fffefa;border:1px solid #ddd6cc;border-top:3px solid #b7a9c7;box-shadow:2px 3px 0 #e5dfd6}
+.kafelek-stat>span{color:#766f7a;font-size:11px;font-weight:800}
+.kafelek-stat strong{margin:13px 0 6px;color:#332b40;font-family:Georgia,'Times New Roman',serif;font-size:34px}
+.kafelek-stat small{color:#918995;font-size:10px}
+.kafelek-stat.wyróżniony{border-top-color:#d9774d;background:#eee7dc}
+.historia{padding:25px 26px;background:#fffefa;border:1px solid #ddd6cc}
+.naglowek-historii{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.naglowek-historii .nadtytul{margin-bottom:7px}
+.naglowek-historii h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:28px}
+.naglowek-historii>a{color:#684b99;text-decoration:none;font-size:11px;font-weight:900}
+.tabela-przewijana{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{padding:12px 10px;color:#8b838d;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;border-bottom:1px solid #ded8ce}
+td{padding:13px 10px;color:#6e6872;font-size:11px;border-bottom:1px solid #eee9e2}
+tr:last-child td{border-bottom:0}
+td.czas{color:#332b40;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+td span{color:#918995;font-size:10px}
+td span.szybko{color:#477c59;font-weight:800}
+td span.normalnie{color:#9a6b35;font-weight:800}
+.pusta-historia{padding:32px 16px;text-align:center}
+.pusta-historia>span{color:#8e70b2;font-size:35px}
+.pusta-historia h3{margin:8px 0;font-family:Georgia,'Times New Roman',serif;font-size:23px}
+.pusta-historia p{max-width:430px;margin:0 auto 15px;color:#7a737e;font-size:12px;line-height:1.6}
+.pusta-historia a{color:#684b99;text-decoration:none;font-size:11px;font-weight:900}
+.informacja-o-danych{margin:16px 0 0;color:#948c96;font-size:10px}
+@media(max-width:700px){.podstrona{padding:38px 17px 55px}.naglowek-podstrony h1{font-size:43px}.podsumowanie{grid-template-columns:1fr;gap:10px;margin-bottom:35px}.kafelek-stat{min-height:115px}.historia{padding:19px 14px}.naglowek-historii{align-items:flex-start;flex-direction:column}.naglowek-historii h2{font-size:25px}}

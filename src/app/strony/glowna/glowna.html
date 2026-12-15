@@ -1,38 +1,84 @@
-<div class="strona">
-<header class="hero">
- <a class="logo" routerLink="/">BENCHMARK<span>GAMES</span><i>.</i></a>
- <p class="nadtytul">SPRAWDŹ SWOJE MOŻLIWOŚCI</p>
- <h1>Jak dobrze <span>znasz swoje</span><br> możliwości?</h1>
- <p class="opis-hero">Refleks, pamięć, precyzja i koncentracja. Wybierz wyzwanie i sprawdź, na co Cię stać.</p>
-</header>
-<nav class="panele" aria-label="Nawigacja">
- <a class="panel p1" href="#wszystkie-gry"><i>▦</i><span><b>Wszystkie gry</b><small>Odkryj pełną kolekcję</small></span><em>↗</em></a>
- <a class="panel p2" href="#wyroznione"><i>✦</i><span><b>Wyróżnione gry</b><small>Polecane testy</small></span><em>↗</em></a>
- <a class="panel p3" href="#statystyki"><i>▥</i><span><b>Twoje statystyki</b><small>Śledź swoje postępy</small></span><em>↗</em></a>
- <a class="panel p4" href="#wyzwanie"><i>◈</i><span><b>Codzienne wyzwanie</b><small>Jedno nowe zadanie</small></span><em>↗</em></a>
-</nav>
-<main>
-<section id="wyroznione" class="gry">
- <div class="naglowek-sekcji"><div><p class="etykieta">WYBIERZ SWÓJ TEST</p><h2>Znajdź swoją <span>mocną stronę.</span></h2></div><p class="losowanie"><i></i> Losowy wybór gier <b>•</b> zmiana co 20–30 s</p></div>
- <div class="scena">
-  @for(gra of widoczneGry();track gra.slug;let i=$index){
-   <button type="button" class="karta pozycja-{{i}} kolor-{{gra.kolor}}" [class.uruchamiana]="uruchamianaGra()===gra.slug" [disabled]="uruchamianaGra()!==null" (click)="otworzGre(gra)">
-    <span class="gora"><b>{{gra.kategoria}}</b><strong>↗</strong></span>
-    <span class="grafika"><i>{{gra.symbol}}</i><b></b></span>
-    <span class="dol"><span><strong>{{gra.nazwa}}</strong><small>{{gra.opis}}</small></span><em>{{gra.poziom}}</em></span>
-   </button>
-  }
-  <button type="button" class="losowa-karta kolor-{{losowaMinigra().kolor}}" [class.uruchamiana]="uruchamianaGra()===losowaMinigra().slug" [disabled]="uruchamianaGra()!==null" (click)="otworzGre(losowaMinigra())">
-   <small>LOSOWA MINIGRA</small><strong>{{losowaMinigra().nazwa}}</strong><span>Sprawdź się <b>↗</b></span>
-  </button>
- </div>
- <p class="podpis">Cztery gry tworzą główny układ, a pośrodku czeka dodatkowa losowa minigra.</p>
-</section>
-<section class="dolne" id="wszystkie-gry">
- <article class="wstep"><p class="etykieta">TWOJE WYNIKI</p><h2>Każdy wynik to <span>nowy rekord do pobicia.</span></h2><p>Graj bez zakładania konta. W przyszłości dodamy możliwość zapisywania rekordów i porównywania wyników w globalnych rankingach.</p></article>
- <article class="statystyki" id="statystyki"><i>▥</i><h3>Twoje statystyki</h3><p>Twoje osobiste wyniki pojawią się tutaj po dodaniu zapisywania postępów.</p><small>W PRZYGOTOWANIU</small></article>
- <article class="wyzwanie" id="wyzwanie"><p class="etykieta">CODZIENNA DAWKA WYZWANIA</p><span class="znak">◈</span><h3>{{codzienneWyzwanie.nazwa}}</h3><p>{{codzienneWyzwanie.opis}}</p><button (click)="otworzGre(codzienneWyzwanie)">Podejmij wyzwanie <b>↗</b></button></article>
-</section>
+<app-nawigacja />
+
+<main class="strona-glowna">
+  <section class="hero">
+    <div class="hero-tekst">
+      <p class="nadtytul">MAŁE TESTY. KONKRETNE WYNIKI.</p>
+      <h1>Sprawdź,<br><em>co potrafisz.</em></h1>
+      <p class="opis-hero">Refleks, pamięć, precyzja i koncentracja. Kilka krótkich prób, zero zakładania konta i zawsze coś do poprawienia.</p>
+      <div class="hero-akcje">
+        <a class="przycisk-glowny" routerLink="/gry">Przeglądaj gry <span>→</span></a>
+        <a class="link-prosty" routerLink="/wyzwanie">Dzisiejsze wyzwanie</a>
+      </div>
+    </div>
+
+    <aside class="karta-dnia">
+      <div class="karta-dnia-gora"><span>NA DZIŚ</span><b>01 / 01</b></div>
+      <div class="znak-dnia">◉</div>
+      <p class="etykieta-dnia">WYZWANIE DNIA</p>
+      <h2>Czas reakcji</h2>
+      <p>Pięć prób. Jeden cel: zareaguj, zanim zdążysz się zastanowić.</p>
+      <a routerLink="/wyzwanie">Zobacz zadanie <span>↗</span></a>
+    </aside>
+  </section>
+
+  <section class="sekcja-gier" id="polecane">
+    <div class="naglowek-sekcji">
+      <div>
+        <p class="nadtytul">NA CO MASZ OCHOTĘ?</p>
+        <h2>Wybierz coś dla siebie</h2>
+      </div>
+      <a class="link-wszystkie" routerLink="/gry">Wszystkie gry <span>→</span></a>
+    </div>
+
+    <div class="siatka-gier" aria-label="Losowo wybrane gry">
+      @for (gra of widoczneGry(); track gra.slug; let i = $index) {
+        <button
+          type="button"
+          class="karta-gry"
+          [style.--kolor]="gra.kolor"
+          [class.odpalana]="uruchamianaGra() === gra.slug"
+          [disabled]="uruchamianaGra() !== null"
+          (click)="otworzGre(gra)">
+          <span class="karta-meta"><b>{{ gra.kategoria }}</b><i>↗</i></span>
+          <span class="karta-symbol">{{ gra.symbol }}</span>
+          <span class="karta-dol">
+            <strong>{{ gra.nazwa }}</strong>
+            <small>{{ gra.opis }}</small>
+          </span>
+          @if (!gra.gotowa) {
+            <span class="status-gry">Wkrótce</span>
+          }
+        </button>
+      }
+
+      <button
+        type="button"
+        class="losowa-minigra"
+        [style.--kolor]="losowaMinigra().kolor"
+        [class.odpalana]="uruchamianaGra() === losowaMinigra().slug"
+        [disabled]="uruchamianaGra() !== null"
+        (click)="otworzGre(losowaMinigra())">
+        <small>LOSOWA MINIGRA</small>
+        <strong>{{ losowaMinigra().nazwa }}</strong>
+        <span>Sprawdź się <b>↗</b></span>
+      </button>
+    </div>
+
+    <p class="dopisek-losowania">Zestaw gier zmienia się automatycznie co 20–30 sekund. Losowa minigra znajduje się pośrodku układu.</p>
+  </section>
+
+  <section class="dolny-pasek">
+    <div>
+      <p class="nadtytul">TWOJE POSTĘPY</p>
+      <h2>Wynik to dopiero początek.</h2>
+      <p>Wróć do ulubionych testów, obserwuj swoje rekordy i sprawdzaj, czy robisz postępy.</p>
+    </div>
+    <a routerLink="/statystyki">Zobacz statystyki <span>→</span></a>
+  </section>
 </main>
-<footer><a class="logo" routerLink="/">BENCHMARK<span>GAMES</span><i>.</i></a><p>Trenuj. Testuj. Przekraczaj własne granice.</p><small>© 2026 BenchmarkGames</small></footer>
-</div>
+
+<footer class="stopka">
+  <div><strong>BENCHMARK<span>GAMES</span></strong><small>Trenuj. Testuj. Poprawiaj swój wynik.</small></div>
+  <span>© 2026 BenchmarkGames</span>
+</footer>

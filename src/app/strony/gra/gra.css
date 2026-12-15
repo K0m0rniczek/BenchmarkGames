@@ -1,1 +1,32 @@
-:host{display:block;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#39215a55,transparent 45%),#090a10;color:#f4f2fb}.ekran{min-height:100vh;padding:35px 7%}.powrot{color:#b6a2f5;text-decoration:none;font-size:13px}.powrot:hover{color:white}.karta{max-width:620px;margin:12vh auto 0;text-align:center;padding:55px 35px;border:1px solid #ffffff1b;border-radius:20px;background:linear-gradient(145deg,#191a29,#10111a);box-shadow:0 25px 90px #0008}.symbol{display:block;color:#a78bfa;font-size:75px;text-shadow:0 0 35px #a78bfa66;margin-bottom:15px}.etykieta{font-size:9px;letter-spacing:3px;color:#a78bfa;font-weight:800}.karta h1{font-size:clamp(32px,6vw,48px);font-weight:850;letter-spacing:-2px;margin:10px 0}.karta>p:not(.etykieta){color:#a2a1b2;line-height:1.7}.linia{height:1px;background:#ffffff16;margin:30px 0 20px}.status{font-size:9px;letter-spacing:2px;color:#c4b5fd}.informacja{font-size:12px;max-width:390px;margin:13px auto 25px}.przycisk{display:inline-block;background:#8b5cf6;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-size:12px;font-weight:800}.przycisk:hover{background:#7544e8}@media(max-width:600px){.karta{margin-top:9vh;padding:38px 20px}}
+:host{display:block;min-height:100vh;background:#f3f0e9;color:#29252f}
+*{box-sizing:border-box}
+.ekran-gry{max-width:1000px;margin:0 auto;padding:33px 28px 70px}
+.powrot{color:#684b99;text-decoration:none;font-size:11px;font-weight:900}
+.powrot:hover{text-decoration:underline}
+.obszar-gry{max-width:700px;margin:36px auto 0;padding:31px 34px 29px;background:#fffefa;border:1px solid #dcd6cc;border-top:5px solid #7655a4;box-shadow:7px 7px 0 #e3dcd2}
+.naglowek-gry{text-align:center}
+.nadtytul{margin:0 0 10px;color:#805cae;font-size:9px;font-weight:900;letter-spacing:2.3px}
+.naglowek-gry h1,.niedostepna h1{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:43px;letter-spacing:-1.5px}
+.naglowek-gry>p:last-child{max-width:500px;margin:12px auto 0;color:#716b75;font-size:12px;line-height:1.65}
+.plansza{width:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:28px 0 0;padding:20px;background:#d9d3ca;border:0;border-radius:3px;color:#332b40;cursor:pointer;transition:background .12s,color .12s}
+.plansza span{font-size:9px;font-weight:900;letter-spacing:2px}
+.plansza strong{font-family:Georgia,'Times New Roman',serif;font-size:27px}
+.plansza.czekanie{background:#bd6651;color:#fff}
+.plansza.teraz{background:#397c57;color:#fff}
+.plansza.falstart{background:#a64d46;color:#fff;cursor:default}
+.plansza.rezultat{background:#e5eee4;color:#2d6844;cursor:default}
+.plansza:focus-visible,.przycisk:focus-visible{outline:3px solid #d9774d;outline-offset:3px}
+.wynik-komunikat{padding:17px 10px 0;text-align:center}
+.wynik-komunikat p{margin:0 0 13px;color:#6f6874;font-size:12px}
+.przycisk{display:inline-block;padding:11px 17px;background:#332b40;border:0;border-radius:3px;color:#fff;text-decoration:none;font-size:11px;font-weight:900;cursor:pointer}
+.przycisk:hover{background:#4b3b5f}
+.link-statystyki{display:inline-block;margin-left:17px;color:#684b99;text-decoration:none;font-size:10px;font-weight:900}
+.instrukcja{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding-top:15px;border-top:1px solid #e5dfd6;color:#8d8590;font-size:9px}
+.niedostepna{text-align:center;margin-top:12vh;padding:48px 30px}
+.niedostepna .symbol{margin:15px 0;color:#7655a4;font-size:59px}
+.niedostepna h1{margin-bottom:10px}
+.niedostepna>p:not(.nadtytul){max-width:480px;margin:0 auto;color:#716b75;font-size:13px;line-height:1.7}
+.separator{height:1px;max-width:400px;margin:24px auto 18px;background:#e5dfd6}
+.niedostepna>strong{color:#8c6ab0;font-size:9px;letter-spacing:1.8px}
+.niedostepna>p.informacja{margin:12px auto 20px;font-size:11px}
+@media(max-width:600px){.ekran-gry{padding:25px 16px 55px}.obszar-gry{margin-top:27px;padding:25px 17px 22px}.naglowek-gry h1,.niedostepna h1{font-size:36px}.plansza{min-height:190px}.plansza strong{font-size:22px}.instrukcja{flex-direction:column;gap:7px}.link-statystyki{display:block;margin:13px 0 0}}
