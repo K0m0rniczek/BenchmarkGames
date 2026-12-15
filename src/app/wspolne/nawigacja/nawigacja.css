@@ -1,12 +1,12 @@
-:host{display:block;background:#fffefa;border-bottom:1px solid #ddd7cd}
+:host{display:block;position:relative;z-index:20;background:#fffefe;border-bottom:2px solid #2c2440}
 .pasek{max-width:1180px;margin:0 auto;padding:0 28px}
-.pasek-srodek{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.marka{display:flex;align-items:center;gap:10px;color:#29252f;text-decoration:none}
-.znak-marki{width:39px;height:39px;display:grid;place-items:center;background:#342b43;color:#fff;font-size:13px;font-weight:900;letter-spacing:-1px;border-radius:4px;box-shadow:3px 3px 0 #e7a06e}
-.nazwa-marki{font-size:14px;letter-spacing:1px;font-weight:900;line-height:1.05}
-.nazwa-marki small{display:block;margin-top:4px;color:#7252a8;font-size:9px;letter-spacing:3.5px}
-nav{display:flex;align-items:center;gap:30px}
-nav a{position:relative;padding:28px 0 25px;color:#625c67;text-decoration:none;font-size:13px;font-weight:700;transition:color .15s}
-nav a:hover,nav a.aktywny{color:#684b99}
-nav a.aktywny:after{content:'';position:absolute;left:0;right:0;bottom:17px;height:2px;background:#d9774d}
-@media(max-width:600px){.pasek{padding:0 16px}.pasek-srodek{min-height:66px;align-items:flex-start;flex-direction:column;gap:0;padding:13px 0 0}.znak-marki{width:33px;height:33px}nav{width:100%;justify-content:space-between;gap:12px}nav a{padding:14px 0 12px;font-size:12px}nav a.aktywny:after{bottom:6px}}
+.pasek-srodek{min-height:77px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.marka{display:flex;align-items:center;gap:11px;color:#2c2440;text-decoration:none}
+.znak-marki{position:relative;width:42px;height:42px;display:grid;place-items:center;background:#7546c8;color:#fff;font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;letter-spacing:-1px;border:2px solid #2c2440;border-radius:13px 10px 13px 9px;box-shadow:3px 3px 0 #ff806d;transform:rotate(-4deg)}
+.nazwa-marki{font-family:'Fredoka',sans-serif;font-size:17px;letter-spacing:.1px;font-weight:700;line-height:.95}
+.nazwa-marki small{display:block;margin-top:5px;color:#7546c8;font-family:'Nunito Sans',sans-serif;font-size:9px;font-weight:1000;letter-spacing:3.7px}
+nav{display:flex;align-items:center;gap:29px}
+nav a{position:relative;padding:28px 0 25px;color:#625a76;text-decoration:none;font-size:12px;font-weight:900;transition:color .15s}
+nav a:hover,nav a.aktywny{color:#7546c8}
+nav a.aktywny:after{content:'';position:absolute;left:0;right:0;bottom:17px;height:3px;background:#ff806d;border-radius:5px}
+@media(max-width:600px){.pasek{padding:0 16px}.pasek-srodek{min-height:66px;align-items:flex-start;flex-direction:column;gap:0;padding:12px 0 0}.znak-marki{width:34px;height:34px;font-size:12px}.nazwa-marki{font-size:15px}nav{width:100%;justify-content:space-between;gap:12px}nav a{padding:14px 0 12px;font-size:11px}nav a.aktywny:after{bottom:6px}}

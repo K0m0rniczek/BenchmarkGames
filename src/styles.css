@@ -1,17 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900;1000&display=swap');
 @import "bootstrap/dist/css/bootstrap.css";
 
 :root{
   color-scheme:light;
-  --bg:#f3f0e9;
-  --panel:#fffefa;
-  --ink:#29252f;
-  --muted:#716b75;
-  --purple:#7655a4;
-  --orange:#d9774d;
-  --line:#d9d2c8;
+  --bg:#f2efff;
+  --paper:#fffefe;
+  --ink:#2c2440;
+  --muted:#756e88;
+  --purple:#7546c8;
+  --purple-dark:#35254f;
+  --coral:#ff806d;
+  --mint:#79d3c4;
+  --yellow:#f6d66b;
+  --line:#d8cfee;
 }
 html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:'Nunito Sans','Segoe UI',Arial,sans-serif;font-weight:600}
 button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit}
-::selection{color:#fff;background:#7655a4}
+::selection{color:#fff;background:#7546c8}
