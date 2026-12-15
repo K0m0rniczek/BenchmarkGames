@@ -1,0 +1,36 @@
+<div class="strona">
+<header class="hero">
+ <a class="logo" routerLink="/">BENCHMARK<span>GAMES</span><i>.</i></a>
+ <p class="nadtytul">SPRAWDŹ SWOJE MOŻLIWOŚCI</p>
+ <h1>Jak dobrze <span>znasz swoje</span><br> możliwości?</h1>
+ <p class="opis-hero">Refleks, pamięć, precyzja i koncentracja. Wybierz wyzwanie i sprawdź, na co Cię stać.</p>
+</header>
+<nav class="panele" aria-label="Nawigacja">
+ <a class="panel p1" href="#wszystkie-gry"><i>▦</i><span><b>Wszystkie gry</b><small>Odkryj pełną kolekcję</small></span><em>↗</em></a>
+ <a class="panel p2" href="#wyroznione"><i>✦</i><span><b>Wyróżnione gry</b><small>Polecane testy</small></span><em>↗</em></a>
+ <a class="panel p3" href="#statystyki"><i>▥</i><span><b>Twoje statystyki</b><small>Śledź swoje postępy</small></span><em>↗</em></a>
+ <a class="panel p4" href="#wyzwanie"><i>◈</i><span><b>Codzienne wyzwanie</b><small>Jedno nowe zadanie</small></span><em>↗</em></a>
+</nav>
+<main>
+<section id="wyroznione" class="gry">
+ <div class="naglowek-sekcji"><div><p class="etykieta">WYBIERZ SWÓJ TEST</p><h2>Znajdź swoją <span>mocną stronę.</span></h2></div><p class="losowanie"><i></i> Losowy wybór gier <b>•</b> zmiana co 20–30 s</p></div>
+ <div class="scena">
+  @for(gra of widoczneGry();track gra.slug;let i=$index){
+   <button type="button" class="karta pozycja-{{i}} kolor-{{gra.kolor}}" [class.uruchamiana]="uruchamianaGra()===gra.slug" [disabled]="uruchamianaGra()!==null" (click)="otworzGre(gra)">
+    <span class="gora"><b>{{gra.kategoria}}</b><strong>↗</strong></span>
+    <span class="grafika"><i>{{gra.symbol}}</i><b></b></span>
+    <span class="dol"><span><strong>{{gra.nazwa}}</strong><small>{{gra.opis}}</small></span><em>{{gra.poziom}}</em></span>
+   </button>
+  }
+  <div class="srodek"><i></i> WYBIERZ<br> WYZWANIE</div>
+ </div>
+ <p class="podpis">Karty zmieniają się losowo. Kliknij wybraną grę, aby przejść do testu.</p>
+</section>
+<section class="dolne" id="wszystkie-gry">
+ <article class="wstep"><p class="etykieta">TWOJE WYNIKI</p><h2>Każdy wynik to <span>nowy rekord do pobicia.</span></h2><p>Graj bez zakładania konta. W przyszłości dodamy możliwość zapisywania rekordów i porównywania wyników w globalnych rankingach.</p></article>
+ <article class="statystyki" id="statystyki"><i>▥</i><h3>Twoje statystyki</h3><p>Twoje osobiste wyniki pojawią się tutaj po dodaniu zapisywania postępów.</p><small>W PRZYGOTOWANIU</small></article>
+ <article class="wyzwanie" id="wyzwanie"><p class="etykieta">CODZIENNA DAWKA WYZWANIA</p><span class="znak">◈</span><h3>{{codzienneWyzwanie.nazwa}}</h3><p>{{codzienneWyzwanie.opis}}</p><button (click)="otworzGre(codzienneWyzwanie)">Podejmij wyzwanie <b>↗</b></button></article>
+</section>
+</main>
+<footer><a class="logo" routerLink="/">BENCHMARK<span>GAMES</span><i>.</i></a><p>Trenuj. Testuj. Przekraczaj własne granice.</p><small>© 2026 BenchmarkGames</small></footer>
+</div>
