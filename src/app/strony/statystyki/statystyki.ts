@@ -14,6 +14,7 @@ export class Statystyki {
   private readonly wynikiService = inject(WynikiService);
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
+  readonly wynikiPisania = this.wynikiService.wynikiPisania;
   readonly historiaWyzwan = computed(() => [...this.wyzwaniaService.historia()]
     .sort((a, b) => Number(b.przypiete) - Number(a.przypiete) || Date.parse(b.data) - Date.parse(a.data)));
 
@@ -27,6 +28,11 @@ export class Statystyki {
     return czasy.length ? Math.round(czasy.reduce((suma, czas) => suma + czas, 0) / czasy.length) : null;
   });
   readonly ostatnieWyniki = computed(() => [...this.wyniki()].reverse().slice(0, 10));
+  readonly najlepszeWpm = computed(() => this.wynikiPisania().length
+    ? Math.max(...this.wynikiPisania().map(w => w.wpm)) : null);
+  readonly srednieWpm = computed(() => this.wynikiPisania().length
+    ? Math.round(this.wynikiPisania().reduce((s, w) => s + w.wpm, 0) / this.wynikiPisania().length) : null);
+  readonly ostatniePisanie = computed(() => [...this.wynikiPisania()].reverse().slice(0, 10));
 
   formatujDate(data: string): string {
     return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
