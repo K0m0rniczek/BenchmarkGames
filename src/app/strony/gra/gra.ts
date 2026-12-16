@@ -40,7 +40,7 @@ const TEKSTY: Record<DlugoscTekstu, string[]> = {
   selector: 'app-gra',
   imports: [RouterLink, Nawigacja],
   templateUrl: './gra.html',
-  styleUrl: './gra.css'
+  styleUrls: ['./gra-wspolne.css', './gra-czas-reakcji.css', './gra-szybkosc-pisania.css']
 })
 export class Gra implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
