@@ -155,7 +155,7 @@
     }
   </section>
   <section class="historia historia-wynikow">
-    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia Trenera celności</h2></div><a routerLink="/gra/trener-celnosci">Zagraj ponownie →</a></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia celności · {{ etykietaTrybuCelnosci(wybranyTrybCelnosci()) }}</h2></div><a routerLink="/gra/trener-celnosci">Zagraj ponownie →</a></div>
     @if (ostatnieCelnosci().length > 0) {
       <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Tryb</th><th>Punkty</th><th>Celność</th><th>Trafienia</th><th>Pudła</th><th>Seria</th><th>Średnio na cel</th></tr></thead><tbody>
         @for (wynik of ostatnieCelnosci(); track wynik.data) {
