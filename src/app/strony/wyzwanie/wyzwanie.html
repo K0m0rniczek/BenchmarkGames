@@ -1,5 +1,5 @@
 <app-nawigacja />
-<main class="podstrona">
+<main class="podstrona" obslugaSpacji (spacja)="obsluzSpacje()">
   <header class="naglowek-podstrony">
     <p class="nadtytul">CODZIENNA SERIA / BENCHMARKGAMES</p>
     <h1>Wyzwanie dnia</h1>
@@ -45,7 +45,7 @@
           <div class="reakcja">
             <div class="reakcja-info"><span>CEL</span><strong>3,00 s</strong><small>tolerancja ±100 ms · 3 próby</small></div>
             @if (stan() === 'czekaj') { <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">CZEKAJ NA ZIELONE...</button> }
-            @else if (stan() === 'gotowy') { <button class="pole-reakcji gotowy" type="button" (click)="kliknijPole()">KLIKNIJ TERAZ!</button> }
+            @else if (stan() === 'gotowy') { <button class="pole-reakcji gotowy" type="button" aria-live="polite" (click)="kliknijPole()">KLIK!</button> }
             @else if (stan() === 'falstart') { <div class="pole-reakcji falstart">ZA WCZEŚNIE!</div> }
             @else if (stan() === 'wynik') { <div class="pole-reakcji wynik">RÓŻNICA: {{ najlepszaRoznica() }} ms</div> }
             @else { <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?' }}</button> }
