@@ -52,7 +52,7 @@
             <p class="komunikat">{{ komunikat() || 'Kliknij, aby rozpocząć odliczanie. Nie klikaj, zanim pole zmieni kolor.' }}</p>
             <div class="proby">PRÓBY: <strong>{{ proby() }}/3</strong></div>
             @if (stan() === 'wynik' || stan() === 'falstart') {
-              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ proby() < 3 ? 'Następna próba' : 'Zakończ wyzwanie' }} →</button>
+              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ proby() < 3 ? 'Następna próba' : (roznicaZalicza() ? 'Zakończ wyzwanie' : 'Sprawdź wynik i zacznij od nowa') }} →</button>
             }
           </div>
         } @else {
