@@ -220,3 +220,16 @@ html.motyw-ciemny .postep-celnosci{background:#352b43!important;border-color:#76
 html.motyw-ciemny .odliczanie-celnosci{background:#30283b!important;border-color:#76658c!important}
 html.motyw-ciemny .odliczanie-celnosci strong{color:#e5d7ff!important}
 html.motyw-ciemny .dolny-pasek>a{color:#f4edff!important}
+
+
+/* Drobne elementy ekranów minigier w trybie nocnym */
+html.motyw-ciemny .powrot{
+  color:#d5c3f2!important;
+  background:#30283b!important;
+  border-color:#76658c!important;
+}
+html.motyw-ciemny :is(.etykieta-pisania,.wynik-pisania span,.wynik-komunikat p,.niedostepna>p,.niedostepna>strong){
+  color:#c8bdd5!important;
+}
+html.motyw-ciemny .niedostepna .separator{border-top-color:#655777!important}
+html.motyw-ciemny .niedostepna .symbol{background:#6b5b3b!important;color:#fff0b4!important;border-color:#a48c60!important}
