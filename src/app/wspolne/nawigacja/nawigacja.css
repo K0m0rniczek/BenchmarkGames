@@ -16,3 +16,15 @@ nav a{font-family:'Patrick Hand',cursive;font-size:16px;font-weight:700}
 .nazwa-marki{font-family:'Kalam',cursive;font-size:19px}
 .nazwa-marki small{font-family:'Patrick Hand',cursive;font-size:12px;letter-spacing:2.5px}
 @media(max-width:600px){nav a{font-size:14px}.nazwa-marki{font-size:17px}}
+
+
+/* Dodatkowa zakładka i przewijane menu na wąskich ekranach */
+@media(max-width:760px){
+  nav{gap:15px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;flex:0 0 auto}
+}
+@media(min-width:761px) and (max-width:900px){
+  nav{gap:17px}
+  nav a{font-size:15px}
+}
