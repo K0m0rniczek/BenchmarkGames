@@ -64,3 +64,27 @@ td span.normalnie{color:#a46b32;font-weight:900}
 .wpis-wyzwania li{font-size:14px}
 .historia-wynikow{margin-top:28px}
 @media(max-width:600px){.wpis-wyzwania-gora{align-items:flex-start}.data-wpisu{display:block}.etykieta-przypiety,.etykieta-testowe{margin:6px 5px 0 0}.wpis-wyzwania ol{display:block}.wpis-wyzwania li{margin:3px 0}}
+
+
+/* Obracana księga z podsumowaniem minigier */
+.ksiega-statystyk{display:flex;flex-direction:column;align-items:center;gap:15px;margin:27px auto 42px;perspective:1400px}
+.ksiega-okladka{position:relative;width:min(100%,780px);padding:10px;background:#7652a2;border:2px solid #35254f;border-radius:7px 12px 9px 7px;box-shadow:7px 7px 0 rgba(53,37,79,.22)}
+.ksiega-grzbiet{position:absolute;z-index:3;top:0;bottom:0;left:17px;width:13px;background:repeating-linear-gradient( to bottom,#c5a9df 0 5px,#7652a2 5px 10px);border-left:2px solid rgba(53,37,79,.35);border-right:1px solid rgba(53,37,79,.35);pointer-events:none}
+.ksiega{position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+.ksiega.odwrocona{transform:rotateY(180deg)}
+.strona-ksiegi{position:absolute;inset:0;min-height:290px;padding:24px 25px 22px 48px;background:repeating-linear-gradient(to bottom,#fffef9 0,#fffef9 30px,#e9e0f3 31px,#fffef9 32px);border:1px solid #d5c7e5;border-radius:3px 7px 6px 3px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.strona-tylna{transform:rotateY(180deg)}
+.strona-ksiegi h2{margin:0 0 10px;color:#35254f;font:700 29px 'Kalam',cursive}
+.strona-ksiegi>.nadtytul{margin:0 0 4px;color:#805bb7;font:700 13px 'Patrick Hand',cursive;letter-spacing:1px}
+.podsumowanie-ksiegi{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 0}
+.podsumowanie-ksiegi .kafelek-stat{min-height:105px;padding:11px 12px;background:rgba(255,255,255,.83);border:1px dashed #bca9dc;box-shadow:2px 2px 0 rgba(53,37,79,.1)}
+.podsumowanie-ksiegi .kafelek-stat>span{font-size:13px}
+.podsumowanie-ksiegi .kafelek-stat strong{margin:5px 0 2px;font-size:27px;line-height:1.15}
+.podsumowanie-ksiegi .kafelek-stat small{font-size:12px}
+.podsumowanie-ksiegi .kafelek-stat.wyróżniony{background:rgba(255,128,109,.12)}
+.numer-strony{position:absolute;right:17px;bottom:10px;color:#a89bb8;font:14px 'Patrick Hand',cursive}
+.przycisk-ksiegi{padding:8px 17px;color:#fff;background:#7546a8;border:1.5px dashed #35254f;border-radius:5px 8px 4px 7px;box-shadow:3px 3px 0 #35254f;font:17px 'Patrick Hand',cursive;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.przycisk-ksiegi:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #35254f}
+.przycisk-ksiegi:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
+@media(max-width:700px){.ksiega-statystyk{margin:22px auto 32px}.ksiega-okladka{padding:7px}.ksiega,.strona-ksiegi{min-height:380px}.strona-ksiegi{padding:20px 13px 20px 34px}.ksiega-grzbiet{left:10px;width:9px}.podsumowanie-ksiegi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.podsumowanie-ksiegi .kafelek-stat{min-height:105px;padding:9px}.podsumowanie-ksiegi .kafelek-stat strong{font-size:24px}.strona-ksiegi h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.ksiega{transition:none}}
