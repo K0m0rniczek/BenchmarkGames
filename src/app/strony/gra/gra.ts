@@ -1,8 +1,9 @@
-import { Component, HostListener, OnDestroy, OnInit, computed, signal, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, signal, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WSZYSTKIE_GRY } from '../../dane/gry';
 import { WynikiService } from '../../uslugi/wyniki.service';
+import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
 
 type StanReakcji = 'start' | 'czekanie' | 'teraz' | 'zaWczesnie' | 'wynik';
 type DlugoscTekstu = 'krotki' | 'sredni' | 'dlugi';
@@ -38,7 +39,7 @@ const TEKSTY: Record<DlugoscTekstu, string[]> = {
 
 @Component({
   selector: 'app-gra',
-  imports: [RouterLink, Nawigacja],
+  imports: [RouterLink, Nawigacja, ObslugaSpacji],
   templateUrl: './gra.html',
   styleUrls: ['./gra-wspolne.css', './gra-czas-reakcji.css', './gra-szybkosc-pisania.css']
 })
@@ -84,13 +85,8 @@ export class Gra implements OnInit, OnDestroy {
 
   ngOnDestroy(): void { if (this.timer) clearTimeout(this.timer); }
 
-  @HostListener('window:keydown', ['$event'])
-  obsluzSpacje(event: KeyboardEvent): void {
-    if (!this.czyCzasReakcji() || event.code !== 'Space' || event.repeat) return;
-    const target = event.target as HTMLElement | null;
-    if (target?.tagName === 'BUTTON' || target?.tagName === 'TEXTAREA' || target?.tagName === 'INPUT') return;
-    event.preventDefault();
-    this.kliknijPlansze();
+  obsluzSpacje(): void {
+    if (this.czyCzasReakcji()) this.kliknijPlansze();
   }
 
   kliknijPlansze(): void {
