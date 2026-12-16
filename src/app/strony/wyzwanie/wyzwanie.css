@@ -77,3 +77,9 @@
 
 
 .tryb-testera{margin:14px 0 0;padding:7px 9px;background:#eee6ff;border:1px dashed #9d80c6;border-radius:5px;color:#6842a2;font-size:13px;font-weight:700}
+
+
+/* Natychmiastowa zmiana sygnału — bez animowania przejścia kolorów. */
+.pole-reakcji{transition:none!important}
+.pole-reakcji.gotowy{background:#83dfb9;color:#173d31}
+.pole-reakcji.gotowy:focus-visible{outline:4px solid #ff806d;outline-offset:4px}

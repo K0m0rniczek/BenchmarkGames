@@ -13,10 +13,12 @@ export class Glowna implements OnInit, OnDestroy {
   readonly widoczneGry = signal<MiniGra[]>([]);
   readonly losowaMinigra = signal<MiniGra>(WSZYSTKIE_GRY[1]);
   readonly uruchamianaGra = signal<string | null>(null);
+  readonly zmianaZestawu = signal(false);
   readonly codzienneWyzwanie = WSZYSTKIE_GRY.find(gra => gra.slug === 'czas-reakcji')!;
 
   private zegar: ReturnType<typeof setTimeout> | undefined;
   private opoznienie: ReturnType<typeof setTimeout> | undefined;
+  private przejscieTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(private readonly router: Router) {}
 
@@ -28,6 +30,7 @@ export class Glowna implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.zegar) clearTimeout(this.zegar);
     if (this.opoznienie) clearTimeout(this.opoznienie);
+    if (this.przejscieTimer) clearTimeout(this.przejscieTimer);
   }
 
   otworzGre(gra: MiniGra): void {
@@ -50,8 +53,12 @@ export class Glowna implements OnInit, OnDestroy {
 
   private zaplanujLosowanie(): void {
     this.zegar = setTimeout(() => {
-      this.losujGry();
-      this.zaplanujLosowanie();
+      this.zmianaZestawu.set(true);
+      this.przejscieTimer = setTimeout(() => {
+        this.losujGry();
+        this.zmianaZestawu.set(false);
+        this.zaplanujLosowanie();
+      }, 280);
     }, 20000 + Math.floor(Math.random() * 10001));
   }
 }

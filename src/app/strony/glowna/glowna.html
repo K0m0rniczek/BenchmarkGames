@@ -31,7 +31,7 @@
       <a class="link-wszystkie" routerLink="/gry">Wszystkie gry <span>→</span></a>
     </div>
 
-    <div class="siatka-gier" aria-label="Losowo wybrane gry">
+    <div class="siatka-gier" [class.zmienia-zestaw]="zmianaZestawu()" aria-label="Losowo wybrane gry">
       <svg class="dekoracje-gier" viewBox="0 0 1000 500" aria-hidden="true">
         <path d="M22 110 Q70 45 118 105 T210 94" class="rysunek-fioletowy" />
         <path d="M34 128 l18 -18 18 18 -18 18z" class="rysunek-koralowy" />
@@ -76,7 +76,6 @@
       </button>
     </div>
 
-    <p class="dopisek-losowania">Zestaw gier zmienia się automatycznie co 20–30 sekund. Losowa minigra znajduje się pośrodku układu.</p>
   </section>
 
   <section class="dolny-pasek">
@@ -91,5 +90,5 @@
 
 <footer class="stopka">
   <div><strong>BENCHMARK<span>GAMES</span></strong><small>Trenuj. Testuj. Poprawiaj swój wynik.</small></div>
-  <span>© 2026 BenchmarkGames</span>
+  <div class="stopka-meta"><span>© 2026 BenchmarkGames</span><a class="wersja-strony" href="https://github.com/K0m0rniczek/BenchmarkGames/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Wersja v0.1.0</a></div>
 </footer>

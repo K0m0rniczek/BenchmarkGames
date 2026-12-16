@@ -102,3 +102,18 @@
 .karta-dol small{font-size:13px}
 .karta-meta,.status-gry,.losowa-minigra small,.losowa-minigra>span,.przycisk-glowny,.link-prosty,.link-wszystkie{font-size:15px}
 @media(max-width:760px){.dekoracje-gier{inset:-20px -10px;width:calc(100% + 20px);height:calc(100% + 40px)}.karta-dol small{font-size:12px}.hero h1{font-size:64px}}
+
+
+.stopka-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wersja-strony{color:#6840a4;text-decoration:none;font-family:'Patrick Hand',cursive;font-size:14px;font-weight:700;border-bottom:1px dashed #9d83c4}
+.wersja-strony:hover{color:#35254f;border-bottom-style:solid}
+.wersja-strony:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
+@media(max-width:760px){.stopka-meta{align-items:flex-start;flex-direction:column;gap:7px}}
+
+
+/* Czytelniejsze przejście losowanych kart i link do statystyk */
+.siatka-gier{transition:opacity .28s ease,transform .28s ease}
+.siatka-gier.zmienia-zestaw{opacity:0;transform:translateY(9px) scale(.99);pointer-events:none}
+.dolny-pasek>a{font-family:'Patrick Hand',cursive;font-size:21px;font-weight:700}
+.dolny-pasek>a span{font-size:23px}
+@media(prefers-reduced-motion:reduce){.siatka-gier{transition:none}}

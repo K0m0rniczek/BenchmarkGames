@@ -1,0 +1,63 @@
+:host{display:block;width:100%}
+.trener-celnosci{position:relative;max-width:860px;width:100%;margin:0 auto;padding:clamp(22px,4vw,42px);overflow:hidden;background:rgba(255,254,249,.94);border:2px dashed #bca9dc;border-radius:5px 9px 6px 8px;box-shadow:5px 5px 0 rgba(53,37,79,.13);color:#34313a}
+.trener-celnosci::before{content:'';position:absolute;top:13px;right:16px;width:36px;height:36px;border:2px dashed rgba(255,128,109,.55);border-radius:50%;pointer-events:none}
+.trener-celnosci.wyzwanie-tryb{max-width:none;margin:0;padding:15px 0 2px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.trener-celnosci.wyzwanie-tryb::before{display:none}
+.trener-celnosci .naglowek-gry{position:relative;max-width:720px;margin:0 auto 28px;text-align:center}
+.trener-celnosci .naglowek-gry .nadtytul{margin:0 0 9px;color:#805bb7;font:700 14px 'Patrick Hand',cursive;letter-spacing:1.5px}
+.trener-celnosci .naglowek-gry h1{margin:0;color:#35254f;font:700 clamp(36px,6vw,54px)/1.08 'Kalam',cursive}
+.trener-celnosci .naglowek-gry>p:last-child{max-width:650px;margin:12px auto 0;color:#756e88;font:17px/1.55 'Patrick Hand',cursive}
+.trener-celnosci .przycisk{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:9px 18px;color:#fff;background:#7546c8;border:2px dashed #35254f;border-radius:5px 7px 4px 8px;box-shadow:3px 3px 0 #35254f;font:17px 'Patrick Hand',cursive;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.trener-celnosci .przycisk:hover:not(:disabled){color:#fff;background:#6337b3;transform:translate(2px,2px);box-shadow:1px 1px 0 #35254f}
+.trener-celnosci .link-statystyki{display:inline-block;margin:7px 0 0;color:#6840b3;font:16px 'Patrick Hand',cursive;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:4px}
+.trener-celnosci .instrukcja{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:28px auto 0;padding-top:17px;border-top:1px dashed #d8cde9;color:#817791;text-align:center;font:14px 'Patrick Hand',cursive}
+.trener-celnosci .instrukcja span{font:inherit}
+.tryby-celnosci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:23px 0 16px}
+.tryby-celnosci button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:145px;padding:15px 13px;background:#fffefa;border:1.5px dashed #bca9dc;border-radius:6px;color:#625977;text-align:left;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.tryby-celnosci button:hover{transform:translateY(-3px);border-color:#7546c8}
+.tryby-celnosci button.aktywny{background:#eee7ff;border:2px solid #7546c8;box-shadow:3px 3px 0 #35254f;color:#35254f}
+.ikona-trybu{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f6d66b;color:#35254f;font:24px 'Patrick Hand',cursive}
+.tryby-celnosci strong{font:700 20px 'Kalam',cursive}
+.tryby-celnosci small{color:#817791;font:14px/1.35 'Patrick Hand',cursive}
+.tryby-celnosci button:focus-visible,.cel-celnosci:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
+.zasady-celnosci{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 20px;color:#756e88;font:15px 'Patrick Hand',cursive}
+.zasady-celnosci span::before{content:'✦';margin-right:6px;color:#b18b35}
+.start-celnosci{display:flex;margin:0 auto}
+.zasady-wyzwania{display:grid;justify-items:center;gap:7px;margin:22px auto;padding:18px;background:rgba(222,211,255,.4);border:1.5px dashed #aa94c8;border-radius:6px;text-align:center}
+.zasady-wyzwania strong{color:#7546c8;font:700 22px 'Kalam',cursive}
+.zasady-wyzwania span,.zasady-wyzwania small{color:#756e88;font:16px 'Patrick Hand',cursive}
+.odliczanie-celnosci{display:grid;justify-items:center;gap:6px;min-height:280px;align-content:center;background:rgba(222,211,255,.32);border:1.5px dashed #bca9dc;border-radius:7px}
+.odliczanie-celnosci span{color:#805bb7;font:700 15px 'Patrick Hand',cursive;letter-spacing:1px}
+.odliczanie-celnosci strong{color:#35254f;font:700 92px 'Kalam',cursive;line-height:1}
+.odliczanie-celnosci small{color:#817791;font:15px 'Patrick Hand',cursive}
+.wyniki-biezace{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 11px}
+.wyniki-biezace>div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 7px;background:#fffefa;border:1px dashed #cbbce4;border-radius:5px;text-align:center}
+.wyniki-biezace span{color:#8a8197;font:11px 'Patrick Hand',cursive;letter-spacing:.5px}
+.wyniki-biezace strong{color:#7546c8;font:700 22px 'Kalam',cursive;white-space:nowrap}
+.postep-celnosci{height:8px;overflow:hidden;margin:0 0 10px;background:#ece5f6;border:1px dashed #aa94c8;border-radius:20px}
+.postep-celnosci span{display:block;height:100%;background:#79cbb2;transition:width .16s}
+.plansza-celnosci{position:relative;min-height:390px;overflow:hidden;background-color:#f8f5ff;background-image:linear-gradient(rgba(117,70,200,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(117,70,200,.055) 1px,transparent 1px);background-size:28px 28px;border:2px dashed #bca9dc;border-radius:7px;cursor:crosshair;touch-action:manipulation}
+.plansza-celnosci::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(222,211,255,.34),transparent 60%);pointer-events:none}
+.podpis-planszy{position:absolute;top:11px;left:13px;color:#a398b4;font:12px 'Patrick Hand',cursive;letter-spacing:.6px;pointer-events:none}
+.cel-celnosci{position:absolute;z-index:2;display:grid;place-items:center;padding:0;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 20%,#b5a0df 21% 38%,#7546c8 39% 63%,#35254f 64% 69%,#eee7ff 70% 100%);border:1px solid #35254f;border-radius:50%;box-shadow:0 2px 9px rgba(53,37,79,.3);cursor:crosshair;transition:width .12s,height .12s}
+.cel-celnosci::before{content:'';position:absolute;inset:23%;border:1px dashed rgba(53,37,79,.6);border-radius:50%}
+.cel-rdzen{width:24%;height:24%;border:2px solid #fff;border-radius:50%;background:#ff806d;box-shadow:0 0 0 2px #35254f}
+.cel-punkt{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;pointer-events:none}
+.ruchome .cel-celnosci{box-shadow:0 4px 15px rgba(117,70,200,.42)}
+.wyzwanie .cel-celnosci{background:radial-gradient(circle,#fff 0 20%,#ffb8a7 21% 38%,#d9685e 39% 63%,#783d5b 64% 69%,#ffe8df 70% 100%)}
+.podpowiedz-planszy{margin:8px 0 0;color:#817791;font:14px 'Patrick Hand',cursive;text-align:center}
+.podsumowanie-celnosci{padding:18px 0 5px;text-align:center}
+.wynik-znacznik{display:inline-block;padding:6px 10px;background:#f6d66b;border:1px dashed #35254f;border-radius:4px;color:#5a4520;font:700 13px 'Patrick Hand',cursive;letter-spacing:.8px}
+.podsumowanie-celnosci h2{margin:12px 0 6px;color:#35254f;font:700 34px 'Kalam',cursive}
+.podsumowanie-celnosci>p{color:#756e88;font:16px 'Patrick Hand',cursive}
+.wynik-podsumowania{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.wynik-podsumowania>div{display:grid;gap:3px;padding:12px 7px;background:#fffefa;border:1px dashed #bca9dc;border-radius:5px}
+.wynik-podsumowania strong{color:#7546c8;font:700 27px 'Kalam',cursive}
+.wynik-podsumowania span{color:#817791;font:14px 'Patrick Hand',cursive}
+.przyciski-wyniku{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+.przycisk-jasny{background:#fffefa;color:#7546c8}
+.przycisk-jasny:hover:not(:disabled){color:#fff}
+.przyciski-wyniku .link-statystyki{margin:0 0 0 8px}
+@media(max-width:700px){.trener-celnosci{padding:23px 16px}.trener-celnosci .naglowek-gry{margin-bottom:22px}.trener-celnosci .naglowek-gry>p:last-child{font-size:15px}.trener-celnosci .instrukcja{flex-direction:column;gap:5px}.trener-celnosci.wyzwanie-tryb{padding:12px 0 0}.tryby-celnosci{grid-template-columns:1fr;gap:8px}.tryby-celnosci button{min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-items:center}.ikona-trybu{grid-row:1 / span 2}.tryby-celnosci strong,.tryby-celnosci small{grid-column:2}.wyniki-biezace{grid-template-columns:repeat(3,minmax(0,1fr))}.plansza-celnosci{min-height:330px}.wynik-podsumowania{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.wyniki-biezace strong{font-size:19px}.wyniki-biezace span{font-size:10px}.plansza-celnosci{min-height:285px}.wynik-podsumowania{gap:6px}.wynik-podsumowania strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.trener-celnosci .przycisk,.tryby-celnosci button,.cel-celnosci,.postep-celnosci span{transition:none}}

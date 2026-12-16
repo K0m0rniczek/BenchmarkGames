@@ -6,57 +6,77 @@ export interface WynikReakcji {
   data: string;
 }
 
+export interface WynikPisania {
+  wpm: number;
+  dokladnosc: number;
+  bledy: number;
+  czasMs: number;
+  dlugosc: string;
+  data: string;
+}
+
+export type TrybCelnosci = 'klasyczny' | 'precyzja' | 'ruchome';
+
+export interface WynikCelnosci {
+  tryb: TrybCelnosci;
+  punkty: number;
+  trafienia: number;
+  pudla: number;
+  dokladnosc: number;
+  sredniaPrecyzja: number;
+  najlepszaSeria: number;
+  czasMs: number;
+  sredniCzasTrafieniaMs: number;
+  data: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class WynikiService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly klucz = 'benchmarkgames-wyniki-reakcji-v1';
+  private readonly kluczPisania = 'benchmarkgames-wyniki-pisania-v1';
+  private readonly kluczCelnosci = 'benchmarkgames-wyniki-celnosci-v1';
 
-  readonly wyniki = signal<WynikReakcji[]>(this.odczytaj());
+  readonly wyniki = signal<WynikReakcji[]>(this.odczytaj<WynikReakcji[]>(this.klucz, []));
+  readonly wynikiPisania = signal<WynikPisania[]>(this.odczytaj<WynikPisania[]>(this.kluczPisania, []));
+  readonly wynikiCelnosci = signal<WynikCelnosci[]>(this.odczytaj<WynikCelnosci[]>(this.kluczCelnosci, []));
 
   dodajWynik(czas: number): void {
     if (!Number.isFinite(czas) || czas <= 0) return;
-
-    const noweWyniki = [
-      ...this.wyniki(),
-      { czas: Math.round(czas), data: new Date().toISOString() }
-    ].slice(-100);
-
+    const noweWyniki = [...this.wyniki(), { czas: Math.round(czas), data: new Date().toISOString() }].slice(-100);
     this.wyniki.set(noweWyniki);
-    this.zapisz(noweWyniki);
+    this.zapisz(this.klucz, noweWyniki);
   }
 
-  private odczytaj(): WynikReakcji[] {
-    if (!isPlatformBrowser(this.platformId)) return [];
+  dodajWynikPisania(wynik: Omit<WynikPisania, 'data'>): void {
+    if (!Number.isFinite(wynik.wpm) || !Number.isFinite(wynik.dokladnosc) ||
+        !Number.isFinite(wynik.bledy) || !Number.isFinite(wynik.czasMs)) return;
+    const nowe = [...this.wynikiPisania(), { ...wynik, data: new Date().toISOString() }].slice(-100);
+    this.wynikiPisania.set(nowe);
+    this.zapisz(this.kluczPisania, nowe);
+  }
 
+  dodajWynikCelnosci(wynik: Omit<WynikCelnosci, 'data'>): void {
+    if (!Number.isFinite(wynik.punkty) || !Number.isFinite(wynik.trafienia) ||
+        !Number.isFinite(wynik.pudla) || !Number.isFinite(wynik.dokladnosc) ||
+        !Number.isFinite(wynik.sredniaPrecyzja) || !Number.isFinite(wynik.najlepszaSeria) ||
+        !Number.isFinite(wynik.czasMs) || !Number.isFinite(wynik.sredniCzasTrafieniaMs)) return;
+    const nowe = [...this.wynikiCelnosci(), { ...wynik, data: new Date().toISOString() }].slice(-100);
+    this.wynikiCelnosci.set(nowe);
+    this.zapisz(this.kluczCelnosci, nowe);
+  }
+
+  private odczytaj<T>(klucz: string, domyslne: T): T {
+    if (!isPlatformBrowser(this.platformId)) return domyslne;
     try {
-      const zapis = localStorage.getItem(this.klucz);
-      if (!zapis) return [];
-
-      const dane: unknown = JSON.parse(zapis);
-      if (!Array.isArray(dane)) return [];
-
-      return dane.filter((element): element is WynikReakcji => {
-        if (typeof element !== 'object' || element === null) return false;
-        if (!('czas' in element) || !('data' in element)) return false;
-
-        return typeof element.czas === 'number'
-          && Number.isFinite(element.czas)
-          && element.czas > 0
-          && typeof element.data === 'string'
-          && Number.isFinite(Date.parse(element.data));
-      }).slice(-100);
-    } catch {
-      return [];
-    }
+      const zapis = localStorage.getItem(klucz);
+      return zapis ? JSON.parse(zapis) as T : domyslne;
+    } catch { return domyslne; }
   }
 
-  private zapisz(wyniki: WynikReakcji[]): void {
+  private zapisz(klucz: string, wartosc: unknown): void {
     if (!isPlatformBrowser(this.platformId)) return;
-
-    try {
-      localStorage.setItem(this.klucz, JSON.stringify(wyniki));
-    } catch {
-      // Brak miejsca lub blokada pamięci przeglądarki nie powinna zatrzymać gry.
-    }
+    try { localStorage.setItem(klucz, JSON.stringify(wartosc)); }
+    catch { /* Brak miejsca lub blokada pamięci nie powinna zatrzymać gry. */ }
   }
 }

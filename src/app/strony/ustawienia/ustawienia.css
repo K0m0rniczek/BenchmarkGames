@@ -1,0 +1,37 @@
+:host{display:block;min-height:100vh;color:#34313a}
+*{box-sizing:border-box}
+.podstrona{max-width:1050px;margin:0 auto;padding:52px 28px 80px}
+.naglowek-podstrony{max-width:740px;padding:23px 25px 29px;background:rgba(255,231,157,.48);border:2px dashed #35254f;border-radius:5px 8px 4px 7px;box-shadow:5px 5px 0 rgba(53,37,79,.14)}
+.nadtytul{margin:0 0 8px;color:#7546c8;font:700 15px 'Patrick Hand',cursive;letter-spacing:1px}
+.naglowek-podstrony h1{margin:0;color:#35254f;font:700 55px 'Kalam',cursive}
+.naglowek-podstrony>p:last-child{max-width:620px;margin:12px 0 0;color:#625977;font:17px/1.6 'Patrick Hand',cursive}
+.ustawienia-sekcja{margin-top:27px;padding:25px 27px;background:rgba(255,254,249,.95);border:2px dashed #bca9dc;border-radius:5px 8px 4px 7px;box-shadow:4px 4px 0 rgba(53,37,79,.1)}
+.ustawienia-sekcja-naglowek{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.ustawienia-sekcja-naglowek .nadtytul{margin:0 0 2px}
+.ustawienia-sekcja-naglowek h2{margin:0;color:#35254f;font:700 29px 'Kalam',cursive}
+.ustawienia-ikona{display:grid;place-items:center;width:45px;height:45px;background:#eee7ff;border:1.5px dashed #9679c4;border-radius:8px;color:#7546c8;font-size:26px}
+.ustawienie-wiersz{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px dashed #d9cde8}
+.ustawienie-tekst{max-width:680px}
+.ustawienie-tekst strong{color:#35254f;font:700 20px 'Kalam',cursive}
+.ustawienie-tekst p{margin:5px 0 0;color:#756e88;font:16px/1.5 'Patrick Hand',cursive}
+.przelacznik{position:relative;display:inline-flex;flex:0 0 auto;width:58px;height:32px;cursor:pointer}
+.przelacznik input{position:absolute;width:1px;height:1px;opacity:0}
+.suwak{position:absolute;inset:0;background:#d8d0e4;border:1.5px solid #625477;border-radius:30px;transition:background .18s}
+.suwak::before{content:'';position:absolute;top:3px;left:4px;width:22px;height:22px;background:#fff;border:1px solid #8e829f;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .18s}
+.przelacznik input:checked+.suwak{background:#7546c8}
+.przelacznik input:checked+.suwak::before{transform:translateX(26px);border-color:#fff}
+.przelacznik input:focus-visible+.suwak{outline:3px solid #ff806d;outline-offset:3px}
+.podglad-motywu{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:13px 15px;background:#fffdf5;border:1px dashed #c8b8df;border-radius:5px;color:#35254f}
+.podglad-motywu.ciemny{background:#211b2b;border-color:#85759d;color:#f5edff}
+.podglad-kropki{display:flex;gap:4px}
+.podglad-kropki i{width:8px;height:8px;border-radius:50%;background:#ff806d}
+.podglad-kropki i:nth-child(2){background:#f6d66b}
+.podglad-kropki i:nth-child(3){background:#79d3c4}
+.podglad-motywu strong{font:700 17px 'Kalam',cursive}
+.podglad-motywu>span{margin-left:auto;color:inherit;opacity:.72;font:14px 'Patrick Hand',cursive}
+.ustawienia-info{margin:12px 0 0;color:#8b829b;font:14px 'Patrick Hand',cursive}
+.ustawienia-stopka{display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:17px 20px;border-left:4px solid #79d3c4;background:rgba(121,211,196,.12)}
+.ustawienia-stopka>span{color:#7546c8;font-size:23px}
+.ustawienia-stopka strong{color:#35254f;font:700 18px 'Kalam',cursive}
+.ustawienia-stopka p{margin:4px 0 0;color:#756e88;font:15px/1.5 'Patrick Hand',cursive}
+@media(max-width:600px){.podstrona{padding:35px 16px 55px}.naglowek-podstrony{padding:20px 18px}.naglowek-podstrony h1{font-size:43px}.ustawienia-sekcja{padding:20px 17px}.ustawienie-wiersz{gap:12px}.ustawienie-tekst strong{font-size:18px}.ustawienie-tekst p{font-size:14px}.podglad-motywu>span{width:100%;margin-left:0}}
