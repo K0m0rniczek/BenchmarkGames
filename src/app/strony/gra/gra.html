@@ -1,5 +1,5 @@
 <app-nawigacja />
-<main class="ekran-gry">
+<main class="ekran-gry" obslugaSpacji (spacja)="obsluzSpacje()">
   <a routerLink="/gry" class="powrot">← Wszystkie gry</a>
 
   @if (czySzybkoscPisania()) {
