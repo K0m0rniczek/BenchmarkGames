@@ -16,7 +16,7 @@
   box-shadow: 6px 6px 0 #35254f;
   text-align: center;
   cursor: pointer;
-  transition: background-color .08s linear, color .08s linear, transform .12s, box-shadow .12s;
+  transition: none;
   appearance: none;
   -webkit-appearance: none;
 }
