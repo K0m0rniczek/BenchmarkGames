@@ -60,6 +60,7 @@
               <div class="podsumowanie podsumowanie-ksiegi">
                 <article class="kafelek-stat"><span>Ukończone treningi</span><strong>{{ liczbaTreningowCelnosci() }}</strong><small>w wybranym trybie</small></article>
                 <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynikCelnosci() === null ? '—' : najlepszyWynikCelnosci() }}</strong><small>zdobyte punkty</small></article>
+                <article class="kafelek-stat"><span>Średni wynik</span><strong>{{ sredniWynikCelnosci() === null ? '—' : sredniWynikCelnosci() }}</strong><small>punkty na trening</small></article>
                 <article class="kafelek-stat"><span>Średnia celność</span><strong>{{ sredniaDokladnoscCelnosci() === null ? '—' : sredniaDokladnoscCelnosci() + '%' }}</strong><small>trafienia względem pudeł</small></article>
                 <article class="kafelek-stat"><span>Średnia precyzja</span><strong>{{ sredniaPrecyzjaCelnosci() === null ? '—' : sredniaPrecyzjaCelnosci() + '%' }}</strong><small>trafienia blisko środka</small></article>
                 <article class="kafelek-stat"><span>Najlepsza seria</span><strong>{{ najlepszaSeriaCelnosci() === null ? '—' : najlepszaSeriaCelnosci() }}</strong><small>trafienia bez pudła</small></article>
