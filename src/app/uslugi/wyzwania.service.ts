@@ -10,11 +10,18 @@ export interface HistoriaWyzwania {
   przypiete: boolean;
 }
 
+interface PodejsciaDnia {
+  dzien: string;
+  liczba: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class WyzwaniaService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly klucz = 'benchmarkgames-historia-wyzwan-v1';
+  private readonly kluczPodejsc = 'benchmarkgames-podejscia-wyzwania-v1';
   readonly historia = signal<HistoriaWyzwania[]>(this.odczytaj());
+  readonly podejsciaDzisiaj = signal<PodejsciaDnia>(this.odczytajPodejscia());
 
   dodajUkonczone(nazwyGier: string[], testowe: boolean): void {
     if (!isPlatformBrowser(this.platformId) || !nazwyGier.length) return;
@@ -29,8 +36,34 @@ export class WyzwaniaService {
     this.zapisz([wpis, ...this.historia()].slice(0, 100));
   }
 
+  dodajNieudanePodejscie(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const dzien = this.dzisiajKlucz();
+    const poprzednie = this.podejsciaDzisiaj();
+    const nowe = { dzien, liczba: (poprzednie.dzien === dzien ? poprzednie.liczba : 0) + 1 };
+    this.podejsciaDzisiaj.set(nowe);
+    try { localStorage.setItem(this.kluczPodejsc, JSON.stringify(nowe)); } catch { /* Pamięć może być niedostępna. */ }
+  }
+
   przelaczPrzypiecie(id: string): void {
     this.zapisz(this.historia().map(wpis => wpis.id === id ? { ...wpis, przypiete: !wpis.przypiete } : wpis));
+  }
+
+  private dzisiajKlucz(): string {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  private odczytajPodejscia(): PodejsciaDnia {
+    const domyslne = { dzien: this.dzisiajKlucz(), liczba: 0 };
+    if (!isPlatformBrowser(this.platformId)) return domyslne;
+    try {
+      const zapis = localStorage.getItem(this.kluczPodejsc);
+      if (!zapis) return domyslne;
+      const dane = JSON.parse(zapis) as PodejsciaDnia;
+      return dane?.dzien === domyslne.dzien && Number.isFinite(dane.liczba) && dane.liczba >= 0
+        ? dane : domyslne;
+    } catch { return domyslne; }
   }
 
   private odczytaj(): HistoriaWyzwania[] {
