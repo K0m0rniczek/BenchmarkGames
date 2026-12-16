@@ -177,3 +177,21 @@ html.ograniczone-animacje *,html.ograniczone-animacje *::before,html.ograniczone
   transition-duration:.01ms!important;
   transition-delay:0ms!important;
 }
+
+
+/* Kontrast nawigacji i elementów globalnych w trybie nocnym */
+html.motyw-ciemny app-nawigacja{background:#211c2a!important;border-bottom-color:#594968!important;color:#eee8f5!important}
+html.motyw-ciemny app-nawigacja .marka{color:#f2edf8!important}
+html.motyw-ciemny app-nawigacja .nazwa-marki{color:#f2edf8!important}
+html.motyw-ciemny app-nawigacja nav a{color:#c7bdd4!important}
+html.motyw-ciemny app-nawigacja nav a:hover,
+html.motyw-ciemny app-nawigacja nav a.aktywny{color:#d0b5ff!important}
+html.motyw-ciemny app-nawigacja nav a.aktywny:after{background:#ff9b8c!important}
+html.motyw-ciemny .karta-gry .karta-meta{color:#c0b6ce!important}
+html.motyw-ciemny .karta-gry .karta-dol small{color:#c0b6ce!important}
+html.motyw-ciemny .karta-gry .status-gry{color:#d9c9ee!important}
+html.motyw-ciemny .lista-etapow li .nazwa{color:#eee8f5!important}
+html.motyw-ciemny .lista-etapow li .status{color:#c0b6ce!important}
+html.motyw-ciemny .przycisk-dalej{color:#fff!important;background:#7652a2!important;border-color:#a991cc!important}
+html.motyw-ciemny .ksiega-notatka .notatka-liczba{border-top-color:#655777!important}
+html.motyw-ciemny .karta-katalogu .karta-status{border-top-color:#51465f!important}
