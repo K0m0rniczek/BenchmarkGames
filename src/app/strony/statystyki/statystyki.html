@@ -6,9 +6,15 @@
   </header>
 
   <section class="podsumowanie">
-    <article class="kafelek-stat"><span>Wykonane próby</span><strong>{{ liczbaProb() }}</strong><small>łącznie zapisanych wyników</small></article>
-    <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy czas reakcji</small></article>
-    <article class="kafelek-stat"><span>Średni wynik</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>średnia ze wszystkich prób</small></article>
+    <article class="kafelek-stat"><span>Próby czasu reakcji</span><strong>{{ liczbaProb() }}</strong><small>łącznie zapisanych wyników</small></article>
+    <article class="kafelek-stat wyróżniony"><span>Najlepszy czas reakcji</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy zapisany czas</small></article>
+    <article class="kafelek-stat"><span>Średni czas reakcji</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>średnia ze wszystkich prób</small></article>
+  </section>
+
+  <section class="podsumowanie podsumowanie-pisania">
+    <article class="kafelek-stat"><span>Próby szybkości pisania</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
+    <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>najwyższy wynik pisania</small></article>
+    <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>średnia z ukończonych testów</small></article>
   </section>
 
   <section class="historia historia-wyzwan">
@@ -31,12 +37,12 @@
         }
       </div>
     } @else {
-      <div class="pusta-historia"><span>✎</span><h3>Brak ukończonych wyzwań</h3><p>Gdy ukończysz dzienną serię, pojawi się tutaj. Możesz przypinać ważne podejścia, aby łatwo je odnaleźć.</p><a routerLink="/wyzwanie">Przejdź do wyzwania dnia →</a></div>
+      <div class="pusta-historia"><span>✎</span><h3>Brak ukończonych wyzwań</h3><p>Gdy ukończysz dzienną serię, pojawi się tutaj.</p><a routerLink="/wyzwanie">Przejdź do wyzwania dnia →</a></div>
     }
   </section>
 
   <section class="historia historia-wynikow">
-    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia wyników</h2></div><a routerLink="/gra/czas-reakcji">Zagraj ponownie →</a></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia czasu reakcji</h2></div><a routerLink="/gra/czas-reakcji">Zagraj ponownie →</a></div>
     @if (ostatnieWyniki().length > 0) {
       <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Czas reakcji</th><th>Ocena</th></tr></thead><tbody>
         @for (wynik of ostatnieWyniki(); track wynik.data) {
@@ -45,7 +51,20 @@
         }
       </tbody></table></div>
     } @else {
-      <div class="pusta-historia"><span>◷</span><h3>Nie ma jeszcze wyników</h3><p>Wykonaj pierwszą próbę w teście czasu reakcji, a Twoje pomiary pojawią się tutaj.</p><a routerLink="/gra/czas-reakcji">Uruchom test czasu reakcji →</a></div>
+      <div class="pusta-historia"><span>◷</span><h3>Nie ma jeszcze wyników</h3><p>Wykonaj pierwszą próbę w teście czasu reakcji.</p><a routerLink="/gra/czas-reakcji">Uruchom test czasu reakcji →</a></div>
+    }
+  </section>
+
+  <section class="historia historia-wynikow">
+    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia szybkości pisania</h2></div><a routerLink="/gra/szybkosc-pisania">Zagraj ponownie →</a></div>
+    @if (ostatniePisanie().length > 0) {
+      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Prędkość</th><th>Dokładność</th><th>Błędy</th><th>Długość</th></tr></thead><tbody>
+        @for (wynik of ostatniePisanie(); track wynik.data) {
+          <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.wpm }} WPM</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.bledy }}</td><td>{{ wynik.dlugosc }}</td></tr>
+        }
+      </tbody></table></div>
+    } @else {
+      <div class="pusta-historia"><span>⌨</span><h3>Nie ma jeszcze wyników pisania</h3><p>Ukończ test szybkości pisania, aby zapisać wynik.</p><a routerLink="/gra/szybkosc-pisania">Uruchom test pisania →</a></div>
     }
   </section>
   <p class="informacja-o-danych">Dane są przechowywane lokalnie w pamięci przeglądarki. Wyczyszczenie danych witryny może usunąć historię.</p>
