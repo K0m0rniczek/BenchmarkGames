@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WynikiService } from '../../uslugi/wyniki.service';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
+import { TrybCelnosci } from '../../uslugi/wyniki.service';
 
 @Component({
   selector: 'app-statystyki',
@@ -16,6 +17,9 @@ export class Statystyki {
   readonly wyniki = this.wynikiService.wyniki;
   readonly wynikiPisania = this.wynikiService.wynikiPisania;
   readonly wynikiCelnosci = this.wynikiService.wynikiCelnosci;
+  readonly wybranyTrybCelnosci = signal<TrybCelnosci>('klasyczny');
+  readonly wynikiCelnosciTrybu = computed(() => this.wynikiCelnosci()
+    .filter(wynik => wynik.tryb === this.wybranyTrybCelnosci()));
   readonly aktywnaStrona = signal(0);
   readonly liczbaStron = 5;
   readonly podejsciaDzisiaj = this.wyzwaniaService.podejsciaDzisiaj;
@@ -41,16 +45,24 @@ export class Statystyki {
   readonly lacznaLiczbaBledowPisania = computed(() => this.wynikiPisania()
     .reduce((suma, wynik) => suma + wynik.bledy, 0));
   readonly ostatniePisanie = computed(() => [...this.wynikiPisania()].reverse().slice(0, 10));
-  readonly liczbaTreningowCelnosci = computed(() => this.wynikiCelnosci().length);
-  readonly najlepszyWynikCelnosci = computed(() => this.wynikiCelnosci().length
-    ? Math.max(...this.wynikiCelnosci().map(w => w.punkty)) : null);
-  readonly sredniaDokladnoscCelnosci = computed(() => this.wynikiCelnosci().length
-    ? Math.round(this.wynikiCelnosci().reduce((s, w) => s + w.dokladnosc, 0) / this.wynikiCelnosci().length) : null);
-  readonly najlepszaSeriaCelnosci = computed(() => this.wynikiCelnosci().length
-    ? Math.max(...this.wynikiCelnosci().map(w => w.najlepszaSeria)) : null);
-  readonly lacznaLiczbaTrafienCelnosci = computed(() => this.wynikiCelnosci()
+  readonly liczbaTreningowCelnosci = computed(() => this.wynikiCelnosciTrybu().length);
+  readonly najlepszyWynikCelnosci = computed(() => this.wynikiCelnosciTrybu().length
+    ? Math.max(...this.wynikiCelnosciTrybu().map(w => w.punkty)) : null);
+  readonly sredniaDokladnoscCelnosci = computed(() => this.wynikiCelnosciTrybu().length
+    ? Math.round(this.wynikiCelnosciTrybu().reduce((s, w) => s + w.dokladnosc, 0) / this.wynikiCelnosciTrybu().length) : null);
+  readonly sredniaPrecyzjaCelnosci = computed(() => this.wynikiCelnosciTrybu().length
+    ? Math.round(this.wynikiCelnosciTrybu().reduce((s, w) => s + w.sredniaPrecyzja, 0) / this.wynikiCelnosciTrybu().length) : null);
+  readonly najlepszaSeriaCelnosci = computed(() => this.wynikiCelnosciTrybu().length
+    ? Math.max(...this.wynikiCelnosciTrybu().map(w => w.najlepszaSeria)) : null);
+  readonly lacznaLiczbaTrafienCelnosci = computed(() => this.wynikiCelnosciTrybu()
     .reduce((s, w) => s + w.trafienia, 0));
-  readonly ostatnieCelnosci = computed(() => [...this.wynikiCelnosci()].reverse().slice(0, 10));
+  readonly sredniCzasTrafieniaCelnosci = computed(() => this.wynikiCelnosciTrybu().length
+    ? Math.round(this.wynikiCelnosciTrybu().reduce((s, w) => s + w.sredniCzasTrafieniaMs, 0) / this.wynikiCelnosciTrybu().length) : null);
+  readonly lacznaLiczbaPudelCelnosci = computed(() => this.wynikiCelnosciTrybu()
+    .reduce((s, w) => s + w.pudla, 0));
+  readonly ostatnieCelnosci = computed(() => [...this.wynikiCelnosciTrybu()].reverse().slice(0, 10));
+
+  wybierzTrybCelnosci(tryb: TrybCelnosci): void { this.wybranyTrybCelnosci.set(tryb); }
 
   ustawStrone(numer: number): void {
     if (numer >= 0 && numer < this.liczbaStron) this.aktywnaStrona.set(numer);
