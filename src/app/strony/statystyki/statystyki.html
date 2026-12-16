@@ -13,8 +13,10 @@
 
   <section class="podsumowanie podsumowanie-pisania">
     <article class="kafelek-stat"><span>Próby szybkości pisania</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
-    <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>najwyższy wynik pisania</small></article>
+    <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>najwyższy wynik netto</small></article>
     <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>średnia z ukończonych testów</small></article>
+    <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>ze wszystkich testów pisania</small></article>
+    <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione Backspace'em</small></article>
   </section>
 
   <section class="historia historia-wyzwan">
@@ -58,9 +60,9 @@
   <section class="historia historia-wynikow">
     <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia szybkości pisania</h2></div><a routerLink="/gra/szybkosc-pisania">Zagraj ponownie →</a></div>
     @if (ostatniePisanie().length > 0) {
-      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Prędkość</th><th>Dokładność</th><th>Błędy</th><th>Długość</th></tr></thead><tbody>
+      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Prędkość netto</th><th>Dokładność</th><th>Błędy</th><th>Długość</th></tr></thead><tbody>
         @for (wynik of ostatniePisanie(); track wynik.data) {
-          <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.wpm }} WPM</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.bledy }}</td><td>{{ wynik.dlugosc }}</td></tr>
+          <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.wpm }} WPM</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.bledy }}</td><td>{{ etykietaDlugosci(wynik.dlugosc) }}</td></tr>
         }
       </tbody></table></div>
     } @else {
