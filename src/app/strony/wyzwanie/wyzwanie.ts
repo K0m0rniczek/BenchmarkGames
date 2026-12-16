@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, signal } f
 import { isPlatformBrowser } from '@angular/common';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
+import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
 
 type GraDnia = { slug: string; nazwa: string; quirk: string; opis: string; ukonczona: boolean; };
 type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
@@ -16,7 +17,7 @@ const GRY: Omit<GraDnia, 'ukonczona'>[] = [
   { slug: 'uderz-krecika', nazwa: 'Uderz krecika', quirk: 'Zdobądź wymagany wynik i unikaj fałszywych celów.', opis: 'Specjalna wersja Uderz krecika jest jeszcze przygotowywana.' }
 ];
 
-@Component({ selector: 'app-wyzwanie', imports: [Nawigacja], templateUrl: './wyzwanie.html', styleUrl: './wyzwanie.css' })
+@Component({ selector: 'app-wyzwanie', imports: [Nawigacja, ObslugaSpacji], templateUrl: './wyzwanie.html', styleUrl: './wyzwanie.css' })
 export class Wyzwanie implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly historiaService = inject(WyzwaniaService);
@@ -41,6 +42,10 @@ export class Wyzwanie implements OnInit, OnDestroy {
 
   ngOnInit(): void { if (isPlatformBrowser(this.platformId)) this.wczytajLubLosuj(); }
   ngOnDestroy(): void { this.wyczyscTimer(); }
+
+  obsluzSpacje(): void {
+    if (this.aktywny()?.slug === 'czas-reakcji') this.kliknijPole();
+  }
 
   rozpocznijProbe(): void {
     if (!['start', 'wynik', 'falstart'].includes(this.stan()) || this.proby() >= 3) return;
