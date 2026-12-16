@@ -9,7 +9,9 @@
     <div class="ksiega-okladka">
       <div class="ksiega-grzbiet"></div>
       <div class="ksiega" [class.odwrocona]="odwroconaKsiega()">
+        <div class="kartka-obrotowa">
         <div class="strona-ksiegi strona-przednia">
+          <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
           <p class="nadtytul">ROZDZIAŁ I / REFLEKS</p>
           <h2>Czas reakcji</h2>
           <div class="podsumowanie podsumowanie-ksiegi">
@@ -20,6 +22,7 @@
           <span class="numer-strony">01</span>
         </div>
         <div class="strona-ksiegi strona-tylna">
+          <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
           <p class="nadtytul">ROZDZIAŁ II / PISANIE</p>
           <h2>Szybkość pisania</h2>
           <div class="podsumowanie podsumowanie-ksiegi podsumowanie-pisania">
@@ -30,6 +33,7 @@
             <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione</small></article>
           </div>
           <span class="numer-strony">02</span>
+        </div>
         </div>
       </div>
     </div>
