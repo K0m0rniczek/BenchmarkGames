@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnDestroy, Output, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { WynikiService, TrybCelnosci } from '../../../uslugi/wyniki.service';
+import { WynikiService, type TrybCelnosci } from '../../../uslugi/wyniki.service';
 
 type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
 
@@ -35,7 +35,7 @@ export class TrenerCelnosci implements OnDestroy {
     : this.tryb() === 'precyzja' ? 30 : this.tryb() === 'ruchome' ? 44 : 52);
   readonly dokladnosc = computed(() => {
     const wszystkie = this.trafienia() + this.pudla();
-    return wszystkie ? Math.round(this.trafienia() / wszystkie * 100) : 100;
+    return wszystkie ? Math.round(this.trafienia() / wszystkie * 100) : 0;
   });
   readonly sredniaPrecyzja = computed(() => this.trafienia()
     ? Math.round(this.precyzjaSuma() / this.trafienia()) : 0);
