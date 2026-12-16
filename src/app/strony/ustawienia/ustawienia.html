@@ -1,0 +1,57 @@
+<app-nawigacja />
+<main class="podstrona ustawienia-strona">
+  <header class="naglowek-podstrony">
+    <p class="nadtytul">DOSTOSUJ BENCHMARKGAMES</p>
+    <h1>Ustawienia</h1>
+    <p>Zmień wygląd strony i sposób prezentowania animacji. Ustawienia zapisują się automatycznie w tej przeglądarce.</p>
+  </header>
+
+  <section class="ustawienia-sekcja" aria-labelledby="wyglad-tytul">
+    <div class="ustawienia-sekcja-naglowek">
+      <span class="ustawienia-ikona">◐</span>
+      <div><p class="nadtytul">WYGLĄD STRONY</p><h2 id="wyglad-tytul">Motyw</h2></div>
+    </div>
+
+    <article class="ustawienie-wiersz">
+      <div class="ustawienie-tekst">
+        <strong>Tryb ciemny</strong>
+        <p>Przyciemnia tło, menu, karty, książeczkę, formularze i plansze minigierek.</p>
+      </div>
+      <label class="przelacznik" aria-label="Włącz lub wyłącz tryb ciemny">
+        <input type="checkbox" [checked]="ustawienia.trybCiemny()" (change)="zmienMotyw($event)" />
+        <span class="suwak"></span>
+      </label>
+    </article>
+
+    <div class="podglad-motywu" [class.ciemny]="ustawienia.trybCiemny()">
+      <div class="podglad-kropki"><i></i><i></i><i></i></div>
+      <div class="podglad-linia"></div>
+      <strong>{{ ustawienia.trybCiemny() ? 'Ciemny motyw jest aktywny' : 'Jasny motyw jest aktywny' }}</strong>
+      <span>{{ ustawienia.trybCiemny() ? 'Spokojniejszy wygląd do wieczornych treningów.' : 'Klasyczny papierowy wygląd BenchmarkGames.' }}</span>
+    </div>
+  </section>
+
+  <section class="ustawienia-sekcja" aria-labelledby="dostepnosc-tytul">
+    <div class="ustawienia-sekcja-naglowek">
+      <span class="ustawienia-ikona">✧</span>
+      <div><p class="nadtytul">WYGODA</p><h2 id="dostepnosc-tytul">Dostępność i ruch</h2></div>
+    </div>
+
+    <article class="ustawienie-wiersz">
+      <div class="ustawienie-tekst">
+        <strong>Ogranicz animacje</strong>
+        <p>Wyłącza większość przejść, ruchów i efektów animowanych na stronie.</p>
+      </div>
+      <label class="przelacznik" aria-label="Ogranicz animacje">
+        <input type="checkbox" [checked]="ustawienia.ograniczAnimacje()" (change)="zmienAnimacje($event)" />
+        <span class="suwak"></span>
+      </label>
+    </article>
+    <p class="ustawienia-info">Zmiany są stosowane od razu. Nie musisz odświeżać strony.</p>
+  </section>
+
+  <section class="ustawienia-stopka">
+    <span>✎</span>
+    <div><strong>Twoje ustawienia są prywatne.</strong><p>Motyw i preferencje animacji są zapisane lokalnie. Nie wymagają konta i nie wpływają na wyniki minigier.</p></div>
+  </section>
+</main>
