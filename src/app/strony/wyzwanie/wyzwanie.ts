@@ -40,6 +40,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   readonly postep = computed(() => this.etapy().length ? Math.round((this.liczbaUkonczonych() / this.etapy().length) * 100) : 0);
   readonly najlepszaRoznica = computed(() => this.roznice().length ? Math.min(...this.roznice()) : null);
   readonly podejsciaDzisiaj = this.historiaService.podejsciaDzisiaj;
+  readonly czyZaliczone = computed(() => this.roznice().some(roznica => roznica <= 100));
 
   ngOnInit(): void { if (isPlatformBrowser(this.platformId)) this.wczytajLubLosuj(); }
   ngOnDestroy(): void { this.wyczyscTimer(); }
