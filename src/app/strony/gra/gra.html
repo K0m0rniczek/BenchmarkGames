@@ -2,7 +2,9 @@
 <main class="ekran-gry" obslugaSpacji (spacja)="obsluzSpacje()">
   <a routerLink="/gry" class="powrot">← Wszystkie gry</a>
 
-  @if (czySzybkoscPisania()) {
+  @if (czyTrenerCelnosci()) {
+    <app-trener-celnosci />
+  } @else if (czySzybkoscPisania()) {
     <section class="obszar-gry pisanie">
       <header class="naglowek-gry">
         <p class="nadtytul">TEST PISANIA / 02</p>
@@ -19,7 +21,7 @@
       <div class="tekst-do-przepisania" aria-label="Tekst do przepisania">
         @for (litera of literyTekstu(); track $index; let i = $index) {
           <span [class.poprawna]="wpisanyTekst().length > i && wpisanyTekst()[i] === litera"
-                [class.bledna]="wpisanyTekst().length > i && wpisanyTekst()[i] !== litera">{{ litera === ' ' ? ' ' : litera }}</span>
+                [class.bledna]="wpisanyTekst().length > i && wpisanyTekst()[i] !== litera">{{ litera }}</span>
         }
       </div>
       @if (!zakonczonePisanie()) {
