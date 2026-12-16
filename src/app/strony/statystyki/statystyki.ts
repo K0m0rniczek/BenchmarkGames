@@ -32,10 +32,19 @@ export class Statystyki {
     ? Math.max(...this.wynikiPisania().map(w => w.wpm)) : null);
   readonly srednieWpm = computed(() => this.wynikiPisania().length
     ? Math.round(this.wynikiPisania().reduce((s, w) => s + w.wpm, 0) / this.wynikiPisania().length) : null);
+  readonly sredniaDokladnoscPisania = computed(() => this.wynikiPisania().length
+    ? Math.round(this.wynikiPisania().reduce((s, w) => s + w.dokladnosc, 0) / this.wynikiPisania().length) : null);
+  readonly lacznaLiczbaBledowPisania = computed(() => this.wynikiPisania()
+    .reduce((suma, wynik) => suma + wynik.bledy, 0));
   readonly ostatniePisanie = computed(() => [...this.wynikiPisania()].reverse().slice(0, 10));
 
   formatujDate(data: string): string {
     return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
+
+  etykietaDlugosci(dlugosc: string): string {
+    return ({ krotki: 'Krótki', sredni: 'Średni', dlugi: 'Długi' } as Record<string, string>)[dlugosc] ?? dlugosc;
+  }
+
   przelaczPrzypiecie(id: string): void { this.wyzwaniaService.przelaczPrzypiecie(id); }
 }
