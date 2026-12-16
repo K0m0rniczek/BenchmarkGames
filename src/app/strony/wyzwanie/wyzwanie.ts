@@ -3,12 +3,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
 import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
+import { TrenerCelnosci } from '../gra/trener-celnosci/trener-celnosci';
 
 type GraDnia = { slug: string; nazwa: string; quirk: string; opis: string; ukonczona: boolean; };
 type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
 const GRY: Omit<GraDnia, 'ukonczona'>[] = [
   { slug: 'czas-reakcji', nazwa: 'Czas reakcji', quirk: 'Zatrzymaj licznik jak najbliżej 3,00 sekundy. Masz 3 próby, a idealny wynik mieści się w granicy ±100 ms.', opis: 'Kliknij przycisk, aby rozpocząć. Poczekaj na sygnał i kliknij ponownie możliwie blisko 3 sekund.' },
-  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 celów, a każdy kolejny będzie mniejszy.', opis: 'Specjalna wersja Trenera celności jest jeszcze przygotowywana.' },
+  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 kolejnych celów, z których każdy jest mniejszy od poprzedniego. Masz 45 sekund i możesz spudłować najwyżej 2 razy.', opis: 'Zacznij od dużego celu i stopniowo przechodź do coraz mniejszych. Kliknięcie poza celem liczy się jako pudło.' },
   { slug: 'pamiec-kwadraty', nazwa: 'Pamięć: kwadraty', quirk: 'Zapamiętaj układ po krótkim podglądzie.', opis: 'Specjalna wersja Pamięci kwadratów jest jeszcze przygotowywana.' },
   { slug: 'pamiec-liczb', nazwa: 'Pamięć liczb', quirk: 'Zapamiętaj ciąg cyfr bez ponownego podglądu.', opis: 'Specjalna wersja Pamięci liczb jest jeszcze przygotowywana.' },
   { slug: 'test-stroopa', nazwa: 'Test Stroopa', quirk: 'Odpowiedz poprawnie na 10 pytań z krótkim limitem czasu.', opis: 'Specjalna wersja Testu Stroopa jest jeszcze przygotowywana.' },
@@ -17,7 +18,7 @@ const GRY: Omit<GraDnia, 'ukonczona'>[] = [
   { slug: 'uderz-krecika', nazwa: 'Uderz krecika', quirk: 'Zdobądź wymagany wynik i unikaj fałszywych celów.', opis: 'Specjalna wersja Uderz krecika jest jeszcze przygotowywana.' }
 ];
 
-@Component({ selector: 'app-wyzwanie', imports: [Nawigacja, ObslugaSpacji], templateUrl: './wyzwanie.html', styleUrl: './wyzwanie.css' })
+@Component({ selector: 'app-wyzwanie', imports: [Nawigacja, ObslugaSpacji, TrenerCelnosci], templateUrl: './wyzwanie.html', styleUrl: './wyzwanie.css' })
 export class Wyzwanie implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly historiaService = inject(WyzwaniaService);
@@ -76,6 +77,8 @@ export class Wyzwanie implements OnInit, OnDestroy {
     this.nieudanePodejscie();
   }
   pominWersjeRobocza(): void { this.ukonczBiezace(); }
+  zakonczTrenerWyzwanie(): void { this.ukonczBiezace(); }
+  niezaliczTrenerWyzwanie(): void { this.nieudanePodejscie(); }
   przejdzDalej(): void {
     this.indeks.update(v => v + 1); this.resetReakcji(); this.zapisz();
   }
@@ -118,7 +121,8 @@ export class Wyzwanie implements OnInit, OnDestroy {
       const zapis = localStorage.getItem(this.klucz);
       if (zapis) {
         const dane = JSON.parse(zapis) as { dzien?: string; etapy?: GraDnia[]; indeks?: number; trybTestera?: boolean };
-        if (dane.dzien === dzien && Array.isArray(dane.etapy) && dane.etapy.length >= 3) {
+        if (dane.dzien === dzien && Array.isArray(dane.etapy) && dane.etapy.length >= 3 &&
+            dane.etapy.some(g => g.slug === 'trener-celnosci' && !g.opis.includes('przygotowywana') && !g.ukonczona)) {
           this.etapy.set(dane.etapy); this.indeks.set(Math.min(dane.indeks ?? 0, dane.etapy.length - 1));
           this.trybTestera.set(dane.trybTestera ?? false);
           this.zapisanoHistorie = dane.etapy.every(g => g.ukonczona);
@@ -131,7 +135,9 @@ export class Wyzwanie implements OnInit, OnDestroy {
     const pula = [...GRY];
     for (let i = pula.length - 1; i > 0; i--) { const j = Math.floor(losuj() * (i + 1)); [pula[i], pula[j]] = [pula[j], pula[i]]; }
     const liczba = 3 + Math.floor(losuj() * 3);
-    const wybrane = [GRY[0], ...pula.filter(g => g.slug !== 'czas-reakcji').slice(0, liczba - 1)];
+    const trenerCelnosci = GRY.find(g => g.slug === 'trener-celnosci')!;
+    const wybrane = [GRY[0], trenerCelnosci, ...pula.filter(g =>
+      g.slug !== 'czas-reakcji' && g.slug !== 'trener-celnosci').slice(0, liczba - 2)];
     for (let i = wybrane.length - 1; i > 0; i--) { const j = Math.floor(losuj() * (i + 1)); [wybrane[i], wybrane[j]] = [wybrane[j], wybrane[i]]; }
     this.etapy.set(wybrane.map(g => ({ ...g, ukonczona: false }))); this.indeks.set(0); this.trybTestera.set(false); this.zapisz();
   }
