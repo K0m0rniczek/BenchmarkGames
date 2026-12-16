@@ -1,4 +1,4 @@
-<section class="obszar-gry trener-celnosci">
+<section class="obszar-gry trener-celnosci" [class.wyzwanie-tryb]="trybWyzwania">
   <header class="naglowek-gry">
     <p class="nadtytul">{{ trybWyzwania ? 'WYZWANIE DNIA / PRECYZJA' : 'TRENING MYSZKI / 03' }}</p>
     <h1>Trener celności</h1>
@@ -66,6 +66,7 @@
         <div><strong>{{ dokladnosc() }}%</strong><span>Celność</span></div>
         <div><strong>{{ najlepszaSeria() }}</strong><span>Najlepsza seria</span></div>
         <div><strong>{{ sredniaPrecyzja() }}%</strong><span>Średnia precyzja</span></div>
+        <div><strong>{{ sredniCzasTrafienia() }} ms</strong><span>Średnio na cel</span></div>
         <div><strong>{{ pudla() }}</strong><span>Pudła</span></div>
       </div>
       @if (!trybWyzwania) {
