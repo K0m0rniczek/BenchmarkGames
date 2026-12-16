@@ -41,8 +41,13 @@
         } @else if (aktywnaStrona() === 3) {
           <article class="strona-ksiegi strona-zawartosc">
             <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-            <p class="nadtytul">KATEGORIA 04 / PRECYZJA I KONCENTRACJA</p><h2>Precyzja i skupienie</h2>
-            <div class="notatka-kategorii"><strong>Nowe statystyki pojawią się tutaj.</strong><p>Ta kategoria będzie zbierać wyniki Trenera celności, Testu Stroopa i pozostałych minigierek wymagających dokładności.</p><span>✎ Miejsce na kolejne statystyki</span></div>
+            <p class="nadtytul">KATEGORIA 04 / PRECYZJA</p><h2>Trener celności</h2>
+            <div class="podsumowanie podsumowanie-ksiegi">
+              <article class="kafelek-stat"><span>Ukończone treningi</span><strong>{{ liczbaTreningowCelnosci() }}</strong><small>zapisane sesje</small></article>
+              <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynikCelnosci() === null ? '—' : najlepszyWynikCelnosci() }}</strong><small>zdobyte punkty</small></article>
+              <article class="kafelek-stat"><span>Średnia celność</span><strong>{{ sredniaDokladnoscCelnosci() === null ? '—' : sredniaDokladnoscCelnosci() + '%' }}</strong><small>trafienia względem pudeł</small></article>
+              <article class="kafelek-stat"><span>Najlepsza seria</span><strong>{{ najlepszaSeriaCelnosci() === null ? '—' : najlepszaSeriaCelnosci() }}</strong><small>trafienia bez pudła</small></article>
+            </div>
             <span class="numer-strony">04</span>
           </article>
         } @else {
@@ -63,7 +68,7 @@
         <button type="button" [class.aktywna]="aktywnaStrona() === 0" (click)="ustawStrone(0)">Refleks</button>
         <button type="button" [class.aktywna]="aktywnaStrona() === 1" (click)="ustawStrone(1)">Pisanie</button>
         <button type="button" [class.aktywna]="aktywnaStrona() === 2" (click)="ustawStrone(2)">Pamięć</button>
-        <button type="button" [class.aktywna]="aktywnaStrona() === 3" (click)="ustawStrone(3)">Precyzja</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 3" (click)="ustawStrone(3)">Celność</button>
         <button type="button" [class.aktywna]="aktywnaStrona() === 4" (click)="ustawStrone(4)">Wyzwanie</button>
       </div>
       <button type="button" class="przycisk-ksiegi" (click)="nastepnaStrona()" aria-label="Następna strona">→</button>
@@ -119,6 +124,18 @@
       </tbody></table></div>
     } @else {
       <div class="pusta-historia"><span>⌨</span><h3>Nie ma jeszcze wyników pisania</h3><p>Ukończ test szybkości pisania, aby zapisać wynik.</p><a routerLink="/gra/szybkosc-pisania">Uruchom test pisania →</a></div>
+    }
+  </section>
+  <section class="historia historia-wynikow">
+    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia Trenera celności</h2></div><a routerLink="/gra/trener-celnosci">Zagraj ponownie →</a></div>
+    @if (ostatnieCelnosci().length > 0) {
+      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Tryb</th><th>Punkty</th><th>Celność</th><th>Trafienia</th><th>Pudła</th><th>Seria</th></tr></thead><tbody>
+        @for (wynik of ostatnieCelnosci(); track wynik.data) {
+          <tr><td>{{ formatujDate(wynik.data) }}</td><td>{{ etykietaTrybuCelnosci(wynik.tryb) }}</td><td class="czas">{{ wynik.punkty }}</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.trafienia }}</td><td>{{ wynik.pudla }}</td><td>{{ wynik.najlepszaSeria }}</td></tr>
+        }
+      </tbody></table></div>
+    } @else {
+      <div class="pusta-historia"><span>⌖</span><h3>Nie ma jeszcze wyników celności</h3><p>Ukończ pierwszy trening, aby zapisać punkty, celność i najlepszą serię.</p><a routerLink="/gra/trener-celnosci">Uruchom Trenera celności →</a></div>
     }
   </section>
   <p class="informacja-o-danych">Dane są przechowywane lokalnie w pamięci przeglądarki. Wyczyszczenie danych witryny może usunąć historię.</p>
