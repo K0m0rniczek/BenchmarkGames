@@ -55,6 +55,9 @@
               <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ proby() < 3 ? 'Następna próba' : (czyZaliczone() ? 'Zakończ wyzwanie' : 'Sprawdź wynik i zacznij od nowa') }} →</button>
             }
           </div>
+        } @else if (gra.slug === 'trener-celnosci') {
+          <app-trener-celnosci [trybWyzwania]="true" (zaliczono)="zakonczTrenerWyzwanie()"
+            (niezaliczono)="niezaliczTrenerWyzwanie()" />
         } @else {
           <div class="placeholder">
             <span class="placeholder-ikona">✳</span><strong>[Minigierka jest w trakcie pracy]</strong>
