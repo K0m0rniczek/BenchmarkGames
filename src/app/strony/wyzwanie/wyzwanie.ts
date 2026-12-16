@@ -9,7 +9,7 @@ type GraDnia = { slug: string; nazwa: string; quirk: string; opis: string; ukonc
 type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
 const GRY: Omit<GraDnia, 'ukonczona'>[] = [
   { slug: 'czas-reakcji', nazwa: 'Czas reakcji', quirk: 'Zatrzymaj licznik jak najbliżej 3,00 sekundy. Masz 3 próby, a idealny wynik mieści się w granicy ±100 ms.', opis: 'Kliknij przycisk, aby rozpocząć. Poczekaj na sygnał i kliknij ponownie możliwie blisko 3 sekund.' },
-  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 kolejnych celów, z których każdy jest mniejszy od poprzedniego. Masz 45 sekund i możesz spudłować najwyżej 2 razy.', opis: 'Zacznij od dużego celu i stopniowo przechodź do coraz mniejszych. Kliknięcie poza celem liczy się jako pudło.' },
+  { slug: 'trener-celnosci', nazwa: 'Trener celności', quirk: 'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować najwyżej 2 razy.', opis: 'Zacznij od dużego celu i stopniowo przechodź do coraz mniejszych. Kliknięcie poza celem liczy się jako pudło.' },
   { slug: 'pamiec-kwadraty', nazwa: 'Pamięć: kwadraty', quirk: 'Zapamiętaj układ po krótkim podglądzie.', opis: 'Specjalna wersja Pamięci kwadratów jest jeszcze przygotowywana.' },
   { slug: 'pamiec-liczb', nazwa: 'Pamięć liczb', quirk: 'Zapamiętaj ciąg cyfr bez ponownego podglądu.', opis: 'Specjalna wersja Pamięci liczb jest jeszcze przygotowywana.' },
   { slug: 'test-stroopa', nazwa: 'Test Stroopa', quirk: 'Odpowiedz poprawnie na 10 pytań z krótkim limitem czasu.', opis: 'Specjalna wersja Testu Stroopa jest jeszcze przygotowywana.' },
@@ -122,7 +122,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
       if (zapis) {
         const dane = JSON.parse(zapis) as { dzien?: string; etapy?: GraDnia[]; indeks?: number; trybTestera?: boolean };
         if (dane.dzien === dzien && Array.isArray(dane.etapy) && dane.etapy.length >= 3 &&
-            dane.etapy.some(g => g.slug === 'trener-celnosci' && g.quirk === 'Traf 10 kolejnych celów, z których każdy jest mniejszy od poprzedniego. Masz 45 sekund i możesz spudłować najwyżej 2 razy.')) {
+            dane.etapy.some(g => g.slug === 'trener-celnosci' && g.quirk === 'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować najwyżej 2 razy.')) {
           this.etapy.set(dane.etapy); this.indeks.set(Math.min(dane.indeks ?? 0, dane.etapy.length - 1));
           this.trybTestera.set(dane.trybTestera ?? false);
           this.zapisanoHistorie = dane.etapy.every(g => g.ukonczona);
