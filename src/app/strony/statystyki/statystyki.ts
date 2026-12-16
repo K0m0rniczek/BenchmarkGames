@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WynikiService } from '../../uslugi/wyniki.service';
@@ -15,6 +15,7 @@ export class Statystyki {
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
   readonly wynikiPisania = this.wynikiService.wynikiPisania;
+  readonly odwroconaKsiega = signal(false);
   readonly historiaWyzwan = computed(() => [...this.wyzwaniaService.historia()]
     .sort((a, b) => Number(b.przypiete) - Number(a.przypiete) || Date.parse(b.data) - Date.parse(a.data)));
 
@@ -37,6 +38,8 @@ export class Statystyki {
   readonly lacznaLiczbaBledowPisania = computed(() => this.wynikiPisania()
     .reduce((suma, wynik) => suma + wynik.bledy, 0));
   readonly ostatniePisanie = computed(() => [...this.wynikiPisania()].reverse().slice(0, 10));
+
+  przelaczStroneKsiegi(): void { this.odwroconaKsiega.update(wartosc => !wartosc); }
 
   formatujDate(data: string): string {
     return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
