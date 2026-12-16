@@ -5,18 +5,37 @@
     <p>Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.</p>
   </header>
 
-  <section class="podsumowanie">
-    <article class="kafelek-stat"><span>Próby czasu reakcji</span><strong>{{ liczbaProb() }}</strong><small>łącznie zapisanych wyników</small></article>
-    <article class="kafelek-stat wyróżniony"><span>Najlepszy czas reakcji</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy zapisany czas</small></article>
-    <article class="kafelek-stat"><span>Średni czas reakcji</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>średnia ze wszystkich prób</small></article>
-  </section>
-
-  <section class="podsumowanie podsumowanie-pisania">
-    <article class="kafelek-stat"><span>Próby szybkości pisania</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
-    <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>najwyższy wynik netto</small></article>
-    <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>średnia z ukończonych testów</small></article>
-    <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>ze wszystkich testów pisania</small></article>
-    <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione Backspace'em</small></article>
+  <section class="ksiega-statystyk" aria-label="Podsumowanie wyników minigier">
+    <div class="ksiega-okladka">
+      <div class="ksiega-grzbiet"></div>
+      <div class="ksiega" [class.odwrocona]="odwroconaKsiega()">
+        <div class="strona-ksiegi strona-przednia">
+          <p class="nadtytul">ROZDZIAŁ I / REFLEKS</p>
+          <h2>Czas reakcji</h2>
+          <div class="podsumowanie podsumowanie-ksiegi">
+            <article class="kafelek-stat"><span>Próby</span><strong>{{ liczbaProb() }}</strong><small>zapisane wyniki</small></article>
+            <article class="kafelek-stat wyróżniony"><span>Najlepszy czas</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy wynik</small></article>
+            <article class="kafelek-stat"><span>Średni czas</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>ze wszystkich prób</small></article>
+          </div>
+          <span class="numer-strony">01</span>
+        </div>
+        <div class="strona-ksiegi strona-tylna">
+          <p class="nadtytul">ROZDZIAŁ II / PISANIE</p>
+          <h2>Szybkość pisania</h2>
+          <div class="podsumowanie podsumowanie-ksiegi podsumowanie-pisania">
+            <article class="kafelek-stat"><span>Próby</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
+            <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>wynik netto</small></article>
+            <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>z testów</small></article>
+            <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>ze wszystkich testów</small></article>
+            <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione</small></article>
+          </div>
+          <span class="numer-strony">02</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="przycisk-ksiegi" (click)="przelaczStroneKsiegi()" [attr.aria-label]="odwroconaKsiega() ? 'Pokaż statystyki czasu reakcji' : 'Pokaż statystyki szybkości pisania'">
+      {{ odwroconaKsiega() ? '← Czas reakcji' : 'Szybkość pisania →' }}
+    </button>
   </section>
 
   <section class="historia historia-wyzwan">
