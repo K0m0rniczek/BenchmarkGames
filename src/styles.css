@@ -233,3 +233,7 @@ html.motyw-ciemny :is(.etykieta-pisania,.wynik-pisania span,.wynik-komunikat p,.
 }
 html.motyw-ciemny .niedostepna .separator{border-top-color:#655777!important}
 html.motyw-ciemny .niedostepna .symbol{background:#6b5b3b!important;color:#fff0b4!important;border-color:#a48c60!important}
+
+
+/* Czytelniejszy tytuł serii w historii wyzwań w ciemnym motywie */
+html.motyw-ciemny .historia-wyzwan .liczba-gier{color:#f0e7ff!important;text-shadow:0 1px 2px rgba(0,0,0,.28)}
