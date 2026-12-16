@@ -39,6 +39,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   readonly liczbaUkonczonych = computed(() => this.etapy().filter(g => g.ukonczona).length);
   readonly postep = computed(() => this.etapy().length ? Math.round((this.liczbaUkonczonych() / this.etapy().length) * 100) : 0);
   readonly najlepszaRoznica = computed(() => this.roznice().length ? Math.min(...this.roznice()) : null);
+  readonly podejsciaDzisiaj = this.historiaService.podejsciaDzisiaj;
 
   ngOnInit(): void { if (isPlatformBrowser(this.platformId)) this.wczytajLubLosuj(); }
   ngOnDestroy(): void { this.wyczyscTimer(); }
@@ -67,7 +68,11 @@ export class Wyzwanie implements OnInit, OnDestroy {
 
   kolejnaProbaLubDalej(): void {
     if (this.proby() < 3) { this.stan.set('start'); this.komunikat.set(''); return; }
-    this.ukonczBiezace();
+    if (this.roznice().some(roznica => roznica <= 100)) {
+      this.ukonczBiezace();
+      return;
+    }
+    this.nieudanePodejscie();
   }
   pominWersjeRobocza(): void { this.ukonczBiezace(); }
   przejdzDalej(): void {
@@ -92,12 +97,22 @@ export class Wyzwanie implements OnInit, OnDestroy {
     }
   }
 
+  private nieudanePodejscie(): void {
+    if (!this.trybTestera()) this.historiaService.dodajNieudanePodejscie();
+    this.etapy.update(lista => lista.map(gra => ({ ...gra, ukonczona: false })));
+    this.indeks.set(0);
+    this.zapisanoHistorie = false;
+    this.resetReakcji();
+    this.komunikat.set('Nie spełniono wymogu. Dzisiejsze wyzwanie zaczyna się od początku.');
+    this.zapisz();
+  }
+
   private resetReakcji(): void {
     this.wyczyscTimer(); this.stan.set('start'); this.proby.set(0); this.roznice.set([]); this.komunikat.set('');
   }
 
   private wczytajLubLosuj(): void {
-    const dzien = new Date().toISOString().slice(0, 10);
+    const dzien = this.dzienKlucz();
     try {
       const zapis = localStorage.getItem(this.klucz);
       if (zapis) {
@@ -120,11 +135,11 @@ export class Wyzwanie implements OnInit, OnDestroy {
     this.etapy.set(wybrane.map(g => ({ ...g, ukonczona: false }))); this.indeks.set(0); this.trybTestera.set(false); this.zapisz();
   }
 
-  private zapisz(): void {
+  private dzienKlucz(): string {\n    const d = new Date();\n    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;\n  }\n\n  private zapisz(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
       localStorage.setItem(this.klucz, JSON.stringify({
-        dzien: new Date().toISOString().slice(0, 10), etapy: this.etapy(),
+        dzien: this.dzienKlucz(), etapy: this.etapy(),
         indeks: this.indeks(), trybTestera: this.trybTestera()
       }));
     } catch { /* Pamięć przeglądarki może być niedostępna. */ }
