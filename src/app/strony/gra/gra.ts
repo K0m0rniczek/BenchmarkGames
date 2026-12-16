@@ -14,18 +14,25 @@ const TEKSTY: Record<DlugoscTekstu, string[]> = {
     'Regularny trening rozwija refleks, pamięć oraz koncentrację.',
     'Spokojny rytm często daje lepszy wynik niż pośpiech.',
     'Najważniejsza jest dokładność, a szybkość przyjdzie z czasem.',
-    'Dobra technika pisania zaczyna się od uważności.'
+    'Dobra technika pisania zaczyna się od uważności.',
+    'Małe kroki prowadzą do dużych postępów.',
+    'Skupienie pomaga pisać szybciej i popełniać mniej błędów.',
+    'Najpierw zadbaj o rytm, później zwiększaj tempo.',
+    'Systematyczny trening przynosi najlepsze rezultaty.'
   ],
   sredni: [
     'Szybkość pisania zależy nie tylko od ruchów palców, ale również od skupienia i znajomości klawiatury. Ćwicząc regularnie, można stopniowo poprawiać swój wynik.',
     'Każda kolejna próba pomaga lepiej kontrolować tempo pisania. Warto zachować równowagę między szybkością a dokładnością, ponieważ nawet drobne pomyłki wpływają na końcowy rezultat.',
     'BenchmarkGames pozwala sprawdzić refleks, pamięć, koncentrację i szybkość. Traktuj każdy wynik jako punkt odniesienia do następnego treningu.',
-    'Dobra technika pisania polega na płynności i ograniczaniu niepotrzebnych ruchów. Nie próbuj przyspieszać za wszelką cenę, jeśli prowadzi to do większej liczby błędów.'
+    'Dobra technika pisania polega na płynności i ograniczaniu niepotrzebnych ruchów. Nie próbuj przyspieszać za wszelką cenę, jeśli prowadzi to do większej liczby błędów.',
+    'Podczas przepisywania tekstu staraj się patrzeć kilka słów naprzód. Dzięki temu łatwiej utrzymać płynność i nie zatrzymywać się po każdym wpisanym znaku.',
+    'Klawiatura staje się bardziej naturalnym narzędziem, gdy ćwiczysz regularnie. Zwracaj uwagę na poprawność znaków, spacji i interpunkcji.'
   ],
   dlugi: [
     'Szybkie pisanie wymaga połączenia kilku umiejętności. Ważna jest znajomość układu klawiatury, płynność ruchów oraz koncentracja na przepisywanym tekście. Z czasem palce zaczynają poruszać się bardziej automatycznie, a wzrok może skupić się na kolejnych słowach.',
     'Wynik testu zależy od tempa, ale również od dokładności. Każdy błędny znak zostaje policzony, nawet jeśli później poprawisz go klawiszem Backspace. Dzięki temu rezultat lepiej pokazuje rzeczywistą liczbę pomyłek podczas pisania.',
-    'Regularne ćwiczenia pomagają budować pewność podczas korzystania z klawiatury. Zacznij od krótkich tekstów, a później przejdź do dłuższych fragmentów. Staraj się utrzymywać równomierne tempo i nie zapominaj o poprawnym wpisywaniu znaków interpunkcyjnych.'
+    'Regularne ćwiczenia pomagają budować pewność podczas korzystania z klawiatury. Zacznij od krótkich tekstów, a później przejdź do dłuższych fragmentów. Staraj się utrzymywać równomierne tempo i nie zapominaj o poprawnym wpisywaniu znaków.',
+    'Dobra szybkość pisania nie polega wyłącznie na jak najszybszym naciskaniu klawiszy. Równie ważne jest przewidywanie kolejnych wyrazów, zachowanie rytmu i ograniczanie liczby pomyłek. Warto obserwować swoje wyniki z kilku prób, zamiast oceniać umiejętności na podstawie jednego podejścia.'
   ]
 };
 
@@ -54,11 +61,10 @@ export class Gra implements OnInit, OnDestroy {
   readonly liczbaBledow = signal(0);
   readonly liczbaWpisanychZnakow = signal(0);
   readonly literyTekstu = computed(() => Array.from(this.tekst()));
-  readonly poprawneZnaki = computed(() => Array.from(this.wpisanyTekst()).filter((znak, i) => znak === this.literyTekstu()[i]).length);
   readonly dokladnosc = computed(() => this.liczbaWpisanychZnakow()
     ? Math.max(0, Math.round((this.liczbaWpisanychZnakow() - this.liczbaBledow()) / this.liczbaWpisanychZnakow() * 100)) : 100);
   readonly wpm = computed(() => this.czasPisania() && this.czasPisania()! > 0
-    ? Math.round((this.liczbaWpisanychZnakow() / 5) / (this.czasPisania()! / 60000)) : 0);
+    ? Math.max(0, Math.round(((this.liczbaWpisanychZnakow() - this.liczbaBledow()) / 5) / (this.czasPisania()! / 60000))) : 0);
   readonly najlepszyWynik = computed(() => {
     const czasy = this.wynikiService.wyniki().map(wynik => wynik.czas);
     return czasy.length ? Math.min(...czasy) : null;
@@ -66,7 +72,6 @@ export class Gra implements OnInit, OnDestroy {
 
   private timer: ReturnType<typeof setTimeout> | undefined;
   private momentStartu = 0;
-  private readonly zaplanowanaZmiana = 0;
 
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
@@ -81,7 +86,7 @@ export class Gra implements OnInit, OnDestroy {
 
   @HostListener('window:keydown', ['$event'])
   obsluzSpacje(event: KeyboardEvent): void {
-    if (!this.czyCzasReakcji() || event.code !== 'Space') return;
+    if (!this.czyCzasReakcji() || event.code !== 'Space' || event.repeat) return;
     const target = event.target as HTMLElement | null;
     if (target?.tagName === 'BUTTON' || target?.tagName === 'TEXTAREA' || target?.tagName === 'INPUT') return;
     event.preventDefault();
@@ -93,9 +98,12 @@ export class Gra implements OnInit, OnDestroy {
     if (stan === 'start') { this.rozpocznijTest(); return; }
     if (stan === 'czekanie') {
       if (this.timer) clearTimeout(this.timer);
-      this.stan.set('zaWczesnie'); return;
+      this.timer = undefined;
+      this.stan.set('zaWczesnie');
+      return;
     }
     if (stan === 'teraz') {
+      // performance.now() jest monotoniczny i dokładniejszy niż Date.now().
       const czas = Math.max(0, performance.now() - this.momentStartu);
       this.ostatniCzas.set(Math.round(czas));
       this.wynikiService.dodajWynik(czas);
@@ -105,11 +113,13 @@ export class Gra implements OnInit, OnDestroy {
 
   rozpocznijTest(): void {
     if (this.timer) clearTimeout(this.timer);
+    this.timer = undefined;
     this.ostatniCzas.set(null);
     this.stan.set('czekanie');
     const opoznienie = 1200 + Math.floor(Math.random() * 2600);
     this.timer = setTimeout(() => {
-      // Zapis czasu bezpośrednio przed zmianą stanu, bez dodatkowych operacji po drodze.
+      this.timer = undefined;
+      // Punkt startowy pomiaru to ten sam callback, który natychmiast zmienia stan planszy.
       this.momentStartu = performance.now();
       this.stan.set('teraz');
     }, opoznienie);
@@ -122,21 +132,30 @@ export class Gra implements OnInit, OnDestroy {
     }
   }
 
-  rejestrujKlawisz(event: KeyboardEvent): void {
-    if (this.zakonczonePisanie() || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
-    if (event.key.length !== 1) return;
+  rejestrujWprowadzanie(event: Event): void {
+    if (this.zakonczonePisanie()) return;
+    const input = event as InputEvent;
+    if (!input.inputType.startsWith('insert')) return;
     const pole = event.target as HTMLTextAreaElement;
+    const wprowadzane = input.data ?? input.dataTransfer?.getData('text') ?? '';
+    if (!wprowadzane) return;
+
     const pozycja = pole.selectionStart;
-    const oczekiwanyZnak = this.literyTekstu()[pozycja];
-    this.liczbaWpisanychZnakow.update(liczba => liczba + 1);
-    if (event.key !== oczekiwanyZnak) this.liczbaBledow.update(liczba => liczba + 1);
+    const koniecZaznaczenia = pole.selectionEnd;
+    const wolneMiejsca = this.tekst().length - (pole.value.length - (koniecZaznaczenia - pozycja));
+    const znaki = Array.from(wprowadzane).slice(0, Math.max(0, wolneMiejsca));
+    if (!znaki.length) return;
+
+    if (this.startPisania() === null) this.startPisania.set(performance.now());
+    this.liczbaWpisanychZnakow.update(liczba => liczba + znaki.length);
+    const bledy = znaki.filter((znak, indeks) => znak !== this.literyTekstu()[pozycja + indeks]).length;
+    if (bledy) this.liczbaBledow.update(liczba => liczba + bledy);
   }
 
   aktualizujPisanie(event: Event): void {
     if (this.zakonczonePisanie()) return;
     const pole = event.target as HTMLTextAreaElement;
     const wartosc = pole.value.slice(0, this.tekst().length);
-    if (wartosc.length > 0 && this.startPisania() === null) this.startPisania.set(performance.now());
     this.wpisanyTekst.set(wartosc);
     if (wartosc.length === this.tekst().length) {
       const start = this.startPisania() ?? performance.now();
