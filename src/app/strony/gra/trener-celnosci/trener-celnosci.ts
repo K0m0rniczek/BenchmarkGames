@@ -1,4 +1,5 @@
-import { Component, EventEmitter, OnDestroy, Output, inject, signal, computed } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, Output, inject, signal, computed } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { WynikiService, TrybCelnosci } from '../../../uslugi/wyniki.service';
 
 type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
@@ -6,6 +7,7 @@ type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
 @Component({
   selector: 'app-trener-celnosci',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './trener-celnosci.html',
   styleUrl: './trener-celnosci.css'
 })
@@ -15,7 +17,7 @@ export class TrenerCelnosci implements OnDestroy {
   @Output() zaliczono = new EventEmitter<void>();
   @Output() niezaliczono = new EventEmitter<void>();
 
-  trybWyzwania = false;
+  @Input() trybWyzwania = false;
   readonly tryb = signal<TrybCelnosci>('klasyczny');
   readonly stan = signal<StanTreningu>('start');
   readonly odliczanie = signal(3);
@@ -37,8 +39,8 @@ export class TrenerCelnosci implements OnDestroy {
   });
   readonly sredniaPrecyzja = computed(() => this.trafienia()
     ? Math.round(this.precyzjaSuma() / this.trafienia()) : 0);
-  readonly sredniCzasTrafienia = computed(() => this.trafienia() && this.startGry
-    ? Math.round((performance.now() - this.startGry) / this.trafienia()) : 0);
+  readonly sredniCzasTrafienia = computed(() => this.trafienia()
+    ? Math.round(this.sumaCzasowTrafien / this.trafienia()) : 0);
   readonly etykietaTrybu = computed(() => ({
     klasyczny: 'Klasyczny',
     precyzja: 'Precyzja',
