@@ -53,7 +53,7 @@
         @switch (stan()) {
           @case ('start') { <span>GOTOWY?</span><strong>Kliknij lub naciśnij spację</strong> }
           @case ('czekanie') { <span>CHWILA CIERPLIWOŚCI</span><strong>Czekaj na zielone...</strong> }
-          @case ('teraz') { <span>TERAZ!</span><strong>KLIKNIJ LUB NACIŚNIJ SPACJĘ!</strong> }
+          @case ('teraz') { <span class="sygnal-klik">KLIK!</span> }
           @case ('zaWczesnie') { <span>FALSTART</span><strong>Za wcześnie!</strong> }
           @case ('wynik') { <span>TWÓJ CZAS</span><strong>{{ ostatniCzas() }} ms</strong> }
         }
