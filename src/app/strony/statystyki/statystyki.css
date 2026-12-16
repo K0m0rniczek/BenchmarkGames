@@ -71,7 +71,6 @@ td span.normalnie{color:#a46b32;font-weight:900}
 .ksiega-okladka{position:relative;width:min(100%,780px);padding:10px;background:#7652a2;border:2px solid #35254f;border-radius:7px 12px 9px 7px;box-shadow:7px 7px 0 rgba(53,37,79,.22)}
 .ksiega-grzbiet{position:absolute;z-index:3;top:0;bottom:0;left:17px;width:13px;background:repeating-linear-gradient( to bottom,#c5a9df 0 5px,#7652a2 5px 10px);border-left:2px solid rgba(53,37,79,.35);border-right:1px solid rgba(53,37,79,.35);pointer-events:none}
 .ksiega{position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
-.ksiega.odwrocona{transform:rotateY(180deg)}
 .strona-ksiegi{position:absolute;inset:0;min-height:290px;padding:24px 25px 22px 48px;background:repeating-linear-gradient(to bottom,#fffef9 0,#fffef9 30px,#e9e0f3 31px,#fffef9 32px);border:1px solid #d5c7e5;border-radius:3px 7px 6px 3px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .strona-tylna{transform:rotateY(180deg)}
 .strona-ksiegi h2{margin:0 0 10px;color:#35254f;font:700 29px 'Kalam',cursive}
