@@ -85,8 +85,8 @@
       <aside class="ksiega-notatka prawa">
         <span class="notatka-etykieta">PODPOWIEDŹ</span>
         <div class="notatka-rysunek">✦</div>
-        <h3>Liczy się regularność.</h3>
-        <p>Wróć jutro i spróbuj poprawić choć jeden wynik. Mały progres też jest progressem.</p>
+        <h3>{{ aktualnaPodpowiedz().tytul }}</h3>
+        <p>{{ aktualnaPodpowiedz().tresc }}</p>
         <a routerLink="/wyzwanie">Sprawdź dzisiejsze wyzwanie →</a>
       </aside>
     </div>
