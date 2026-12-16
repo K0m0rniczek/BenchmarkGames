@@ -1,0 +1,72 @@
+/* Czas reakcji — osobny arkusz, niezależny od pozostałych minigier. */
+.plansza {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: clamp(250px, 38vw, 350px);
+  margin: 4px auto 0;
+  padding: 28px 18px;
+  color: #35254f;
+  background: #f6d66b;
+  border: 3px dashed #35254f;
+  border-radius: 8px 13px 7px 11px;
+  box-shadow: 6px 6px 0 #35254f;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .08s linear, color .08s linear, transform .12s, box-shadow .12s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.plansza span {
+  color: inherit;
+  font: 700 clamp(15px, 2vw, 19px) 'Patrick Hand', cursive;
+  letter-spacing: 2px;
+}
+.plansza strong {
+  max-width: 100%;
+  color: inherit;
+  font: 700 clamp(23px, 4vw, 34px)/1.2 'Kalam', cursive;
+}
+.plansza:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 8px 8px 0 #35254f; }
+.plansza:focus-visible { outline: 4px solid #ff806d; outline-offset: 5px; }
+.plansza:disabled { opacity: 1; cursor: default; }
+.plansza.czekanie {
+  color: #fffdf5;
+  background: #d85b62;
+  border-color: #71323e;
+  box-shadow: 6px 6px 0 #71323e;
+  cursor: pointer;
+}
+.plansza.teraz {
+  color: #173d31;
+  background: #79d3a6;
+  border-color: #245c46;
+  box-shadow: 6px 6px 0 #245c46;
+  cursor: pointer;
+  animation: sygnal-zielony .22s ease-out;
+}
+.plansza.falstart {
+  color: #fff;
+  background: #d85b62;
+  border-color: #71323e;
+  box-shadow: 6px 6px 0 #71323e;
+}
+.plansza.rezultat {
+  color: #35254f;
+  background: #ded3ff;
+  border-color: #35254f;
+}
+@keyframes sygnal-zielony {
+  from { transform: scale(.985); }
+  to { transform: scale(1); }
+}
+@media (max-width: 520px) {
+  .plansza { min-height: 230px; padding: 22px 12px; }
+  .plansza strong { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plansza, .plansza.teraz { animation: none; transition: none; }
+}
