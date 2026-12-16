@@ -1,4 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WynikiService } from '../../uslugi/wyniki.service';
@@ -12,6 +14,15 @@ import type { TrybCelnosci } from '../../uslugi/wyniki.service';
   styleUrl: './statystyki.css'
 })
 export class Statystyki {
+
+  constructor() {
+    interval(30_000).pipe(takeUntilDestroyed()).subscribe(() => {
+      const obecny = this.indeksPodpowiedzi();
+      const przesuniecie = 1 + Math.floor(Math.random() * (this.podpowiedziStatystyk.length - 1));
+      this.indeksPodpowiedzi.set((obecny + przesuniecie) % this.podpowiedziStatystyk.length);
+    });
+  }
+
   private readonly wynikiService = inject(WynikiService);
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
@@ -25,6 +36,18 @@ export class Statystyki {
   readonly podejsciaDzisiaj = this.wyzwaniaService.podejsciaDzisiaj;
   readonly historiaWyzwan = computed(() => [...this.wyzwaniaService.historia()]
     .sort((a, b) => Number(b.przypiete) - Number(a.przypiete) || Date.parse(b.data) - Date.parse(a.data)));
+
+  readonly podpowiedziStatystyk = [
+    { tytul: 'Liczy się regularność.', tresc: 'Wróć jutro i spróbuj poprawić choć jeden wynik. Mały progres też jest progressem.' },
+    { tytul: 'Sprawdź swój refleks.', tresc: 'Krótkie, regularne sesje pomagają lepiej śledzić własne postępy.' },
+    { tytul: 'Podejmij wyzwanie dnia.', tresc: 'Dzisiejsza seria to okazja, by sprawdzić się w kilku różnych minigrach.' },
+    { tytul: 'Porównuj swoje wyniki.', tresc: 'Zaglądaj do historii i sprawdzaj, czy ostatnie próby są lepsze od poprzednich.' },
+    { tytul: 'Trenuj precyzję.', tresc: 'W Trenerze celności spróbuj trafiać bliżej środka, nie tylko szybciej.' },
+    { tytul: 'Pisz dokładniej.', tresc: 'W szybkości pisania dokładność jest równie ważna jak liczba słów na minutę.' },
+    { tytul: 'Nie ścigaj się z każdym wynikiem.', tresc: 'Najlepszym punktem odniesienia jest Twój własny poprzedni rekord.' }
+  ];
+  readonly indeksPodpowiedzi = signal(0);
+  readonly aktualnaPodpowiedz = computed(() => this.podpowiedziStatystyk[this.indeksPodpowiedzi()]);
 
   readonly liczbaProb = computed(() => this.wyniki().length);
   readonly najlepszyWynik = computed(() => {
