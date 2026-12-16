@@ -136,7 +136,12 @@ export class Wyzwanie implements OnInit, OnDestroy {
     this.etapy.set(wybrane.map(g => ({ ...g, ukonczona: false }))); this.indeks.set(0); this.trybTestera.set(false); this.zapisz();
   }
 
-  private dzienKlucz(): string {\n    const d = new Date();\n    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;\n  }\n\n  private zapisz(): void {
+  private dzienKlucz(): string {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  private zapisz(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
       localStorage.setItem(this.klucz, JSON.stringify({
