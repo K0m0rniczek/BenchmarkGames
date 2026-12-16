@@ -15,14 +15,31 @@ export interface WynikPisania {
   data: string;
 }
 
+export type TrybCelnosci = 'klasyczny' | 'precyzja' | 'ruchome';
+
+export interface WynikCelnosci {
+  tryb: TrybCelnosci;
+  punkty: number;
+  trafienia: number;
+  pudla: number;
+  dokladnosc: number;
+  sredniaPrecyzja: number;
+  najlepszaSeria: number;
+  czasMs: number;
+  sredniCzasTrafieniaMs: number;
+  data: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class WynikiService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly klucz = 'benchmarkgames-wyniki-reakcji-v1';
   private readonly kluczPisania = 'benchmarkgames-wyniki-pisania-v1';
+  private readonly kluczCelnosci = 'benchmarkgames-wyniki-celnosci-v1';
 
   readonly wyniki = signal<WynikReakcji[]>(this.odczytaj<WynikReakcji[]>(this.klucz, []));
   readonly wynikiPisania = signal<WynikPisania[]>(this.odczytaj<WynikPisania[]>(this.kluczPisania, []));
+  readonly wynikiCelnosci = signal<WynikCelnosci[]>(this.odczytaj<WynikCelnosci[]>(this.kluczCelnosci, []));
 
   dodajWynik(czas: number): void {
     if (!Number.isFinite(czas) || czas <= 0) return;
@@ -37,6 +54,16 @@ export class WynikiService {
     const nowe = [...this.wynikiPisania(), { ...wynik, data: new Date().toISOString() }].slice(-100);
     this.wynikiPisania.set(nowe);
     this.zapisz(this.kluczPisania, nowe);
+  }
+
+  dodajWynikCelnosci(wynik: Omit<WynikCelnosci, 'data'>): void {
+    if (!Number.isFinite(wynik.punkty) || !Number.isFinite(wynik.trafienia) ||
+        !Number.isFinite(wynik.pudla) || !Number.isFinite(wynik.dokladnosc) ||
+        !Number.isFinite(wynik.sredniaPrecyzja) || !Number.isFinite(wynik.najlepszaSeria) ||
+        !Number.isFinite(wynik.czasMs) || !Number.isFinite(wynik.sredniCzasTrafieniaMs)) return;
+    const nowe = [...this.wynikiCelnosci(), { ...wynik, data: new Date().toISOString() }].slice(-100);
+    this.wynikiCelnosci.set(nowe);
+    this.zapisz(this.kluczCelnosci, nowe);
   }
 
   private odczytaj<T>(klucz: string, domyslne: T): T {
