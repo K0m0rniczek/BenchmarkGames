@@ -15,6 +15,7 @@ export class Statystyki {
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
   readonly wynikiPisania = this.wynikiService.wynikiPisania;
+  readonly wynikiCelnosci = this.wynikiService.wynikiCelnosci;
   readonly aktywnaStrona = signal(0);
   readonly liczbaStron = 5;
   readonly podejsciaDzisiaj = this.wyzwaniaService.podejsciaDzisiaj;
@@ -40,6 +41,16 @@ export class Statystyki {
   readonly lacznaLiczbaBledowPisania = computed(() => this.wynikiPisania()
     .reduce((suma, wynik) => suma + wynik.bledy, 0));
   readonly ostatniePisanie = computed(() => [...this.wynikiPisania()].reverse().slice(0, 10));
+  readonly liczbaTreningowCelnosci = computed(() => this.wynikiCelnosci().length);
+  readonly najlepszyWynikCelnosci = computed(() => this.wynikiCelnosci().length
+    ? Math.max(...this.wynikiCelnosci().map(w => w.punkty)) : null);
+  readonly sredniaDokladnoscCelnosci = computed(() => this.wynikiCelnosci().length
+    ? Math.round(this.wynikiCelnosci().reduce((s, w) => s + w.dokladnosc, 0) / this.wynikiCelnosci().length) : null);
+  readonly najlepszaSeriaCelnosci = computed(() => this.wynikiCelnosci().length
+    ? Math.max(...this.wynikiCelnosci().map(w => w.najlepszaSeria)) : null);
+  readonly lacznaLiczbaTrafienCelnosci = computed(() => this.wynikiCelnosci()
+    .reduce((s, w) => s + w.trafienia, 0));
+  readonly ostatnieCelnosci = computed(() => [...this.wynikiCelnosci()].reverse().slice(0, 10));
 
   ustawStrone(numer: number): void {
     if (numer >= 0 && numer < this.liczbaStron) this.aktywnaStrona.set(numer);
@@ -50,6 +61,10 @@ export class Statystyki {
 
   formatujDate(data: string): string {
     return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  etykietaTrybuCelnosci(tryb: string): string {
+    return ({ klasyczny: 'Klasyczny', precyzja: 'Precyzja', ruchome: 'Ruchome cele' } as Record<string, string>)[tryb] ?? tryb;
   }
 
   etykietaDlugosci(dlugosc: string): string {
