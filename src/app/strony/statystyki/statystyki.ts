@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WynikiService } from '../../uslugi/wyniki.service';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
-import { TrybCelnosci } from '../../uslugi/wyniki.service';
+import type { TrybCelnosci } from '../../uslugi/wyniki.service';
 
 @Component({
   selector: 'app-statystyki',
