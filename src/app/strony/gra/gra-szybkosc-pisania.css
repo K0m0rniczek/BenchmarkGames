@@ -1,0 +1,133 @@
+/* Szybkość pisania — style formularza, tekstu i podsumowania. */
+.pisanie .wybor-dlugosci {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 20px auto 0;
+}
+.wybor-dlugosci button {
+  min-width: 92px;
+  padding: 8px 18px;
+  color: #625977;
+  background: #fffdf5;
+  border: 1.5px dashed #a992ce;
+  border-radius: 5px;
+  font: 16px 'Patrick Hand', cursive;
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .15s;
+}
+.wybor-dlugosci button:hover { transform: translateY(-2px); border-color: #7546c8; }
+.wybor-dlugosci button.aktywna {
+  color: #fff;
+  background: #7546c8;
+  border-style: solid;
+  box-shadow: 2px 2px 0 #2c2440;
+}
+.wybor-dlugosci button:focus-visible { outline: 3px solid #ff806d; outline-offset: 3px; }
+
+.pisanie .tekst-do-przepisania {
+  margin: 25px 0 18px;
+  padding: 22px 24px;
+  background: rgba(255, 254, 249, .96);
+  border: 1.5px dashed #bca9dc;
+  border-radius: 5px;
+  color: #51465f;
+  font: 21px/1.9 'Kalam', cursive;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.pisanie .tekst-do-przepisania span { font: inherit; }
+.pisanie .tekst-do-przepisania .poprawna { color: #32815f; }
+.pisanie .tekst-do-przepisania .bledna {
+  color: #d34f55;
+  background: rgba(255, 90, 90, .13);
+  text-decoration: underline;
+  text-decoration-color: #d34f55;
+}
+.etykieta-pisania {
+  display: block;
+  margin: 14px 0 8px;
+  color: #756e88;
+  font: 700 15px 'Patrick Hand', cursive;
+  letter-spacing: 1px;
+}
+.pole-pisania {
+  display: block;
+  width: 100%;
+  min-height: 116px;
+  padding: 15px 17px;
+  resize: vertical;
+  color: #34313a;
+  background: #fffefa;
+  border: 2px dashed #a992ce;
+  border-radius: 5px;
+  outline: none;
+  font: 18px/1.6 'Kalam', cursive;
+  transition: border-color .15s, box-shadow .15s;
+}
+.pole-pisania::placeholder { color: #a39aad; }
+.pole-pisania:focus {
+  border-color: #7546c8;
+  box-shadow: 0 0 0 3px rgba(117, 70, 200, .13);
+}
+.pole-pisania:disabled { opacity: .8; }
+.postep-pisania {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-top: 9px;
+  color: #756e88;
+  font: 15px 'Patrick Hand', cursive;
+}
+.postep-pisania span { font: inherit; }
+
+.wynik-pisania {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.wynik-pisania > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 16px 8px;
+  background: rgba(255, 254, 249, .98);
+  border: 1.5px dashed #bca9dc;
+  border-radius: 4px 7px 5px 6px;
+}
+.wynik-pisania strong {
+  color: #7546c8;
+  font: 600 clamp(27px, 4vw, 36px)/1.15 'Fredoka', sans-serif;
+}
+.wynik-pisania span {
+  margin-top: 5px;
+  color: #756e88;
+  font: 15px 'Patrick Hand', cursive;
+  text-align: center;
+}
+.komunikat-pisania {
+  margin: 0 0 15px;
+  color: #625977;
+  font: 17px/1.6 'Patrick Hand', cursive;
+  text-align: center;
+}
+.pisanie .link-statystyki { margin: 15px 0 0; }
+
+@media (max-width: 560px) {
+  .pisanie .tekst-do-przepisania { margin-top: 19px; padding: 16px; font-size: 18px; line-height: 1.8; }
+  .postep-pisania { flex-direction: column; gap: 3px; }
+  .wynik-pisania { gap: 6px; }
+  .wynik-pisania > div { padding: 13px 5px; }
+  .wynik-pisania strong { font-size: 27px; }
+  .wynik-pisania span { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .wynik-pisania { grid-template-columns: 1fr; }
+  .wynik-pisania > div { flex-direction: row; justify-content: space-between; gap: 10px; }
+  .wynik-pisania span { margin-top: 0; }
+}
