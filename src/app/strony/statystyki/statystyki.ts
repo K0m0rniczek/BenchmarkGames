@@ -15,7 +15,9 @@ export class Statystyki {
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
   readonly wynikiPisania = this.wynikiService.wynikiPisania;
-  readonly odwroconaKsiega = signal(false);
+  readonly aktywnaStrona = signal(0);
+  readonly liczbaStron = 5;
+  readonly podejsciaDzisiaj = this.wyzwaniaService.podejsciaDzisiaj;
   readonly historiaWyzwan = computed(() => [...this.wyzwaniaService.historia()]
     .sort((a, b) => Number(b.przypiete) - Number(a.przypiete) || Date.parse(b.data) - Date.parse(a.data)));
 
@@ -39,7 +41,12 @@ export class Statystyki {
     .reduce((suma, wynik) => suma + wynik.bledy, 0));
   readonly ostatniePisanie = computed(() => [...this.wynikiPisania()].reverse().slice(0, 10));
 
-  przelaczStroneKsiegi(): void { this.odwroconaKsiega.update(wartosc => !wartosc); }
+  ustawStrone(numer: number): void {
+    if (numer >= 0 && numer < this.liczbaStron) this.aktywnaStrona.set(numer);
+  }
+
+  poprzedniaStrona(): void { this.ustawStrone((this.aktywnaStrona() - 1 + this.liczbaStron) % this.liczbaStron); }
+  nastepnaStrona(): void { this.ustawStrone((this.aktywnaStrona() + 1) % this.liczbaStron); }
 
   formatujDate(data: string): string {
     return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
