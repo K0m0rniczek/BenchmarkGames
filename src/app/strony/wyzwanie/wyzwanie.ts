@@ -122,7 +122,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
       if (zapis) {
         const dane = JSON.parse(zapis) as { dzien?: string; etapy?: GraDnia[]; indeks?: number; trybTestera?: boolean };
         if (dane.dzien === dzien && Array.isArray(dane.etapy) && dane.etapy.length >= 3 &&
-            dane.etapy.some(g => g.slug === 'trener-celnosci' && !g.opis.includes('przygotowywana') && !g.ukonczona)) {
+            dane.etapy.some(g => g.slug === 'trener-celnosci' && g.quirk === 'Traf 10 kolejnych celów, z których każdy jest mniejszy od poprzedniego. Masz 45 sekund i możesz spudłować najwyżej 2 razy.')) {
           this.etapy.set(dane.etapy); this.indeks.set(Math.min(dane.indeks ?? 0, dane.etapy.length - 1));
           this.trybTestera.set(dane.trybTestera ?? false);
           this.zapisanoHistorie = dane.etapy.every(g => g.ukonczona);
