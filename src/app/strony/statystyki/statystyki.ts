@@ -48,6 +48,8 @@ export class Statystyki {
   readonly liczbaTreningowCelnosci = computed(() => this.wynikiCelnosciTrybu().length);
   readonly najlepszyWynikCelnosci = computed(() => this.wynikiCelnosciTrybu().length
     ? Math.max(...this.wynikiCelnosciTrybu().map(w => w.punkty)) : null);
+  readonly sredniWynikCelnosci = computed(() => this.wynikiCelnosciTrybu().length
+    ? Math.round(this.wynikiCelnosciTrybu().reduce((s, w) => s + w.punkty, 0) / this.wynikiCelnosciTrybu().length) : null);
   readonly sredniaDokladnoscCelnosci = computed(() => this.wynikiCelnosciTrybu().length
     ? Math.round(this.wynikiCelnosciTrybu().reduce((s, w) => s + w.dokladnosc, 0) / this.wynikiCelnosciTrybu().length) : null);
   readonly sredniaPrecyzjaCelnosci = computed(() => this.wynikiCelnosciTrybu().length
