@@ -5,41 +5,70 @@
     <p>Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.</p>
   </header>
 
-  <section class="ksiega-statystyk" aria-label="Podsumowanie wyników minigier">
+  <section class="ksiega-statystyk" aria-label="Księga statystyk minigier">
     <div class="ksiega-okladka">
       <div class="ksiega-grzbiet"></div>
-      <div class="ksiega" [class.odwrocona]="odwroconaKsiega()">
-        <div class="kartka-obrotowa">
-        <div class="strona-ksiegi strona-przednia">
-          <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-          <p class="nadtytul">ROZDZIAŁ I / REFLEKS</p>
-          <h2>Czas reakcji</h2>
-          <div class="podsumowanie podsumowanie-ksiegi">
-            <article class="kafelek-stat"><span>Próby</span><strong>{{ liczbaProb() }}</strong><small>zapisane wyniki</small></article>
-            <article class="kafelek-stat wyróżniony"><span>Najlepszy czas</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy wynik</small></article>
-            <article class="kafelek-stat"><span>Średni czas</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>ze wszystkich prób</small></article>
-          </div>
-          <span class="numer-strony">01</span>
-        </div>
-        <div class="strona-ksiegi strona-tylna">
-          <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-          <p class="nadtytul">ROZDZIAŁ II / PISANIE</p>
-          <h2>Szybkość pisania</h2>
-          <div class="podsumowanie podsumowanie-ksiegi podsumowanie-pisania">
-            <article class="kafelek-stat"><span>Próby</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
-            <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>wynik netto</small></article>
-            <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>z testów</small></article>
-            <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>ze wszystkich testów</small></article>
-            <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione</small></article>
-          </div>
-          <span class="numer-strony">02</span>
-        </div>
-        </div>
+      <div class="ksiega">
+        @if (aktywnaStrona() === 0) {
+          <article class="strona-ksiegi strona-zawartosc">
+            <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
+            <p class="nadtytul">KATEGORIA 01 / REFLEKS</p><h2>Czas reakcji</h2>
+            <div class="podsumowanie podsumowanie-ksiegi">
+              <article class="kafelek-stat"><span>Próby</span><strong>{{ liczbaProb() }}</strong><small>zapisane wyniki</small></article>
+              <article class="kafelek-stat wyróżniony"><span>Najlepszy czas</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy wynik</small></article>
+              <article class="kafelek-stat"><span>Średni czas</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>ze wszystkich prób</small></article>
+            </div><span class="numer-strony">01</span>
+          </article>
+        } @else if (aktywnaStrona() === 1) {
+          <article class="strona-ksiegi strona-zawartosc">
+            <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
+            <p class="nadtytul">KATEGORIA 02 / PISANIE</p><h2>Szybkość pisania</h2>
+            <div class="podsumowanie podsumowanie-ksiegi">
+              <article class="kafelek-stat"><span>Próby</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
+              <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>wynik netto</small></article>
+              <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>z testów</small></article>
+              <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>ze wszystkich testów</small></article>
+              <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione</small></article>
+            </div><span class="numer-strony">02</span>
+          </article>
+        } @else if (aktywnaStrona() === 2) {
+          <article class="strona-ksiegi strona-zawartosc">
+            <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
+            <p class="nadtytul">KATEGORIA 03 / PAMIĘĆ</p><h2>Trening pamięci</h2>
+            <div class="notatka-kategorii"><strong>Ta część księgi czeka na wyniki.</strong><p>Gdy minigry pamięci zostaną uruchomione, znajdziesz tutaj swoje rekordy, średnie wyniki i historię prób.</p><span>✎ Miejsce na kolejne statystyki</span></div>
+            <span class="numer-strony">03</span>
+          </article>
+        } @else if (aktywnaStrona() === 3) {
+          <article class="strona-ksiegi strona-zawartosc">
+            <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
+            <p class="nadtytul">KATEGORIA 04 / PRECYZJA I KONCENTRACJA</p><h2>Precyzja i skupienie</h2>
+            <div class="notatka-kategorii"><strong>Nowe statystyki pojawią się tutaj.</strong><p>Ta kategoria będzie zbierać wyniki Trenera celności, Testu Stroopa i pozostałych minigierek wymagających dokładności.</p><span>✎ Miejsce na kolejne statystyki</span></div>
+            <span class="numer-strony">04</span>
+          </article>
+        } @else {
+          <article class="strona-ksiegi strona-zawartosc">
+            <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
+            <p class="nadtytul">KATEGORIA 05 / WYZWANIE DNIA</p><h2>Dzisiejsza seria</h2>
+            <div class="podsumowanie podsumowanie-ksiegi">
+              <article class="kafelek-stat wyróżniony"><span>Nieudane podejścia</span><strong>{{ podejsciaDzisiaj().liczba === 0 ? 'PERFEKCYJNE!' : podejsciaDzisiaj().liczba }}</strong><small>{{ podejsciaDzisiaj().liczba === 0 ? 'bez żadnej porażki' : 'przed ukończeniem dzisiejszej serii' }}</small></article>
+            </div>
+            <span class="numer-strony">05</span>
+          </article>
+        }
       </div>
     </div>
-    <button type="button" class="przycisk-ksiegi" (click)="przelaczStroneKsiegi()" [attr.aria-label]="odwroconaKsiega() ? 'Pokaż statystyki czasu reakcji' : 'Pokaż statystyki szybkości pisania'">
-      {{ odwroconaKsiega() ? '← Czas reakcji' : 'Szybkość pisania →' }}
-    </button>
+    <nav class="nawigacja-ksiegi" aria-label="Strony księgi statystyk">
+      <button type="button" class="przycisk-ksiegi" (click)="poprzedniaStrona()" aria-label="Poprzednia strona">←</button>
+      <div class="kategorie-ksiegi">
+        <button type="button" [class.aktywna]="aktywnaStrona() === 0" (click)="ustawStrone(0)">Refleks</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 1" (click)="ustawStrone(1)">Pisanie</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 2" (click)="ustawStrone(2)">Pamięć</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 3" (click)="ustawStrone(3)">Precyzja</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 4" (click)="ustawStrone(4)">Wyzwanie</button>
+      </div>
+      <button type="button" class="przycisk-ksiegi" (click)="nastepnaStrona()" aria-label="Następna strona">→</button>
+    </nav>
+    <p class="licznik-stron">{{ aktywnaStrona() + 1 }} / {{ liczbaStron }} · przewijaj w dół, aby zobaczyć pozostałe statystyki</p>
   </section>
 
   <section class="historia historia-wyzwan">
