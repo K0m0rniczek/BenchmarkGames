@@ -34,7 +34,9 @@
   border-radius: 5px;
   color: #51465f;
   font: 21px/1.9 'Kalam', cursive;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
   white-space: pre-wrap;
 }
 .pisanie .tekst-do-przepisania span { font: inherit; }
