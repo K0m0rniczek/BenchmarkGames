@@ -1005,6 +1005,10 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Sprawdź dzisiejsze wyzwanie →": "View today’s challenge →",
     "Traf cel": "Hit the target",
     "ukończone testy": "completed tests",
+    "Pamięć: kwadraty": "Square Memory",
+    "BenchmarkGames — strona główna": "BenchmarkGames — home page",
+    "Główna nawigacja": "Main navigation",
+    "Bieżące statystyki": "Current statistics",
   },
   es: {
     'Losowo wybrane gry': 'Juegos seleccionados al azar',
@@ -1064,6 +1068,10 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Sprawdź dzisiejsze wyzwanie →": "Ver el desafío de hoy →",
     "Traf cel": "Acertar el objetivo",
     "ukończone testy": "pruebas completadas",
+    "Pamięć: kwadraty": "Memoria de cuadrados",
+    "BenchmarkGames — strona główna": "BenchmarkGames — página de inicio",
+    "Główna nawigacja": "Navegación principal",
+    "Bieżące statystyki": "Estadísticas actuales",
   },
   fr: {
     'Losowo wybrane gry': 'Jeux sélectionnés au hasard',
@@ -1123,6 +1131,10 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Sprawdź dzisiejsze wyzwanie →": "Voir le défi du jour →",
     "Traf cel": "Toucher la cible",
     "ukończone testy": "tests terminés",
+    "Pamięć: kwadraty": "Mémoire des carrés",
+    "BenchmarkGames — strona główna": "BenchmarkGames — page d’accueil",
+    "Główna nawigacja": "Navigation principale",
+    "Bieżące statystyki": "Statistiques en direct",
   },
   hi: {
     'Losowo wybrane gry': 'बेतरतीब चुने गए गेम',
@@ -1182,6 +1194,10 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Sprawdź dzisiejsze wyzwanie →": "आज की चुनौती देखें →",
     "Traf cel": "लक्ष्य पर निशाना लगाएँ",
     "ukończone testy": "पूरे किए गए टेस्ट",
+    "Pamięć: kwadraty": "स्क्वेयर मेमोरी",
+    "BenchmarkGames — strona główna": "BenchmarkGames — होम पेज",
+    "Główna nawigacja": "मुख्य नेविगेशन",
+    "Bieżące statystyki": "मौजूदा आँकड़े",
   },
   zh: {
     'Losowo wybrane gry': '随机挑选的游戏',
@@ -1241,6 +1257,10 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Sprawdź dzisiejsze wyzwanie →": "查看今日挑战 →",
     "Traf cel": "击中目标",
     "ukończone testy": "已完成的测试",
+    "Pamięć: kwadraty": "方块记忆",
+    "BenchmarkGames — strona główna": "BenchmarkGames — 首页",
+    "Główna nawigacja": "主导航",
+    "Bieżące statystyki": "当前统计",
   }
 };
 for (const kod of Object.keys(TLUMACZENIA_WIDOKOW) as KodJezyka[]) {
