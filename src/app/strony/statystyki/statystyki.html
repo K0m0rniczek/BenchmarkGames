@@ -47,7 +47,7 @@
                     <line class="wykres-siatka" x1="24" y1="96" x2="616" y2="96" />
                     <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
                     <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuReakcji())" />
-                    @for (punkt of punktyWykresuReakcji(); track punkt.etykieta) {
+                    @for (punkt of punktyWykresuReakcji(); track $index) {
                       <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} ms · {{ punkt.liczbaProbek }} prób</title></circle>
                     }
                   </svg>
@@ -77,7 +77,7 @@
                     <line class="wykres-siatka" x1="24" y1="96" x2="616" y2="96" />
                     <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
                     <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuPisania())" />
-                    @for (punkt of punktyWykresuPisania(); track punkt.etykieta) {
+                    @for (punkt of punktyWykresuPisania(); track $index) {
                       <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} WPM · {{ punkt.liczbaProbek }} prób</title></circle>
                     }
                   </svg>
@@ -123,7 +123,7 @@
                     <line class="wykres-siatka" x1="24" y1="96" x2="616" y2="96" />
                     <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
                     <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuCelnosci())" />
-                    @for (punkt of punktyWykresuCelnosci(); track punkt.etykieta) {
+                    @for (punkt of punktyWykresuCelnosci(); track $index) {
                       <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} pkt · {{ punkt.liczbaProbek }} treningów</title></circle>
                     }
                   </svg>
