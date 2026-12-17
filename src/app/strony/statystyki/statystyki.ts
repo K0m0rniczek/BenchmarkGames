@@ -72,7 +72,7 @@ export class Statystyki {
     const czasy = this.wynikiReakcjiWOkresie().map(wynik => wynik.czas);
     return czasy.length ? Math.round(czasy.reduce((suma, czas) => suma + czas, 0) / czasy.length) : null;
   });
-  readonly ostatnieWyniki = computed(() => [...this.wynikiReakcjiWOkresie()].reverse().slice(0, 30));
+  readonly ostatnieWyniki = computed(() => [...this.wynikiReakcjiWOkresie()].reverse().slice(0, 10));
   readonly najlepszeWpm = computed(() => this.wynikiPisaniaWOkresie().length
     ? Math.max(...this.wynikiPisaniaWOkresie().map(w => w.wpm)) : null);
   readonly srednieWpm = computed(() => this.wynikiPisaniaWOkresie().length
@@ -81,7 +81,7 @@ export class Statystyki {
     ? Math.round(this.wynikiPisaniaWOkresie().reduce((s, w) => s + w.dokladnosc, 0) / this.wynikiPisaniaWOkresie().length) : null);
   readonly lacznaLiczbaBledowPisania = computed(() => this.wynikiPisaniaWOkresie()
     .reduce((suma, wynik) => suma + wynik.bledy, 0));
-  readonly ostatniePisanie = computed(() => [...this.wynikiPisaniaWOkresie()].reverse().slice(0, 30));
+  readonly ostatniePisanie = computed(() => [...this.wynikiPisaniaWOkresie()].reverse().slice(0, 10));
   readonly liczbaTreningowCelnosci = computed(() => this.wynikiCelnosciTrybu().length);
   readonly najlepszyWynikCelnosci = computed(() => this.wynikiCelnosciTrybu().length
     ? Math.max(...this.wynikiCelnosciTrybu().map(w => w.punkty)) : null);
@@ -99,7 +99,7 @@ export class Statystyki {
     ? Math.round(this.wynikiCelnosciTrybu().reduce((s, w) => s + w.sredniCzasTrafieniaMs, 0) / this.wynikiCelnosciTrybu().length) : null);
   readonly lacznaLiczbaPudelCelnosci = computed(() => this.wynikiCelnosciTrybu()
     .reduce((s, w) => s + w.pudla, 0));
-  readonly ostatnieCelnosci = computed(() => [...this.wynikiCelnosciTrybu()].reverse().slice(0, 30));
+  readonly ostatnieCelnosci = computed(() => [...this.wynikiCelnosciTrybu()].reverse().slice(0, 10));
 
   readonly punktyWykresuReakcji = computed(() =>
     this.przygotujWykres(this.wynikiReakcjiWOkresie(), wynik => wynik.czas));
