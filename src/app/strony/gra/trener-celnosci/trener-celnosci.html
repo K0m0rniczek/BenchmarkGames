@@ -28,22 +28,21 @@
         <small>{{ tl.t("Po każdym trafieniu cel zmniejsza się, więc kolejne są trudniejsze.") }}</small>
       </div>
     }
-    <button type="button" class="przycisk start-celnosci" (click)="rozpocznij()">Rozpocznij {{ tl.t(trybWyzwania ? 'wyzwanie' : 'trening') }} →</button>
+    <button type="button" class="przycisk start-celnosci" (click)="rozpocznij()">{{ tl.t(trybWyzwania ? 'Rozpocznij wyzwanie' : 'Rozpocznij trening') }} →</button>
   } @else if (stan() === 'odliczanie') {
     <div class="odliczanie-celnosci" aria-live="assertive">
       <span>{{ tl.t("PRZYGOTUJ SIĘ") }}</span><strong>{{ odliczanie() }}</strong><small>{{ tl.t("Ustaw kursor w pobliżu planszy") }}</small>
     </div>
   } @else if (stan() === 'gra') {
-    <span class="znacznik-statystyk-gry" aria-hidden="true"></span>
-    @if (trybWyzwania) {
+        @if (trybWyzwania) {
       <div class="postep-celnosci"><span [style.width.%]="postepWyzwania()"></span></div>
     }
     <div class="plansza-celnosci" [class.ruchome]="!trybWyzwania && tryb() === 'ruchome'"
-      [class.wyzwanie]="trybWyzwania" (click)="pudlo()" aria-label="Plansza treningowa. Kliknięcie poza celem oznacza pudło.">
-      <span class="podpis-planszy">{{ trybWyzwania ? 'TRAFIAJ W KOLEJNE, CORAZ MNIEJSZE CELE' : tryb() === 'ruchome' ? 'ŚLEDŹ PORUSZAJĄCY SIĘ CEL' : 'KLIKNIJ W ŚRODEK CELU' }}</span>
+      [class.wyzwanie]="trybWyzwania" (click)="pudlo()" [attr.aria-label]="tl.t('Plansza treningowa. Kliknięcie poza celem oznacza pudło.')">
+      <span class="podpis-planszy">{{ tl.t(trybWyzwania ? 'TRAFIAJ W KOLEJNE, CORAZ MNIEJSZE CELE' : tryb() === 'ruchome' ? 'ŚLEDŹ PORUSZAJĄCY SIĘ CEL' : 'KLIKNIJ W ŚRODEK CELU') }}</span>
       <button type="button" class="cel-celnosci" [style.left.%]="celX()" [style.top.%]="celY()"
         [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)" (keydown)="zablokujAktywacjeKlawiszem($event)"
-        tabindex="-1" draggable="false" aria-label="Traf cel"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
+        tabindex="-1" draggable="false" [attr.aria-label]="tl.t('Traf cel')"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
     </div>
     <div class="wyniki-biezace" aria-label="Bieżące statystyki">
       <div><span>{{ tl.t("CZAS") }}</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
