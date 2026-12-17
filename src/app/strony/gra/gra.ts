@@ -83,6 +83,7 @@ export class Gra implements OnInit, OnDestroy {
   readonly wpisanyTekst = signal('');
   readonly czasPisania = signal<number | null>(null);
   readonly zakonczonePisanie = signal(false);
+  readonly czyPowiekszony = signal(false);
   readonly startPisania = signal<number | null>(null);
   readonly liczbaBledow = signal(0);
   readonly liczbaWpisanychZnakow = signal(0);
@@ -154,9 +155,25 @@ export class Gra implements OnInit, OnDestroy {
     }
   }
 
+  przelaczPowiekszenie(): void {
+    this.czyPowiekszony.update(wartosc => !wartosc);
+  }
+
+  blokujKopiowanie(event: ClipboardEvent): void {
+    event.preventDefault();
+  }
+
+  blokujWklejanie(event: ClipboardEvent): void {
+    event.preventDefault();
+  }
+
   rejestrujWprowadzanie(event: Event): void {
     if (this.zakonczonePisanie()) return;
     const input = event as InputEvent;
+    if (/^insertFrom(?:Paste|Drop)/.test(input.inputType)) {
+      event.preventDefault();
+      return;
+    }
     if (!input.inputType.startsWith('insert')) return;
     const pole = event.target as HTMLTextAreaElement;
     const wprowadzane = input.data ?? input.dataTransfer?.getData('text') ?? '';
