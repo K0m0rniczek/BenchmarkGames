@@ -5,12 +5,12 @@
     <p>{{ tl.t("Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.") }}</p>
   </header>
 
-  <section class="filtr-okresu" aria-label="Zakres dat statystyk">
+  <section class="filtr-okresu" [attr.aria-label]="tl.t('Zakres dat statystyk')">
     <div class="filtr-opis">
       <strong>{{ tl.t("Zakres wyników") }}</strong>
       <small>{{ tl.t("Podsumowania, wykresy i historie minigierek") }}</small>
     </div>
-    <div class="filtr-okresu-przyciski" role="group" aria-label="Wybierz zakres czasu">
+    <div class="filtr-okresu-przyciski" role="group" [attr.aria-label]="tl.t('Wybierz zakres czasu')">
       <button type="button" [class.aktywny]="zakresDat() === '7'" [attr.aria-pressed]="zakresDat() === '7'" (click)="wybierzZakresDat('7')">{{ tl.t("Ostatnie 7 dni") }}</button>
       <button type="button" [class.aktywny]="zakresDat() === '30'" [attr.aria-pressed]="zakresDat() === '30'" (click)="wybierzZakresDat('30')">{{ tl.t("30 dni") }}</button>
       <button type="button" [class.aktywny]="zakresDat() === 'all'" [attr.aria-pressed]="zakresDat() === 'all'" (click)="wybierzZakresDat('all')">{{ tl.t("Cała historia") }}</button>
@@ -48,7 +48,7 @@
                     <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
                     <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuReakcji())" />
                     @for (punkt of punktyWykresuReakcji(); track $index) {
-                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} ms · {{ punkt.liczbaProbek }} prób</title></circle>
+                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} ms · {{ punkt.liczbaProbek }} {{ tl.t('prób') }}</title></circle>
                     }
                   </svg>
                   <div class="wykres-osie"><span>{{ punktyWykresuReakcji()[0].etykieta }}</span><span>{{ punktyWykresuReakcji()[punktyWykresuReakcji().length - 1].etykieta }}</span></div>
@@ -99,7 +99,7 @@
             <article class="strona-ksiegi strona-zawartosc strona-celnosci">
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
               <p class="nadtytul">{{ tl.t("KATEGORIA 04 / PRECYZJA") }}</p><h2>{{ tl.t("Trener celności") }}</h2>
-              <div class="wybor-trybu-ksiegi" role="group" aria-label="Wybierz tryb statystyk celności">
+              <div class="wybor-trybu-ksiegi" role="group" [attr.aria-label]="tl.t('Wybierz tryb statystyk celności')">
                 <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'klasyczny'" (click)="wybierzTrybCelnosci('klasyczny')">{{ tl.t("Klasyczny") }}</button>
                 <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'precyzja'" (click)="wybierzTrybCelnosci('precyzja')">{{ tl.t("Precyzja") }}</button>
                 <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'ruchome'" (click)="wybierzTrybCelnosci('ruchome')">{{ tl.t("Ruchome cele") }}</button>
@@ -112,7 +112,7 @@
                 <article class="kafelek-stat"><span>{{ tl.t("Średnia celność") }}</span><strong>{{ sredniaDokladnoscCelnosci() === null ? '—' : sredniaDokladnoscCelnosci() + '%' }}</strong><small>{{ tl.t("trafienia względem pudeł") }}</small></article>
                 <article class="kafelek-stat"><span>{{ tl.t("Średnia precyzja") }}</span><strong>{{ sredniaPrecyzjaCelnosci() === null ? '—' : sredniaPrecyzjaCelnosci() + '%' }}</strong><small>{{ tl.t("trafienia blisko środka") }}</small></article>
                 <article class="kafelek-stat"><span>{{ tl.t("Najlepsza seria") }}</span><strong>{{ najlepszaSeriaCelnosci() === null ? '—' : najlepszaSeriaCelnosci() }}</strong><small>{{ tl.t("trafienia bez pudła") }}</small></article>
-                <article class="kafelek-stat"><span>{{ tl.t("Łączne trafienia") }}</span><strong>{{ lacznaLiczbaTrafienCelnosci() }}</strong><small>{{ lacznaLiczbaPudelCelnosci() }} pudeł w tym trybie</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Łączne trafienia") }}</span><strong>{{ lacznaLiczbaTrafienCelnosci() }}</strong><small>{{ lacznaLiczbaPudelCelnosci() }} {{ tl.t('pudeł w tym trybie') }}</small></article>
                 <article class="kafelek-stat"><span>{{ tl.t("Średnio na cel") }}</span><strong>{{ sredniCzasTrafieniaCelnosci() === null ? '—' : sredniCzasTrafieniaCelnosci() + ' ms' }}</strong><small>{{ tl.t("czas pomiędzy trafieniami") }}</small></article>
               </div>
               <section class="wykres-statystyk">
@@ -124,7 +124,7 @@
                     <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
                     <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuCelnosci())" />
                     @for (punkt of punktyWykresuCelnosci(); track $index) {
-                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} pkt · {{ punkt.liczbaProbek }} treningów</title></circle>
+                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} pkt · {{ punkt.liczbaProbek }} {{ tl.t('treningów') }}</title></circle>
                     }
                   </svg>
                   <div class="wykres-osie"><span>{{ punktyWykresuCelnosci()[0].etykieta }}</span><span>{{ punktyWykresuCelnosci()[punktyWykresuCelnosci().length - 1].etykieta }}</span></div>
@@ -139,7 +139,7 @@
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
               <p class="nadtytul">{{ tl.t("KATEGORIA 05 / WYZWANIE DNIA") }}</p><h2>{{ tl.t("Dzisiejsza seria") }}</h2>
               <div class="podsumowanie podsumowanie-ksiegi">
-                <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Nieudane podejścia") }}</span><strong>{{ podejsciaDzisiaj().liczba === 0 ? 'PERFEKCYJNE!' : podejsciaDzisiaj().liczba }}</strong><small>{{ podejsciaDzisiaj().liczba === 0 ? 'bez żadnej porażki' : 'przed ukończeniem dzisiejszej serii' }}</small></article>
+                <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Nieudane podejścia") }}</span><strong>{{ podejsciaDzisiaj().liczba === 0 ? 'PERFEKCYJNE!' : podejsciaDzisiaj().liczba }}</strong><small>{{ tl.t(podejsciaDzisiaj().liczba === 0 ? 'bez żadnej porażki' : 'przed ukończeniem dzisiejszej serii') }}</small></article>
               </div>
               <span class="numer-strony">05</span>
             </article>
@@ -150,14 +150,14 @@
       <aside class="ksiega-notatka prawa">
         <span class="notatka-etykieta">{{ tl.t("PODPOWIEDŹ") }}</span>
         <div class="notatka-rysunek">✦</div>
-        <h3>{{ aktualnaPodpowiedz().tytul }}</h3>
-        <p>{{ aktualnaPodpowiedz().tresc }}</p>
+        <h3>{{ tl.t(aktualnaPodpowiedz().tytul) }}</h3>
+        <p>{{ tl.t(aktualnaPodpowiedz().tresc) }}</p>
         <a routerLink="/wyzwanie">{{ tl.t("Sprawdź dzisiejsze wyzwanie →") }}</a>
       </aside>
     </div>
 
     <nav class="nawigacja-ksiegi" [attr.aria-label]="tl.t('Strony księgi statystyk')">
-      <button type="button" class="przycisk-ksiegi" (click)="poprzedniaStrona()" aria-label="Poprzednia strona">←</button>
+      <button type="button" class="przycisk-ksiegi" (click)="poprzedniaStrona()" [attr.aria-label]="tl.t('Poprzednia strona')">←</button>
       <div class="kategorie-ksiegi">
         <button type="button" [class.aktywna]="aktywnaStrona() === 0" (click)="ustawStrone(0)">{{ tl.t("Refleks") }}</button>
         <button type="button" [class.aktywna]="aktywnaStrona() === 1" (click)="ustawStrone(1)">{{ tl.t("Pisanie") }}</button>
@@ -165,13 +165,13 @@
         <button type="button" [class.aktywna]="aktywnaStrona() === 3" (click)="ustawStrone(3)">{{ tl.t("Celność") }}</button>
         <button type="button" [class.aktywna]="aktywnaStrona() === 4" (click)="ustawStrone(4)">{{ tl.t("Wyzwanie") }}</button>
       </div>
-      <button type="button" class="przycisk-ksiegi" (click)="nastepnaStrona()" aria-label="Następna strona">→</button>
+      <button type="button" class="przycisk-ksiegi" (click)="nastepnaStrona()" [attr.aria-label]="tl.t('Następna strona')">→</button>
     </nav>
-    <p class="licznik-stron">{{ aktywnaStrona() + 1 }} / {{ liczbaStron }} · przewijaj w dół, aby zobaczyć pozostałe statystyki</p>
+    <p class="licznik-stron">{{ aktywnaStrona() + 1 }} / {{ liczbaStron }} · {{ tl.t('przewijaj w dół, aby zobaczyć pozostałe statystyki') }}</p>
   </section>
 
   <section class="historia historia-wyzwan">
-    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("TWOJE SERIE") }}</p><h2>{{ tl.t("Historia wyzwań dnia") }}</h2></div><span class="licznik-historii">{{ historiaWyzwan().length }} zapisów</span></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("TWOJE SERIE") }}</p><h2>{{ tl.t("Historia wyzwań dnia") }}</h2></div><span class="licznik-historii">{{ historiaWyzwan().length }} {{ tl.t('zapisów') }}</span></div>
     @if (historiaWyzwan().length) {
       <div class="lista-historii-wyzwan">
         @for (wpis of historiaWyzwan(); track wpis.id) {
@@ -181,10 +181,10 @@
                 @if (wpis.przypiete) { <span class="etykieta-przypiety">★ {{ tl.t('PRZYPIĘTE') }}</span> }
                 @if (wpis.testowe) { <span class="etykieta-testowe">{{ tl.t("TRYB TESTERA") }}</span> }
               </div>
-              <button type="button" class="przypnij" [attr.aria-label]="wpis.przypiete ? 'Odepnij wyzwanie' : 'Przypnij wyzwanie'"
+              <button type="button" class="przypnij" [attr.aria-label]="tl.t(wpis.przypiete ? 'Odepnij wyzwanie' : 'Przypnij wyzwanie')"
                 (click)="przelaczPrzypiecie(wpis.id)">{{ wpis.przypiete ? '★ Odznacz' : '☆ Przypnij' }}</button>
             </div>
-            <strong class="liczba-gier">{{ wpis.liczbaGier }} minigier w serii</strong>
+            <strong class="liczba-gier">{{ wpis.liczbaGier }} {{ tl.t('minigier w serii') }}</strong>
             <ol>@for (nazwa of wpis.nazwyGier; track $index) { <li>{{ tl.t(nazwa) }}</li> }</ol>
           </article>
         }
@@ -200,7 +200,7 @@
       <div class="tabela-przewijana"><table><thead><tr><th>{{ tl.t("Data") }}</th><th>{{ tl.t("Czas reakcji") }}</th><th>{{ tl.t("Ocena") }}</th></tr></thead><tbody>
         @for (wynik of ostatnieWyniki(); track wynik.data) {
           <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.czas }} ms</td>
-            <td><span [class.szybko]="wynik.czas <= 250" [class.normalnie]="wynik.czas > 250 && wynik.czas <= 400">{{ wynik.czas <= 250 ? 'Bardzo szybko' : wynik.czas <= 400 ? 'Dobry wynik' : 'Kolejna próba' }}</span></td></tr>
+            <td><span [class.szybko]="wynik.czas <= 250" [class.normalnie]="wynik.czas > 250 && wynik.czas <= 400">{{ tl.t(wynik.czas <= 250 ? 'Bardzo szybko' : wynik.czas <= 400 ? 'Dobry wynik' : 'Kolejna próba') }}</span></td></tr>
         }
       </tbody></table></div>
     } @else {
