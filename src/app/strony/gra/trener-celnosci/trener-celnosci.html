@@ -7,7 +7,7 @@
 
   @if (stan() === 'start') {
     @if (!trybWyzwania) {
-      <div class="tryby-celnosci" role="group" aria-label="Wybór trybu treningu">
+      <div class="tryby-celnosci" role="group" [attr.aria-label]="tl.t('Wybór trybu treningu')">
         <button type="button" [class.aktywny]="tryb() === 'klasyczny'" (click)="wybierzTryb('klasyczny')">
           <span class="ikona-trybu">◎</span><strong>{{ tl.t("Klasyczny") }}</strong><small>{{ tl.t("30 sekund · cele średniej wielkości") }}</small>
         </button>
