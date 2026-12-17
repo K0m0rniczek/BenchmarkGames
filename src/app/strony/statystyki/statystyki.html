@@ -185,7 +185,7 @@
                 (click)="przelaczPrzypiecie(wpis.id)">{{ wpis.przypiete ? '★ Odznacz' : '☆ Przypnij' }}</button>
             </div>
             <strong class="liczba-gier">{{ wpis.liczbaGier }} minigier w serii</strong>
-            <ol>@for (nazwa of wpis.nazwyGier; track $index) { <li>{{ nazwa }}</li> }</ol>
+            <ol>@for (nazwa of wpis.nazwyGier; track $index) { <li>{{ tl.t(nazwa) }}</li> }</ol>
           </article>
         }
       </div>
