@@ -104,7 +104,7 @@
                 <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'precyzja'" (click)="wybierzTrybCelnosci('precyzja')">{{ tl.t("Precyzja") }}</button>
                 <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'ruchome'" (click)="wybierzTrybCelnosci('ruchome')">{{ tl.t("Ruchome cele") }}</button>
               </div>
-              <p class="tryb-ksiegi-podpis">Wyniki trybu: <strong>{{ tl.t(etykietaTrybuCelnosci(wybranyTrybCelnosci())) }}</strong></p>
+              <p class="tryb-ksiegi-podpis">{{ tl.t('Wyniki trybu:') }} <strong>{{ tl.t(etykietaTrybuCelnosci(wybranyTrybCelnosci())) }}</strong></p>
               <div class="podsumowanie podsumowanie-ksiegi">
                 <article class="kafelek-stat"><span>{{ tl.t("Ukończone treningi") }}</span><strong>{{ liczbaTreningowCelnosci() }}</strong><small>{{ tl.t("w wybranym trybie") }}</small></article>
                 <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Najlepszy wynik") }}</span><strong>{{ najlepszyWynikCelnosci() === null ? '—' : najlepszyWynikCelnosci() }}</strong><small>{{ tl.t("zdobyte punkty") }}</small></article>
@@ -178,7 +178,7 @@
           <article class="wpis-wyzwania" [class.przypiety]="wpis.przypiete">
             <div class="wpis-wyzwania-gora">
               <div><span class="data-wpisu">{{ formatujDate(wpis.data) }}</span>
-                @if (wpis.przypiete) { <span class="etykieta-przypiety">★ PRZYPIĘTE</span> }
+                @if (wpis.przypiete) { <span class="etykieta-przypiety">★ {{ tl.t('PRZYPIĘTE') }}</span> }
                 @if (wpis.testowe) { <span class="etykieta-testowe">{{ tl.t("TRYB TESTERA") }}</span> }
               </div>
               <button type="button" class="przypnij" [attr.aria-label]="wpis.przypiete ? 'Odepnij wyzwanie' : 'Przypnij wyzwanie'"
