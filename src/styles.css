@@ -222,6 +222,21 @@ html.motyw-ciemny .odliczanie-celnosci strong{color:#e5d7ff!important}
 html.motyw-ciemny .dolny-pasek>a{color:#f4edff!important}
 
 
+
+/* Dolny panel statystyk Trenera celności — reguła globalna działa też w trybie fullscreen. */
+html.motyw-ciemny .trener-celnosci .wyniki-biezace{
+  background:rgba(36,31,45,.97)!important;
+  border-color:#86729f!important;
+  color:#f2edf8!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.42)!important;
+}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace>div{
+  background:#2b2435!important;
+  border-color:#6d5d80!important;
+}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace span{color:#c0b6ce!important}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace strong{color:#e4d4ff!important}
+
 /* Drobne elementy ekranów minigier w trybie nocnym */
 html.motyw-ciemny .powrot{
   color:#d5c3f2!important;
