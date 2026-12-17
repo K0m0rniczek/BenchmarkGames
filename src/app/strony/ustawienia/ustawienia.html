@@ -21,29 +21,7 @@
       <small>{{ tl.t('Najedź na znacznik, aby zobaczyć język. Kliknij, aby go wybrać.') }}</small>
     </div>
     <div class="mapa-jezykow" [attr.aria-label]="tl.t('Wybierz język na mapie')">
-      <svg class="sylwetka-swiata" viewBox="0 0 760 340" role="img" [attr.aria-label]="tl.t('Mapa świata z zaznaczonymi regionami językowymi')">
-        <defs>
-          <linearGradient id="ladowanie-mapki" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stop-color="#d8c9f3"/><stop offset="1" stop-color="#b8dcd4"/>
-          </linearGradient>
-        </defs>
-        <g fill="url(#ladowanie-mapki)" stroke="#8c79b4" stroke-width="2" stroke-linejoin="round" opacity=".92">
-          <path d="M66 74 94 48 137 42 160 55 192 48 224 66 238 92 218 113 224 137 204 151 192 178 165 186 147 214 126 197 117 168 94 154 86 129 63 114 50 91Z"/>
-          <path d="M193 190 218 195 237 222 229 252 245 275 232 316 215 332 199 300 192 269 176 242 179 215Z"/>
-          <path d="M323 72 350 57 382 61 402 78 394 99 372 109 349 103 333 91Z"/>
-          <path d="M346 118 380 106 415 116 433 145 422 184 398 217 386 260 366 278 346 244 338 206 324 178 328 146Z"/>
-          <path d="M387 66 411 51 438 58 457 45 491 52 505 73 485 89 454 91 432 107 409 93Z"/>
-          <path d="M445 102 469 91 501 100 525 118 551 119 571 137 553 155 522 149 501 169 474 156 454 136Z"/>
-          <path d="M502 165 526 158 550 171 568 194 556 222 535 228 516 207Z"/>
-          <path d="M548 82 579 61 623 62 660 83 685 110 668 137 635 144 611 130 582 142 563 120Z"/>
-          <path d="M651 228 670 220 690 232 681 251 659 252Z"/>
-          <path d="M274 89 287 80 300 88 296 102 282 106Z"/>
-        </g>
-        <g fill="none" stroke="#fff" stroke-width="2" opacity=".65" stroke-dasharray="4 7">
-          <path d="M25 170Q190 15 380 170T735 170"/>
-          <path d="M30 210Q190 55 380 210T730 210"/>
-        </g>
-      </svg>
+      <img class="sylwetka-swiata" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/BlankMap-World-Sovereign_Nations.svg" [alt]="tl.t('Mapa świata z granicami państw')" loading="lazy" decoding="async" />
       @for (opcja of tl.opcje; track opcja.kod) {
         <button type="button" class="znacznik-jezyka"
           [class.aktywny]="tl.jezyk() === opcja.kod"
@@ -53,11 +31,12 @@
           (mouseenter)="podgladJezyka(opcja.kod)" (mouseleave)="podgladJezyka(null)"
           (focus)="podgladJezyka(opcja.kod)" (blur)="podgladJezyka(null)"
           (click)="wybierzJezyk(opcja.kod)"
-          [attr.aria-label]="opcja.nazwaOjczysta + ' — ' + tl.t(opcja.region)">
+          [attr.aria-label]="opcja.nazwaOjczysta + ' — ' + tl.t(opcja.region)" [attr.title]="opcja.nazwaOjczysta + ' — ' + tl.t(opcja.region)">
           <span>{{ opcja.flaga }}</span>
         </button>
       }
     </div>
+    <p class="zrodlo-mapy">Mapa: <a href="https://commons.wikimedia.org/wiki/File:BlankMap-World-Sovereign_Nations.svg" target="_blank" rel="noopener noreferrer">RedGolpe / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
     <div class="podglad-jezyka">
       <div class="podglad-flaga">{{ opcjaPodgladu().flaga }}</div>
       <div><small>{{ tl.t('Wybrany język') }}</small><strong>{{ opcjaPodgladu().nazwaOjczysta }}</strong><span>{{ tl.t(opcjaPodgladu().region) }}</span></div>
