@@ -45,9 +45,11 @@
 .etykieta-mapki{margin:0;color:#805bb7;font:700 12px 'Patrick Hand',cursive;letter-spacing:1.2px}
 .mapa-jezykow-naglowek strong{color:#35254f;font:700 22px 'Kalam',cursive}
 .mapa-jezykow-naglowek>small{max-width:330px;color:#817791;font:14px 'Patrick Hand',cursive;text-align:right}
-.mapa-jezykow{position:relative;width:100%;margin:0 auto;overflow:hidden;border:1.5px dashed #bca9dc;border-radius:12px;background:radial-gradient(ellipse at 50% 42%,rgba(222,211,255,.55),rgba(121,211,196,.12) 65%,transparent 100%)}
-.sylwetka-swiata{display:block;width:100%;height:auto;min-height:180px}
-.znacznik-jezyka{position:absolute;display:grid;place-items:center;width:42px;height:42px;padding:0;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#7652a2;box-shadow:0 2px 0 #35254f,0 5px 14px #35254f35;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s}
+.mapa-jezykow{position:relative;width:100%;aspect-ratio:1450 / 700;min-height:180px;margin:0 auto;overflow:hidden;border:1.5px dashed #bca9dc;border-radius:12px;background:radial-gradient(ellipse at 50% 42%,rgba(222,211,255,.55),rgba(121,211,196,.12) 65%,transparent 100%)}
+.sylwetka-swiata{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.zrodlo-mapy{margin:7px 2px 0;color:#817791;font:12px 'Patrick Hand',cursive;text-align:right}
+.zrodlo-mapy a{color:#7652a2;text-decoration:underline;text-underline-offset:2px}
+.znacznik-jezyka{z-index:2;position:absolute;display:grid;place-items:center;width:42px;height:42px;padding:0;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#7652a2;box-shadow:0 2px 0 #35254f,0 5px 14px #35254f35;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s}
 .znacznik-jezyka span{font-size:23px;line-height:1}
 .znacznik-jezyka:hover,.znacznik-jezyka.podglad,.znacznik-jezyka.aktywny{transform:translate(-50%,-50%) scale(1.16);background:#ff806d;box-shadow:0 0 0 5px rgba(255,128,109,.18),0 3px 0 #35254f}
 .znacznik-jezyka:focus-visible,.kafelek-jezyka:focus-visible,.podglad-jezyka button:focus-visible{outline:3px solid #ff806d;outline-offset:4px}
@@ -71,12 +73,14 @@
 .kafelek-jezyka small{color:#817791;font:13px 'Patrick Hand',cursive}
 .check-jezyka{margin-left:auto;color:#477c68;font-weight:900}
 html.motyw-ciemny .mapa-jezykow{background:radial-gradient(ellipse at 50% 42%,rgba(100,77,133,.42),rgba(75,117,105,.12) 65%,transparent 100%)!important;border-color:#75658a}
-html.motyw-ciemny .sylwetka-swiata path{stroke:#927eab}
+html.motyw-ciemny .sylwetka-swiata{filter:invert(.88) hue-rotate(180deg) contrast(.92)}
 html.motyw-ciemny .podglad-jezyka{background:#30283b;border-color:#76658c}
 html.motyw-ciemny .podglad-jezyka strong,html.motyw-ciemny .mapa-jezykow-naglowek strong{color:#f2edf8}
+html.motyw-ciemny .zrodlo-mapy{color:#c0b6ce}
+html.motyw-ciemny .zrodlo-mapy a{color:#c3a9ff}
 html.motyw-ciemny .podglad-jezyka small,html.motyw-ciemny .podglad-jezyka span:not(.jezyk-status),html.motyw-ciemny .opis-jezyka,html.motyw-ciemny .mapa-jezykow-naglowek>small{color:#c0b6ce}
 html.motyw-ciemny .kafelek-jezyka{color:#eee8f5;background:#211c2a;border-color:#655777}
 html.motyw-ciemny .kafelek-jezyka.aktywny{background:#403254;border-color:#ad90dc}
 html.motyw-ciemny .kafelek-jezyka small{color:#c0b6ce}
-@media(max-width:700px){.mapa-jezykow-naglowek{align-items:flex-start;flex-direction:column}.mapa-jezykow-naglowek>small{text-align:left}.sylwetka-swiata{min-height:145px}.znacznik-jezyka{width:34px;height:34px}.znacznik-jezyka span{font-size:19px}.kafelki-jezykow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mapa-jezykow-naglowek{align-items:flex-start;flex-direction:column}.mapa-jezykow-naglowek>small{text-align:left}.mapa-jezykow{min-height:145px}.znacznik-jezyka{width:34px;height:34px}.znacznik-jezyka span{font-size:19px}.kafelki-jezykow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.kafelki-jezykow{grid-template-columns:1fr}.podglad-jezyka{align-items:flex-start;flex-wrap:wrap}.jezyk-status{margin-left:auto}}
