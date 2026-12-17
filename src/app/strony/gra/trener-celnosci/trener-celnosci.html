@@ -34,14 +34,7 @@
       <span>PRZYGOTUJ SIĘ</span><strong>{{ odliczanie() }}</strong><small>Ustaw kursor w pobliżu planszy</small>
     </div>
   } @else if (stan() === 'gra') {
-    <div class="wyniki-biezace">
-      <div><span>CZAS</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
-      <div><span>PUNKTY</span><strong>{{ punkty() }}</strong></div>
-      <div><span>TRAFIENIA</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / 10' : '' }}</strong></div>
-      <div><span>CELNOŚĆ</span><strong>{{ dokladnosc() }}%</strong></div>
-      <div><span>SERIA</span><strong>{{ seria() }}×</strong></div>
-      <div><span>PUDŁA</span><strong>{{ pudla() }}{{ trybWyzwania ? ' / 2' : '' }}</strong></div>
-    </div>
+    <span class="znacznik-statystyk-gry" aria-hidden="true"></span>
     @if (trybWyzwania) {
       <div class="postep-celnosci"><span [style.width.%]="postepWyzwania()"></span></div>
     }
@@ -52,6 +45,15 @@
         [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)" (keydown)="zablokujAktywacjeKlawiszem($event)"
         tabindex="-1" draggable="false" aria-label="Traf cel"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
     </div>
+    <div class="wyniki-biezace" aria-label="Bieżące statystyki">
+      <div><span>CZAS</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
+      <div><span>PUNKTY</span><strong>{{ punkty() }}</strong></div>
+      <div><span>TRAFIENIA</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / 10' : '' }}</strong></div>
+      <div><span>CELNOŚĆ</span><strong>{{ dokladnosc() }}%</strong></div>
+      <div><span>SERIA</span><strong>{{ seria() }}×</strong></div>
+      <div><span>PUDŁA</span><strong>{{ pudla() }}{{ trybWyzwania ? ' / 2' : '' }}</strong></div>
+    </div>
+
     <p class="podpowiedz-planszy">Kliknięcie poza okręgiem liczy się jako pudło. Trafienie bliżej środka daje więcej punktów.</p>
   } @else {
     <div class="podsumowanie-celnosci" aria-live="polite">
