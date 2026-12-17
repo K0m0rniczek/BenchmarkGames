@@ -232,8 +232,8 @@ td span.normalnie{color:#a46b32;font-weight:900}
 }
 .filtr-okresu-przyciski button.aktywny {
   color: #fff;
-  background: var(--purple);
-  border-color: var(--purple);
+  background: #7652a2;
+  border-color: #7652a2;
 }
 .filtr-okresu-przyciski button:focus-visible {
   outline: 3px solid var(--coral);
