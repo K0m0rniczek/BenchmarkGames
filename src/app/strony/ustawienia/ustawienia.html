@@ -20,8 +20,8 @@
       <div><span class="etykieta-mapki">{{ tl.t('PANEL JĘZYKOWY') }}</span><strong>{{ tl.t('Wybierz język na mapie') }}</strong></div>
       <small>{{ tl.t('Najedź na znacznik, aby zobaczyć język. Kliknij, aby go wybrać.') }}</small>
     </div>
-    <div class="mapa-jezykow" [attr.aria-label]="tl.t(&quot;Wybierz język na mapie&quot;)">
-      <svg class="sylwetka-swiata" viewBox="0 0 760 340" role="img" [attr.aria-label]="tl.t(&quot;Mapa świata z zaznaczonymi regionami językowymi&quot;)">
+    <div class="mapa-jezykow" [attr.aria-label]="tl.t('Wybierz język na mapie')">
+      <svg class="sylwetka-swiata" viewBox="0 0 760 340" role="img" [attr.aria-label]="tl.t('Mapa świata z zaznaczonymi regionami językowymi')">
         <defs>
           <linearGradient id="ladowanie-mapki" x1="0" x2="1" y1="0" y2="1">
             <stop offset="0" stop-color="#d8c9f3"/><stop offset="1" stop-color="#b8dcd4"/>
@@ -53,14 +53,14 @@
           (mouseenter)="podgladJezyka(opcja.kod)" (mouseleave)="podgladJezyka(null)"
           (focus)="podgladJezyka(opcja.kod)" (blur)="podgladJezyka(null)"
           (click)="wybierzJezyk(opcja.kod)"
-          [attr.aria-label]="opcja.nazwaOjczysta + ' — ' + opcja.region">
+          [attr.aria-label]="opcja.nazwaOjczysta + ' — ' + tl.t(opcja.region)">
           <span>{{ opcja.flaga }}</span>
         </button>
       }
     </div>
     <div class="podglad-jezyka">
       <div class="podglad-flaga">{{ opcjaPodgladu().flaga }}</div>
-      <div><small>{{ tl.t('Wybrany język') }}</small><strong>{{ opcjaPodgladu().nazwaOjczysta }}</strong><span>{{ opcjaPodgladu().region }}</span></div>
+      <div><small>{{ tl.t('Wybrany język') }}</small><strong>{{ opcjaPodgladu().nazwaOjczysta }}</strong><span>{{ tl.t(opcjaPodgladu().region) }}</span></div>
       @if (tl.jezyk() === opcjaPodgladu().kod) {
         <span class="jezyk-status">✓ {{ tl.t('Aktywny') }}</span>
       } @else {
@@ -105,7 +105,7 @@
       <div class="podglad-kropki"><i></i><i></i><i></i></div>
       <div class="podglad-linia"></div>
       <strong>{{ tl.t(ustawienia.trybCiemny() ? 'Ciemny motyw jest aktywny' : 'Jasny motyw jest aktywny') }}</strong>
-      <span>{{ ustawienia.trybCiemny() ? 'Spokojniejszy wygląd do wieczornych treningów.' : 'Klasyczny papierowy wygląd BenchmarkGames.' }}</span>
+      <span>{{ tl.t(ustawienia.trybCiemny() ? 'Spokojniejszy wygląd do wieczornych treningów.' : 'Klasyczny papierowy wygląd BenchmarkGames.') }}</span>
     </div>
   </section>
 
