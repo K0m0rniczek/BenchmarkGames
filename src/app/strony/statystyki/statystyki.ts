@@ -6,6 +6,7 @@ import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WynikiService } from '../../uslugi/wyniki.service';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
 import type { TrybCelnosci } from '../../uslugi/wyniki.service';
+import { JezykService } from '../../uslugi/jezyk.service';
 
 interface PunktWykresu {
   etykieta: string;
@@ -31,6 +32,7 @@ export class Statystyki {
     });
   }
 
+  readonly tl = inject(JezykService);
   private readonly wynikiService = inject(WynikiService);
   private readonly wyzwaniaService = inject(WyzwaniaService);
   readonly wyniki = this.wynikiService.wyniki;
@@ -152,7 +154,7 @@ export class Statystyki {
     return dni.map((dzien, indeks) => {
       const wartosc = Math.round(srednie[indeks] * 10) / 10;
       return {
-        etykieta: dzien.data.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit' }),
+        etykieta: dzien.data.toLocaleDateString(this.tl.locale(), { day: '2-digit', month: '2-digit' }),
         wartosc,
         liczbaProbek: dzien.wartosci.length,
         x: dni.length === 1 ? 320 : 24 + (indeks / (dni.length - 1)) * 592,
@@ -175,7 +177,7 @@ export class Statystyki {
   nastepnaStrona(): void { this.ustawStrone((this.aktywnaStrona() + 1) % this.liczbaStron); }
 
   formatujDate(data: string): string {
-    return new Date(data).toLocaleString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    return new Date(data).toLocaleString(this.tl.locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
 
   etykietaTrybuCelnosci(tryb: string): string {
