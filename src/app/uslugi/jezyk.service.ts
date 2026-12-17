@@ -1010,6 +1010,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Główna nawigacja": "Main navigation",
     "Bieżące statystyki": "Current statistics",
     "Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.": "Choose a passage length, then retype it as quickly and accurately as you can. Every incorrect character is counted, even if you correct it with Backspace.",
+    "Wersja": "Version",
   },
   es: {
     'Losowo wybrane gry': 'Juegos seleccionados al azar',
@@ -1074,6 +1075,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Główna nawigacja": "Navegación principal",
     "Bieżące statystyki": "Estadísticas actuales",
     "Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.": "Elige la longitud del texto y vuelve a escribirlo con rapidez y precisión. Cada carácter incorrecto cuenta, incluso si lo corriges con Retroceso.",
+    "Wersja": "Versión",
   },
   fr: {
     'Losowo wybrane gry': 'Jeux sélectionnés au hasard',
@@ -1138,6 +1140,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Główna nawigacja": "Navigation principale",
     "Bieżące statystyki": "Statistiques en direct",
     "Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.": "Choisissez la longueur du texte, puis recopiez-le aussi vite et précisément que possible. Chaque caractère incorrect est compté, même après correction avec Retour arrière.",
+    "Wersja": "Version",
   },
   hi: {
     'Losowo wybrane gry': 'बेतरतीब चुने गए गेम',
@@ -1202,6 +1205,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Główna nawigacja": "मुख्य नेविगेशन",
     "Bieżące statystyki": "मौजूदा आँकड़े",
     "Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.": "टेक्स्ट की लंबाई चुनें और उसे तेज़ी व सटीकता से दोबारा लिखें। हर गलत अक्षर गिना जाएगा, भले ही आप उसे Backspace से सुधार दें।",
+    "Wersja": "संस्करण",
   },
   zh: {
     'Losowo wybrane gry': '随机挑选的游戏',
@@ -1266,6 +1270,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     "Główna nawigacja": "主导航",
     "Bieżące statystyki": "当前统计",
     "Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.": "选择文本长度，然后尽可能快速、准确地重新输入。每个错误字符都会被记录，即使使用退格键更正也不会取消。",
+    "Wersja": "版本",
   }
 };
 for (const kod of Object.keys(TLUMACZENIA_WIDOKOW) as KodJezyka[]) {
