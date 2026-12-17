@@ -1,7 +1,8 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MiniGra, WSZYSTKIE_GRY } from '../../dane/gry';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
+import { JezykService } from '../../uslugi/jezyk.service';
 
 @Component({
   selector: 'app-glowna',
@@ -10,6 +11,7 @@ import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
   styleUrl: './glowna.css'
 })
 export class Glowna implements OnInit, OnDestroy {
+  readonly tl = inject(JezykService);
   readonly widoczneGry = signal<MiniGra[]>([]);
   readonly losowaMinigra = signal<MiniGra>(WSZYSTKIE_GRY[1]);
   readonly uruchamianaGra = signal<string | null>(null);
