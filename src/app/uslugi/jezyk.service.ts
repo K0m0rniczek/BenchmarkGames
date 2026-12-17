@@ -1360,6 +1360,7 @@ const DODATKOWE_TLUMACZENIA: Partial<Record<KodJezyka, Record<string, string>>> 
     'Nie ścigaj się z każdym wynikiem.': 'Ne cherchez pas à battre chaque score.',
     'Najlepszym punktem odniesienia jest Twój własny poprzedni rekord.': 'Votre propre record précédent est le meilleur point de comparaison.',
     'Pamięć: kwadraty': 'Mémoire : carrés',
+    'Ile cyfr zdołasz zapamiętać?': 'Combien de chiffres peux-tu mémoriser ?',
     'Wybór trybu treningu': 'Sélection du mode d’entraînement',
     'Zakres dat statystyk': 'Période des statistiques',
     'Wybierz zakres czasu': 'Choisissez une période',
