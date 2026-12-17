@@ -999,6 +999,12 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'DOSTOSUJ BENCHMARKGAMES': 'CUSTOMISE BENCHMARKGAMES',
     'Dostępna': 'Available',
     'W przygotowaniu': 'In development'
+    "Filtruj według kategorii": "Filter by category",
+    "Następne wyzwanie →": "Next challenge →",
+    "PODPOWIEDŹ": "TIP",
+    "Sprawdź dzisiejsze wyzwanie →": "View today’s challenge →",
+    "Traf cel": "Hit the target",
+    "ukończone testy": "completed tests",
   },
   es: {
     'Losowo wybrane gry': 'Juegos seleccionados al azar',
@@ -1052,6 +1058,12 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'DOSTOSUJ BENCHMARKGAMES': 'PERSONALIZA BENCHMARKGAMES',
     'Dostępna': 'Disponible',
     'W przygotowaniu': 'En desarrollo'
+    "Filtruj według kategorii": "Filtrar por categoría",
+    "Następne wyzwanie →": "Siguiente desafío →",
+    "PODPOWIEDŹ": "CONSEJO",
+    "Sprawdź dzisiejsze wyzwanie →": "Ver el desafío de hoy →",
+    "Traf cel": "Acertar el objetivo",
+    "ukończone testy": "pruebas completadas",
   },
   fr: {
     'Losowo wybrane gry': 'Jeux sélectionnés au hasard',
@@ -1105,6 +1117,12 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'DOSTOSUJ BENCHMARKGAMES': 'PERSONNALISER BENCHMARKGAMES',
     'Dostępna': 'Disponible',
     'W przygotowaniu': 'En développement'
+    "Filtruj według kategorii": "Filtrer par catégorie",
+    "Następne wyzwanie →": "Défi suivant →",
+    "PODPOWIEDŹ": "CONSEIL",
+    "Sprawdź dzisiejsze wyzwanie →": "Voir le défi du jour →",
+    "Traf cel": "Toucher la cible",
+    "ukończone testy": "tests terminés",
   },
   hi: {
     'Losowo wybrane gry': 'बेतरतीब चुने गए गेम',
@@ -1158,6 +1176,12 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'DOSTOSUJ BENCHMARKGAMES': 'BENCHMARKGAMES को कस्टमाइज़ करें',
     'Dostępna': 'उपलब्ध',
     'W przygotowaniu': 'विकासाधीन'
+    "Filtruj według kategorii": "श्रेणी के अनुसार फ़िल्टर करें",
+    "Następne wyzwanie →": "अगली चुनौती →",
+    "PODPOWIEDŹ": "सुझाव",
+    "Sprawdź dzisiejsze wyzwanie →": "आज की चुनौती देखें →",
+    "Traf cel": "लक्ष्य पर निशाना लगाएँ",
+    "ukończone testy": "पूरे किए गए टेस्ट",
   },
   zh: {
     'Losowo wybrane gry': '随机挑选的游戏',
@@ -1211,6 +1235,12 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'DOSTOSUJ BENCHMARKGAMES': '自定义 BENCHMARKGAMES',
     'Dostępna': '可用',
     'W przygotowaniu': '开发中'
+    "Filtruj według kategorii": "按类别筛选",
+    "Następne wyzwanie →": "下一项挑战 →",
+    "PODPOWIEDŹ": "提示",
+    "Sprawdź dzisiejsze wyzwanie →": "查看今日挑战 →",
+    "Traf cel": "击中目标",
+    "ukończone testy": "已完成的测试",
   }
 };
 for (const kod of Object.keys(TLUMACZENIA_WIDOKOW) as KodJezyka[]) {
