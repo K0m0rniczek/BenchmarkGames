@@ -18,13 +18,13 @@
         <p>{{ tl.t("Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.") }}</p>
       </header>
       @if (!startPisania() && !zakonczonePisanie()) {
-        <div class="wybor-dlugosci" role="group" [attr.aria-label]="tl.t(&quot;Długość tekstu&quot;)">
+        <div class="wybor-dlugosci" role="group" [attr.aria-label]="tl.t('Długość tekstu')">
           <button type="button" [class.aktywna]="dlugoscTekstu() === 'krotki'" (click)="zmienDlugosc('krotki')">{{ tl.t("Krótki") }}</button>
           <button type="button" [class.aktywna]="dlugoscTekstu() === 'sredni'" (click)="zmienDlugosc('sredni')">{{ tl.t("Średni") }}</button>
           <button type="button" [class.aktywna]="dlugoscTekstu() === 'dlugi'" (click)="zmienDlugosc('dlugi')">{{ tl.t("Długi") }}</button>
         </div>
       }
-      <div class="tekst-do-przepisania" [attr.aria-label]="tl.t(&quot;Tekst do przepisania&quot;)" (copy)="blokujKopiowanie($event)">
+      <div class="tekst-do-przepisania" [attr.aria-label]="tl.t('Tekst do przepisania')" (copy)="blokujKopiowanie($event)">
         @for (litera of literyTekstu(); track $index; let i = $index) {
           <span [class.poprawna]="wpisanyTekst().length > i && wpisanyTekst()[i] === litera"
                 [class.bledna]="wpisanyTekst().length > i && wpisanyTekst()[i] !== litera">{{ litera }}</span>
@@ -34,7 +34,7 @@
         <label class="etykieta-pisania" for="pole-pisania">{{ tl.t("WPISZ TEKST PONIŻEJ") }}</label>
         <textarea id="pole-pisania" class="pole-pisania" rows="4" [value]="wpisanyTekst()"
           [attr.maxlength]="tekst().length" (beforeinput)="rejestrujWprowadzanie($event)"
-          (input)="aktualizujPisanie($event)" (paste)="blokujWklejanie($event)" (drop)="blokujWklejanie($event)" [placeholder]="tl.t(&quot;Zacznij tutaj...&quot;)"
+          (input)="aktualizujPisanie($event)" (paste)="blokujWklejanie($event)" (drop)="blokujWklejanie($event)" [placeholder]="tl.t('Zacznij tutaj...')"
           spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
         <div class="postep-pisania"><span>{{ wpisanyTekst().length }} / {{ tekst().length }} {{ tl.t('znaków') }}</span><span>{{ dokladnosc() }}% {{ tl.t('dokładności') }} · {{ liczbaBledow() }} {{ tl.t('błędów') }}</span></div>
       } @else {
