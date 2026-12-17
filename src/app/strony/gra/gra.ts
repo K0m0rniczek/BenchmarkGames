@@ -113,7 +113,12 @@ export class Gra implements OnInit, OnDestroy {
   ngOnDestroy(): void { if (this.timer) clearTimeout(this.timer); }
 
   obsluzSpacje(): void {
-    if (this.czyCzasReakcji()) this.kliknijPlansze();
+    if (!this.czyCzasReakcji()) return;
+    if (this.stan() === 'wynik' || this.stan() === 'zaWczesnie') {
+      this.rozpocznijTest();
+      return;
+    }
+    this.kliknijPlansze();
   }
 
   kliknijPlansze(): void {
