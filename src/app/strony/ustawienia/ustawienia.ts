@@ -14,9 +14,10 @@ export class Ustawienia {
   readonly tl = inject(JezykService);
   readonly podswietlonyJezyk = signal<KodJezyka | null>(null);
   readonly opcjaPodgladu = computed(() => this.tl.opcje.find(opcja => opcja.kod === (this.podswietlonyJezyk() ?? this.tl.jezyk())) ?? this.tl.opcje[0]);
+  // Przybliżone położenie państw na podkładzie mapy politycznej świata.
   readonly pozycjeMapy: Record<KodJezyka, { x: number; y: number }> = {
-    pl: { x: 55, y: 29 }, en: { x: 48, y: 27 }, es: { x: 45, y: 38 },
-    fr: { x: 51, y: 34 }, hi: { x: 68, y: 51 }, zh: { x: 75, y: 35 }
+    pl: { x: 56, y: 22 }, en: { x: 47, y: 19 }, es: { x: 47, y: 32 },
+    fr: { x: 52, y: 27 }, hi: { x: 71, y: 42 }, zh: { x: 79, y: 32 }
   };
 
   podgladJezyka(kod: KodJezyka | null): void { this.podswietlonyJezyk.set(kod); }
