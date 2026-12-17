@@ -1,5 +1,5 @@
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 export type KodJezyka = 'pl' | 'en' | 'es' | 'fr' | 'hi' | 'zh';
 
@@ -1221,6 +1221,7 @@ for (const kod of Object.keys(TLUMACZENIA_WIDOKOW) as KodJezyka[]) {
 @Injectable({ providedIn: 'root' })
 export class JezykService {
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly dokument = inject(DOCUMENT);
   private readonly klucz = 'benchmarkgames-jezyk-v1';
 
   readonly opcje: OpcjaJezyka[] = [
@@ -1233,6 +1234,8 @@ export class JezykService {
   ];
 
   readonly jezyk = signal<KodJezyka>(this.odczytaj());
+
+  constructor() { this.aktualizujJezykDokumentu(); }
   readonly wybrany = () => this.opcje.find(opcja => opcja.kod === this.jezyk()) ?? this.opcje[0];
 
   t(tekst: string): string {
@@ -1246,8 +1249,14 @@ export class JezykService {
 
   ustaw(kod: KodJezyka): void {
     this.jezyk.set(kod);
+    this.aktualizujJezykDokumentu();
     if (!isPlatformBrowser(this.platformId)) return;
     try { localStorage.setItem(this.klucz, kod); } catch { /* Język pozostaje aktywny do końca sesji. */ }
+  }
+
+  private aktualizujJezykDokumentu(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.dokument.documentElement.lang = this.locale();
   }
 
   private odczytaj(): KodJezyka {
