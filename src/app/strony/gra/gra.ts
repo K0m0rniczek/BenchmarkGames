@@ -163,7 +163,7 @@ export class Gra implements OnInit, OnDestroy {
     event.preventDefault();
   }
 
-  blokujWklejanie(event: ClipboardEvent): void {
+  blokujWklejanie(event: Event): void {
     event.preventDefault();
   }
 
