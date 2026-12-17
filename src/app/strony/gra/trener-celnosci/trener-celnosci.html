@@ -1,4 +1,4 @@
-<section class="obszar-gry trener-celnosci" [class.wyzwanie-tryb]="trybWyzwania">
+<section class="obszar-gry trener-celnosci" [class.wyzwanie-tryb]="trybWyzwania" [class.powiekszony-tryb]="powiekszony">
   <header class="naglowek-gry">
     <p class="nadtytul">{{ trybWyzwania ? 'WYZWANIE DNIA / PRECYZJA' : 'TRENING MYSZKI / 03' }}</p>
     <h1>Trener celności</h1>
@@ -49,8 +49,8 @@
       [class.wyzwanie]="trybWyzwania" (click)="pudlo()" aria-label="Plansza treningowa. Kliknięcie poza celem oznacza pudło.">
       <span class="podpis-planszy">{{ trybWyzwania ? 'TRAFIAJ W KOLEJNE, CORAZ MNIEJSZE CELE' : tryb() === 'ruchome' ? 'ŚLEDŹ PORUSZAJĄCY SIĘ CEL' : 'KLIKNIJ W ŚRODEK CELU' }}</span>
       <button type="button" class="cel-celnosci" [style.left.%]="celX()" [style.top.%]="celY()"
-        [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)"
-        aria-label="Traf cel"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
+        [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)" (keydown)="zablokujAktywacjeKlawiszem($event)"
+        tabindex="-1" draggable="false" aria-label="Traf cel"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
     </div>
     <p class="podpowiedz-planszy">Kliknięcie poza okręgiem liczy się jako pudło. Trafienie bliżej środka daje więcej punktów.</p>
   } @else {
