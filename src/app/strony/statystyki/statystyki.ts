@@ -181,11 +181,13 @@ export class Statystyki {
   }
 
   etykietaTrybuCelnosci(tryb: string): string {
-    return ({ klasyczny: 'Klasyczny', precyzja: 'Precyzja', ruchome: 'Ruchome cele' } as Record<string, string>)[tryb] ?? tryb;
+    const etykieta = ({ klasyczny: 'Klasyczny', precyzja: 'Precyzja', ruchome: 'Ruchome cele' } as Record<string, string>)[tryb] ?? tryb;
+    return this.tl.t(etykieta);
   }
 
   etykietaDlugosci(dlugosc: string): string {
-    return ({ krotki: 'Krótki', sredni: 'Średni', dlugi: 'Długi' } as Record<string, string>)[dlugosc] ?? dlugosc;
+    const etykieta = ({ krotki: 'Krótki', sredni: 'Średni', dlugi: 'Długi' } as Record<string, string>)[dlugosc] ?? dlugosc;
+    return this.tl.t(etykieta);
   }
 
   przelaczPrzypiecie(id: string): void { this.wyzwaniaService.przelaczPrzypiecie(id); }
