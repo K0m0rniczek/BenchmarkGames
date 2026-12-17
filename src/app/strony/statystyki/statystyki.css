@@ -201,3 +201,76 @@ td span.normalnie{color:#a46b32;font-weight:900}
 @media(max-width:390px){
   .ksiega,.strona-ksiegi.strona-zawartosc{height:720px;min-height:720px}
 }
+
+
+/* Filtr zakresu oraz wykresy dzienne wewnątrz księgi statystyk. */
+.filtr-okresu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 850px;
+  margin: 22px 0 8px;
+  padding: 12px 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px dashed var(--line);
+  border-radius: 5px 8px 4px 7px;
+}
+.filtr-opis { display: flex; flex-direction: column; gap: 2px; }
+.filtr-opis strong { color: var(--purple-dark); font: 700 18px 'Kalam', cursive; }
+.filtr-opis small { color: var(--muted); font: 14px 'Patrick Hand', cursive; }
+.filtr-okresu-przyciski { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtr-okresu-przyciski button {
+  padding: 6px 10px;
+  color: var(--purple-dark);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font: 14px 'Patrick Hand', cursive;
+  cursor: pointer;
+}
+.filtr-okresu-przyciski button.aktywny {
+  color: #fff;
+  background: var(--purple);
+  border-color: var(--purple);
+}
+.filtr-okresu-przyciski button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+.wykres-statystyk {
+  margin: 13px 0 26px;
+  padding: 12px 14px 10px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 1px dashed var(--line);
+  border-radius: 5px 8px 4px 7px;
+}
+.wykres-naglowek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.wykres-naglowek>div { display: flex; flex-direction: column; gap: 2px; }
+.wykres-naglowek strong { color: var(--purple-dark); font: 700 17px 'Kalam', cursive; }
+.wykres-naglowek small,.wykres-naglowek>span {
+  color: var(--muted);
+  font: 13px 'Patrick Hand', cursive;
+}
+.wykres-statystyk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wykres-siatka { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 6; opacity: .7; }
+.wykres-linia { fill: none; stroke: var(--purple); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.wykres-punkt { fill: var(--coral); stroke: var(--paper); stroke-width: 3; }
+.wykres-osie { display: flex; justify-content: space-between; color: var(--muted); font: 12px 'Patrick Hand', cursive; }
+.wykres-brak { margin: 18px 4px 12px; color: var(--muted); font: 14px 'Patrick Hand', cursive; text-align: center; }
+.strona-ksiegi.strona-zawartosc { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+@media(max-width:700px) {
+  .filtr-okresu { align-items: stretch; flex-direction: column; margin-top: 17px; }
+  .filtr-okresu-przyciski { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .filtr-okresu-przyciski button { padding: 7px 5px; font-size: 13px; }
+  .wykres-statystyk { padding: 10px 9px 8px; }
+  .wykres-naglowek strong { font-size: 15px; }
+}
