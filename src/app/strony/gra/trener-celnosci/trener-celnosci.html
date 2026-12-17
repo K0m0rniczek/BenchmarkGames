@@ -44,7 +44,7 @@
         [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)" (keydown)="zablokujAktywacjeKlawiszem($event)"
         tabindex="-1" draggable="false" [attr.aria-label]="tl.t('Traf cel')"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
     </div>
-    <div class="wyniki-biezace" aria-label="Bieżące statystyki">
+    <div class="wyniki-biezace" [attr.aria-label]="tl.t(&quot;Bieżące statystyki&quot;)">
       <div><span>{{ tl.t("CZAS") }}</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
       <div><span>{{ tl.t("PUNKTY") }}</span><strong>{{ punkty() }}</strong></div>
       <div><span>{{ tl.t("TRAFIENIA") }}</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / 10' : '' }}</strong></div>
