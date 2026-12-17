@@ -43,7 +43,7 @@ export class WynikiService {
 
   dodajWynik(czas: number): void {
     if (!Number.isFinite(czas) || czas <= 0) return;
-    const noweWyniki = [...this.wyniki(), { czas: Math.round(czas), data: new Date().toISOString() }].slice(-100);
+    const noweWyniki = [...this.wyniki(), { czas: Math.round(czas), data: new Date().toISOString() }].slice(-50);
     this.wyniki.set(noweWyniki);
     this.zapisz(this.klucz, noweWyniki);
   }
@@ -51,7 +51,7 @@ export class WynikiService {
   dodajWynikPisania(wynik: Omit<WynikPisania, 'data'>): void {
     if (!Number.isFinite(wynik.wpm) || !Number.isFinite(wynik.dokladnosc) ||
         !Number.isFinite(wynik.bledy) || !Number.isFinite(wynik.czasMs)) return;
-    const nowe = [...this.wynikiPisania(), { ...wynik, data: new Date().toISOString() }].slice(-100);
+    const nowe = [...this.wynikiPisania(), { ...wynik, data: new Date().toISOString() }].slice(-50);
     this.wynikiPisania.set(nowe);
     this.zapisz(this.kluczPisania, nowe);
   }
@@ -61,7 +61,7 @@ export class WynikiService {
         !Number.isFinite(wynik.pudla) || !Number.isFinite(wynik.dokladnosc) ||
         !Number.isFinite(wynik.sredniaPrecyzja) || !Number.isFinite(wynik.najlepszaSeria) ||
         !Number.isFinite(wynik.czasMs) || !Number.isFinite(wynik.sredniCzasTrafieniaMs)) return;
-    const nowe = [...this.wynikiCelnosci(), { ...wynik, data: new Date().toISOString() }].slice(-100);
+    const nowe = [...this.wynikiCelnosci(), { ...wynik, data: new Date().toISOString() }].slice(-50);
     this.wynikiCelnosci.set(nowe);
     this.zapisz(this.kluczCelnosci, nowe);
   }
@@ -70,7 +70,9 @@ export class WynikiService {
     if (!isPlatformBrowser(this.platformId)) return domyslne;
     try {
       const zapis = localStorage.getItem(klucz);
-      return zapis ? JSON.parse(zapis) as T : domyslne;
+      if (!zapis) return domyslne;
+      const dane = JSON.parse(zapis) as T;
+      return Array.isArray(dane) ? dane.slice(-50) as T : domyslne;
     } catch { return domyslne; }
   }
 
