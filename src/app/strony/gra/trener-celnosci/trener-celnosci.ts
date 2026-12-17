@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, Output, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WynikiService, type TrybCelnosci } from '../../../uslugi/wyniki.service';
+import { JezykService } from '../../../uslugi/jezyk.service';
 
 type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
 
@@ -12,6 +13,7 @@ type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
   styleUrl: './trener-celnosci.css'
 })
 export class TrenerCelnosci implements OnDestroy {
+  readonly tl = inject(JezykService);
   private readonly wynikiService = inject(WynikiService);
 
   @Output() zaliczono = new EventEmitter<void>();
