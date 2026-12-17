@@ -945,7 +945,7 @@ for (const kod of Object.keys(UZUPELNIENIA) as KodJezyka[]) {
 
 
 
-const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, string>> = {
+const TLUMACZENIA_WIDOKOW: Partial<Record<KodJezyka, Record<string, string>>> = {
   en: {
     'Losowo wybrane gry': 'Randomly selected games',
     'Wszystkie gry': 'All games',
@@ -998,7 +998,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'Trenuj. Testuj. Poprawiaj swój wynik.': 'Train. Test. Beat your score.',
     'DOSTOSUJ BENCHMARKGAMES': 'CUSTOMISE BENCHMARKGAMES',
     'Dostępna': 'Available',
-    'W przygotowaniu': 'In development'
+    'W przygotowaniu': 'In development',
     "Filtruj według kategorii": "Filter by category",
     "Następne wyzwanie →": "Next challenge →",
     "PODPOWIEDŹ": "TIP",
@@ -1063,7 +1063,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'Trenuj. Testuj. Poprawiaj swój wynik.': 'Entrena. Prueba. Mejora tu marca.',
     'DOSTOSUJ BENCHMARKGAMES': 'PERSONALIZA BENCHMARKGAMES',
     'Dostępna': 'Disponible',
-    'W przygotowaniu': 'En desarrollo'
+    'W przygotowaniu': 'En desarrollo',
     "Filtruj według kategorii": "Filtrar por categoría",
     "Następne wyzwanie →": "Siguiente desafío →",
     "PODPOWIEDŹ": "CONSEJO",
@@ -1128,7 +1128,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'Trenuj. Testuj. Poprawiaj swój wynik.': 'Entraînez-vous. Testez. Battez vos records.',
     'DOSTOSUJ BENCHMARKGAMES': 'PERSONNALISER BENCHMARKGAMES',
     'Dostępna': 'Disponible',
-    'W przygotowaniu': 'En développement'
+    'W przygotowaniu': 'En développement',
     "Filtruj według kategorii": "Filtrer par catégorie",
     "Następne wyzwanie →": "Défi suivant →",
     "PODPOWIEDŹ": "CONSEIL",
@@ -1193,7 +1193,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'Trenuj. Testuj. Poprawiaj swój wynik.': 'अभ्यास करें। टेस्ट करें। अपना स्कोर सुधारें।',
     'DOSTOSUJ BENCHMARKGAMES': 'BENCHMARKGAMES को कस्टमाइज़ करें',
     'Dostępna': 'उपलब्ध',
-    'W przygotowaniu': 'विकासाधीन'
+    'W przygotowaniu': 'विकासाधीन',
     "Filtruj według kategorii": "श्रेणी के अनुसार फ़िल्टर करें",
     "Następne wyzwanie →": "अगली चुनौती →",
     "PODPOWIEDŹ": "सुझाव",
@@ -1258,7 +1258,7 @@ const TLUMACZENIA_WIDOKOW: Record<Exclude<KodJezyka, 'pl'>, Record<string, strin
     'Trenuj. Testuj. Poprawiaj swój wynik.': '训练、测试、刷新成绩。',
     'DOSTOSUJ BENCHMARKGAMES': '自定义 BENCHMARKGAMES',
     'Dostępna': '可用',
-    'W przygotowaniu': '开发中'
+    'W przygotowaniu': '开发中',
     "Filtruj według kategorii": "按类别筛选",
     "Następne wyzwanie →": "下一项挑战 →",
     "PODPOWIEDŹ": "提示",
