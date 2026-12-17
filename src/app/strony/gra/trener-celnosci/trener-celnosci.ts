@@ -18,6 +18,7 @@ export class TrenerCelnosci implements OnDestroy {
   @Output() niezaliczono = new EventEmitter<void>();
 
   @Input() trybWyzwania = false;
+  @Input() powiekszony = false;
   readonly tryb = signal<TrybCelnosci>('klasyczny');
   readonly stan = signal<StanTreningu>('start');
   readonly odliczanie = signal(3);
@@ -84,10 +85,17 @@ export class TrenerCelnosci implements OnDestroy {
     }, 1000);
   }
 
+  zablokujAktywacjeKlawiszem(event: KeyboardEvent): void {
+    if (event.code === 'Space' || event.code === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
   trafCel(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
-    if (this.stan() !== 'gra') return;
+    if (event.detail === 0 || this.stan() !== 'gra') return;
 
     const cel = event.currentTarget as HTMLButtonElement;
     const prostokat = cel.getBoundingClientRect();
