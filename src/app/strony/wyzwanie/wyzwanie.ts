@@ -4,6 +4,7 @@ import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
 import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
 import { TrenerCelnosci } from '../gra/trener-celnosci/trener-celnosci';
+import { JezykService } from '../../uslugi/jezyk.service';
 
 type GraDnia = { slug: string; nazwa: string; quirk: string; opis: string; ukonczona: boolean; };
 type StanReakcji = 'start' | 'czekaj' | 'gotowy' | 'wynik' | 'falstart';
@@ -20,6 +21,7 @@ const GRY: Omit<GraDnia, 'ukonczona'>[] = [
 
 @Component({ selector: 'app-wyzwanie', imports: [Nawigacja, ObslugaSpacji, TrenerCelnosci], templateUrl: './wyzwanie.html', styleUrl: './wyzwanie.css' })
 export class Wyzwanie implements OnInit, OnDestroy {
+  readonly tl = inject(JezykService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly historiaService = inject(WyzwaniaService);
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -27,7 +29,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   private readonly klucz = 'benchmarkgames-wyzwanie-dnia-v2';
   private zapisanoHistorie = false;
 
-  readonly dzisiaj = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
+  readonly dzisiaj = computed(() => new Date().toLocaleDateString(this.tl.locale(), { weekday: 'long', day: 'numeric', month: 'long' }));
   readonly etapy = signal<GraDnia[]>([]);
   readonly indeks = signal(0);
   readonly stan = signal<StanReakcji>('start');
@@ -52,7 +54,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
 
   rozpocznijProbe(): void {
     if (!['start', 'wynik', 'falstart'].includes(this.stan()) || this.proby() >= 3) return;
-    this.komunikat.set('Obserwuj pole. Kliknij ponownie, gdy zmieni kolor.');
+    this.komunikat.set(this.tl.t('Obserwuj pole. Kliknij ponownie, gdy zmieni kolor.'));
     this.stan.set('czekaj');
     this.timer = setTimeout(() => { this.stan.set('gotowy'); this.startedAt = performance.now(); }, 1400 + Math.random() * 2600);
   }
@@ -60,12 +62,12 @@ export class Wyzwanie implements OnInit, OnDestroy {
   kliknijPole(): void {
     if (this.stan() === 'czekaj') {
       this.wyczyscTimer(); this.proby.update(v => v + 1); this.stan.set('falstart');
-      this.komunikat.set('Za wcześnie! To była próba.'); return;
+      this.komunikat.set(this.tl.t('Za wcześnie! To była próba.')); return;
     }
     if (this.stan() !== 'gotowy') return;
     const roznica = Math.round(Math.abs((performance.now() - this.startedAt) - 3000));
     this.roznice.update(v => [...v, roznica]); this.proby.update(v => v + 1); this.stan.set('wynik');
-    this.komunikat.set(roznica <= 100 ? 'Świetnie! Trafiłeś w tolerancję ±100 ms.' : `Różnica od celu: ${roznica} ms. Spróbuj ponownie.`);
+    this.komunikat.set(roznica <= 100 ? this.tl.t('Świetnie! Trafiłeś w tolerancję ±100 ms.') : this.tl.t('Różnica od celu: {difference} ms. Spróbuj ponownie.').replace('{difference}', String(roznica)));
   }
 
   kolejnaProbaLubDalej(): void {
@@ -107,7 +109,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
     this.indeks.set(0);
     this.zapisanoHistorie = false;
     this.resetReakcji();
-    this.komunikat.set('Nie spełniono wymogu. Dzisiejsze wyzwanie zaczyna się od początku.');
+    this.komunikat.set(this.tl.t('Nie spełniono wymogu. Dzisiejsze wyzwanie zaczyna się od początku.'));
     this.zapisz();
   }
 
