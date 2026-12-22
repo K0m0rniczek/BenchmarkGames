@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, inject, signal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject, signal } from '@angular/core';
 import { JezykService } from '../../../uslugi/jezyk.service';
 
 type StanMinigry = 'start' | 'podglad' | 'gra' | 'wynik';
@@ -10,11 +10,12 @@ interface KolorOpcja { klucz: string; hex: string; }
   templateUrl: './minigra-rozgrywka.html',
   styleUrl: './minigra-rozgrywka.css'
 })
-export class MinigraRozgrywka implements OnDestroy {
+export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly tl = inject(JezykService);
   @Input() slug = '';
   @Input() wariant = 'standard';
   @Input() trybWyzwania = false;
+  @Input() restartToken = 0;
   @Output() zaliczono = new EventEmitter<void>();
   @Output() niezaliczono = new EventEmitter<void>();
 
@@ -83,6 +84,16 @@ export class MinigraRozgrywka implements OnDestroy {
 
   pobierzHexKoloru(klucz: string): string {
     return this.opcjeKolorow.find(k => k.klucz === klucz)?.hex ?? '#ffffff';
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const zmieniono = ['slug', 'wariant', 'restartToken'].some(key =>
+      !!changes[key] && !changes[key].firstChange);
+    if (!zmieniono) return;
+    this.wyczyscTimery();
+    this.wyczyscStan();
+    this.stan.set('start');
+    this.wyemitowanoWynik = false;
   }
 
   ngOnDestroy(): void { this.wyczyscTimery(); }
