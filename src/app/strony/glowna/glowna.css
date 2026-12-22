@@ -124,6 +124,6 @@
 .karta-dnia-gora::before { content: ""; position: absolute; top: -34px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg; background: rgb(240 215 130 / .75); }
 @media (max-width: 600px) { .hero { padding-left: 40px; } .karta-dnia { rotate: none; } }
 
-.choinki { display: flex; justify-content: center; align-items: flex-end; gap: 24px; margin: 24px 0; }
-.choinki svg { width: clamp(56px, 12vw, 120px); height: auto; }
-.choinki svg:nth-child(odd) { width: clamp(44px, 9vw, 86px); }
+.zyczenia { text-align: center; margin: 0 0 20px; color: #c8202f; font: 700 clamp(30px, 5vw, 48px) 'Kalam', cursive; }
+.losowa-minigra, .dolny-pasek { position: relative; }
+.snieg { position: absolute; z-index: 2; top: -5px; left: 6px; right: 6px; height: 18px; pointer-events: none; background: linear-gradient(#fff 0 0) top / 100% 7px no-repeat, radial-gradient(circle at 11px 5px, #fff 8px, transparent 9px) left top / 23px 18px repeat-x; filter: drop-shadow(0 2px 0 rgb(70 110 140 / .4)); }

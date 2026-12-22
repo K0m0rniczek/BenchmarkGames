@@ -1,6 +1,9 @@
 <app-nawigacja />
+<app-dekoracje />
 
 <main class="strona-glowna">
+  <p class="zyczenia">★ {{ tl.t("Wesołych Świąt!") }} ★</p>
+
   <section class="hero">
     <div class="hero-tekst">
       <p class="nadtytul">{{ tl.t("MAŁE TESTY. KONKRETNE WYNIKI.") }}</p>
@@ -12,7 +15,7 @@
       </div>
     </div>
 
-    <aside class="karta-dnia">
+    <aside class="karta-dnia"><i class="snieg" aria-hidden="true"></i>
       <div class="karta-dnia-gora"><span>{{ tl.t("NA DZIŚ") }}</span></div>
       <div class="znak-dnia">◉</div>
       <p class="etykieta-dnia">{{ tl.t("WYZWANIE DNIA") }}</p>
@@ -21,44 +24,6 @@
       <a routerLink="/wyzwanie">{{ tl.t("Zobacz zadanie") }} <span>↗</span></a>
     </aside>
   </section>
-
-  <div class="choinki" aria-hidden="true">
-    <svg viewBox="0 0 100 130">
-      <path fill="#1f6b43" stroke="#17301f" stroke-width="2" stroke-linejoin="round" d="M50 14 74 46H63L84 76H70L94 110H6L30 76H16L37 46H26Z"/>
-      <path fill="#7a4a28" d="M43 110h14v17H43z"/>
-      <path fill="#f4c542" d="m50 1 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/>
-      <g fill="#c8202f"><circle cx="43" cy="44" r="4"/><circle cx="62" cy="68" r="4"/><circle cx="32" cy="94" r="4"/><circle cx="70" cy="100" r="4"/></g>
-      <g fill="#f4c542"><circle cx="56" cy="35" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="52" cy="92" r="3"/></g>
-    </svg>
-    <svg viewBox="0 0 100 130">
-      <path fill="#1f6b43" stroke="#17301f" stroke-width="2" stroke-linejoin="round" d="M50 14 74 46H63L84 76H70L94 110H6L30 76H16L37 46H26Z"/>
-      <path fill="#7a4a28" d="M43 110h14v17H43z"/>
-      <path fill="#f4c542" d="m50 1 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/>
-      <g fill="#c8202f"><circle cx="43" cy="44" r="4"/><circle cx="62" cy="68" r="4"/><circle cx="32" cy="94" r="4"/><circle cx="70" cy="100" r="4"/></g>
-      <g fill="#f4c542"><circle cx="56" cy="35" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="52" cy="92" r="3"/></g>
-    </svg>
-    <svg viewBox="0 0 100 130">
-      <path fill="#1f6b43" stroke="#17301f" stroke-width="2" stroke-linejoin="round" d="M50 14 74 46H63L84 76H70L94 110H6L30 76H16L37 46H26Z"/>
-      <path fill="#7a4a28" d="M43 110h14v17H43z"/>
-      <path fill="#f4c542" d="m50 1 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/>
-      <g fill="#c8202f"><circle cx="43" cy="44" r="4"/><circle cx="62" cy="68" r="4"/><circle cx="32" cy="94" r="4"/><circle cx="70" cy="100" r="4"/></g>
-      <g fill="#f4c542"><circle cx="56" cy="35" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="52" cy="92" r="3"/></g>
-    </svg>
-    <svg viewBox="0 0 100 130">
-      <path fill="#1f6b43" stroke="#17301f" stroke-width="2" stroke-linejoin="round" d="M50 14 74 46H63L84 76H70L94 110H6L30 76H16L37 46H26Z"/>
-      <path fill="#7a4a28" d="M43 110h14v17H43z"/>
-      <path fill="#f4c542" d="m50 1 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/>
-      <g fill="#c8202f"><circle cx="43" cy="44" r="4"/><circle cx="62" cy="68" r="4"/><circle cx="32" cy="94" r="4"/><circle cx="70" cy="100" r="4"/></g>
-      <g fill="#f4c542"><circle cx="56" cy="35" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="52" cy="92" r="3"/></g>
-    </svg>
-    <svg viewBox="0 0 100 130">
-      <path fill="#1f6b43" stroke="#17301f" stroke-width="2" stroke-linejoin="round" d="M50 14 74 46H63L84 76H70L94 110H6L30 76H16L37 46H26Z"/>
-      <path fill="#7a4a28" d="M43 110h14v17H43z"/>
-      <path fill="#f4c542" d="m50 1 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/>
-      <g fill="#c8202f"><circle cx="43" cy="44" r="4"/><circle cx="62" cy="68" r="4"/><circle cx="32" cy="94" r="4"/><circle cx="70" cy="100" r="4"/></g>
-      <g fill="#f4c542"><circle cx="56" cy="35" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="52" cy="92" r="3"/></g>
-    </svg>
-  </div>
 
   <section class="sekcja-gier" id="polecane">
     <div class="naglowek-sekcji">
@@ -88,7 +53,7 @@
           [style.--kolor]="gra.kolor"
           [class.odpalana]="uruchamianaGra() === gra.slug"
           [disabled]="uruchamianaGra() !== null"
-          (click)="otworzGre(gra)">
+          (click)="otworzGre(gra)"><i class="snieg" aria-hidden="true"></i>
           <span class="karta-meta"><b>{{ tl.t(gra.kategoria) }}</b><i>↗</i></span>
           <span class="karta-symbol">{{ gra.symbol }}</span>
           <span class="karta-dol">
@@ -107,7 +72,7 @@
         [style.--kolor]="losowaMinigra().kolor"
         [class.odpalana]="uruchamianaGra() === losowaMinigra().slug"
         [disabled]="uruchamianaGra() !== null"
-        (click)="otworzGre(losowaMinigra())">
+        (click)="otworzGre(losowaMinigra())"><i class="snieg" aria-hidden="true"></i>
         <small>{{ tl.t("LOSOWA MINIGRA") }}</small>
         <strong>{{ tl.t(losowaMinigra().nazwa) }}</strong>
         <span>{{ tl.t("Sprawdź się") }} <b>↗</b></span>
@@ -116,7 +81,7 @@
 
   </section>
 
-  <section class="dolny-pasek">
+  <section class="dolny-pasek"><i class="snieg" aria-hidden="true"></i>
     <div>
       <p class="nadtytul">{{ tl.t("TWOJE POSTĘPY") }}</p>
       <h2>{{ tl.t("Wynik to dopiero początek.") }}</h2>

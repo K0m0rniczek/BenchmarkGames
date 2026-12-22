@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { Nowosci } from './strony/nowosci/nowosci';
 import { Glowna } from './strony/glowna/glowna';
 import { Gra } from './strony/gra/gra';
 import { Statystyki } from './strony/statystyki/statystyki';
@@ -12,6 +13,7 @@ export const routes: Routes = [
   { path: 'statystyki', component: Statystyki, title: 'Statystyki — BenchmarkGames' },
   { path: 'wyzwanie', component: Wyzwanie, title: 'Wyzwanie dnia — BenchmarkGames' },
   { path: 'ustawienia', component: Ustawienia, title: 'Ustawienia — BenchmarkGames' },
+  { path: 'nowosci', component: Nowosci, title: 'Nowości — BenchmarkGames' },
   { path: 'gra/:slug', component: Gra, title: 'Minigra — BenchmarkGames' },
   { path: '**', redirectTo: '' }
 ];
