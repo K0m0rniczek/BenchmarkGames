@@ -424,9 +424,19 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   }
 
   czyTrafienieSkill(kat: number, cel: number): boolean {
-    const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
-    const dodatkowyKatKoncowki = Math.asin((this.gruboscStrefySkill() / 2) / this.promienStrefySkill) * 180 / Math.PI;
-    return roznica <= this.szerokoscStrefySkill() / 2 + dodatkowyKatKoncowki;
+    // Trafienie liczymy jako rzeczywiste zetknięcie końcówki wskazówki z widocznym łukiem.
+    // Uwzględnia to promień łuku, grubość kreski i zaokrągloną końcówkę.
+    const roznica = Math.abs(((kat - cel + 540) % 360) - 180) * Math.PI / 180;
+    const polowaLuku = this.szerokoscStrefySkill() / 2 * Math.PI / 180;
+    const pozaKoncem = Math.max(0, roznica - polowaLuku);
+    const promienLuku = this.promienStrefySkill;
+    const promienWskazowki = 110;
+    const odleglosc = Math.sqrt(
+      promienLuku * promienLuku + promienWskazowki * promienWskazowki
+      - 2 * promienLuku * promienWskazowki * Math.cos(pozaKoncem)
+    );
+    const promienHitboxa = this.gruboscStrefySkill() / 2 + 5;
+    return odleglosc <= promienHitboxa;
   }
 
   @HostListener('window:keydown', ['$event'])
