@@ -15,6 +15,13 @@ export interface WynikPisania {
   data: string;
 }
 
+export interface WynikMinigry {
+  slug: string;
+  punkty: number;
+  sukces: boolean;
+  data: string;
+}
+
 export type TrybCelnosci = 'klasyczny' | 'precyzja' | 'ruchome';
 
 export interface WynikCelnosci {
@@ -36,10 +43,12 @@ export class WynikiService {
   private readonly klucz = 'benchmarkgames-wyniki-reakcji-v1';
   private readonly kluczPisania = 'benchmarkgames-wyniki-pisania-v1';
   private readonly kluczCelnosci = 'benchmarkgames-wyniki-celnosci-v1';
+  private readonly kluczMinigier = 'benchmarkgames-wyniki-minigier-v1';
 
   readonly wyniki = signal<WynikReakcji[]>(this.odczytaj<WynikReakcji[]>(this.klucz, []));
   readonly wynikiPisania = signal<WynikPisania[]>(this.odczytaj<WynikPisania[]>(this.kluczPisania, []));
   readonly wynikiCelnosci = signal<WynikCelnosci[]>(this.odczytaj<WynikCelnosci[]>(this.kluczCelnosci, []));
+  readonly wynikiMinigier = signal<WynikMinigry[]>(this.odczytaj<WynikMinigry[]>(this.kluczMinigier, []));
 
   dodajWynik(czas: number): void {
     if (!Number.isFinite(czas) || czas <= 0) return;
@@ -64,6 +73,16 @@ export class WynikiService {
     const nowe = [...this.wynikiCelnosci(), { ...wynik, data: new Date().toISOString() }].slice(-50);
     this.wynikiCelnosci.set(nowe);
     this.zapisz(this.kluczCelnosci, nowe);
+  }
+
+  dodajWynikMinigry(slug: string, punkty: number, sukces: boolean): void {
+    if (!slug.trim() || !Number.isFinite(punkty)) return;
+    const nowe = [...this.wynikiMinigier(), {
+      slug, punkty: Math.max(0, Math.round(punkty)), sukces,
+      data: new Date().toISOString()
+    }].slice(-50);
+    this.wynikiMinigier.set(nowe);
+    this.zapisz(this.kluczMinigier, nowe);
   }
 
   private odczytaj<T>(klucz: string, domyslne: T): T {
