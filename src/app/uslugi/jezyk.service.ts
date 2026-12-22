@@ -1508,6 +1508,66 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 };
 TLUMACZENIA.en = { ...(TLUMACZENIA.en ?? {}), ...TLUMACZENIA_MINIGIER_EN };
 
+
+const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
+'Próba zręczności':'Prueba de reflejos','Zatrzymaj obracający się wskaźnik w wyznaczonej strefie pierścienia.':'Detén el indicador giratorio dentro de la zona marcada del anillo.',
+'Układanka 15':'Rompecabezas 15','Ułóż ponumerowane kafelki w prawidłowej kolejności.':'Ordena las fichas numeradas correctamente.',
+'Sekwencja rytmu':'Secuencia rítmica','Odtwórz sekwencję dźwięków i kliknięć.':'Repite la secuencia de sonidos y pulsaciones.',
+'Unikaj przeszkód':'Esquiva obstáculos','Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.':'Supera una serie de obstáculos móviles y mantén la concentración.',
+'MINIGRA / TRENING':'MINIJUEGO / PRÁCTICA','Gotowy na próbę?':'¿Listo para jugar?','Rozpocznij grę':'Empezar juego',
+'ZADANIE WYKONANE':'TAREA COMPLETADA','PRÓBA NIEUDANA':'INTENTO FALLIDO','Świetna robota!':'¡Buen trabajo!',
+'Wynik zapisano w dzisiejszym wyzwaniu.':'El resultado se ha guardado en el desafío de hoy.','Zagraj ponownie':'Jugar de nuevo','Runda':'Ronda',
+'Zapamiętaj podświetlone pola.':'Memoriza las casillas iluminadas.','Odtwórz układ, zaznaczając odpowiednie pola.':'Reproduce el patrón seleccionando las casillas correctas.',
+'Pole':'Casilla','Zaznacz pola, a potem sprawdź odpowiedź.':'Selecciona las casillas y comprueba la respuesta.','Sprawdź układ':'Comprobar patrón',
+'Zapamiętaj ten ciąg':'Memoriza esta secuencia','Wpisz zapamiętany ciąg cyfr.':'Escribe la secuencia de números que has memorizado.','Sprawdź ciąg':'Comprobar secuencia',
+'Wybierz treść słowa, nie kolor czcionki.':'Elige la palabra, no el color de la letra.','Wybierz kolor czcionki, ignorując treść słowa.':'Elige el color de la letra e ignora la palabra.',
+'Czerwony':'Rojo','Niebieski':'Azul','Zielony':'Verde','Żółty':'Amarillo','Klikaj cel, gdy się pojawi. Nie trafiaj w pułapkę.':'Haz clic en el objetivo cuando aparezca. Evita la trampa.',
+'Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.':'Pulsa el botón cuando el indicador entre en la zona marcada.','Zatrzymaj wskazówkę':'Detener indicador','ZATRZYMAJ!':'¡DETÉNLO!',
+'Zapamiętaj zdanie. Za chwilę zniknie.':'Memoriza la frase. Desaparecerá enseguida.','Przepisz zdanie dokładnie tak, jak je zapamiętałeś.':'Escribe la frase exactamente como la recuerdas.',
+'Dopuszczalne pudła':'Fallos permitidos','Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.':'Acerta los objetivos requeridos antes de que termine el tiempo. Los fallos son limitados.',
+'Trafiono wszystkie wymagane cele.':'Has acertado todos los objetivos requeridos.','Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.':'No has acertado suficientes objetivos antes de que termine el tiempo o se alcance el límite de fallos.',
+'1. Traf w wymagane cele':'1. Acerta los objetivos requeridos','2. Nie przekrocz limitu pudeł':'2. No superes el límite de fallos',
+'tolerancja ±{tolerance} ms · {attempts} próby':'tolerancia: ±{tolerance} ms · {attempts} intentos','Świetnie! Trafiłeś w tolerancję ±{tolerance} ms.':'¡Bien! Has acertado dentro de la tolerancia de ±{tolerance} ms.',
+'Zatrzymaj licznik jak najbliżej 3 sekund. Masz 3 próby, a tolerancja wynosi ±100 ms.':'Detén el cronómetro lo más cerca posible de 3 segundos. Tienes 3 intentos y una tolerancia de ±100 ms.',
+'Cel to 2 sekundy. Masz 3 próby, a tolerancja wynosi ±120 ms.':'El objetivo son 2 segundos. Tienes 3 intentos y una tolerancia de ±120 ms.',
+'Cel to 4 sekundy. Masz tylko 2 próby, a tolerancja wynosi ±80 ms.':'El objetivo son 4 segundos. Solo tienes 2 intentos y una tolerancia de ±80 ms.',
+'Kliknij przycisk, poczekaj na sygnał i zatrzymaj licznik blisko wskazanego czasu.':'Inicia el cronómetro, espera la señal y detenlo cerca del tiempo indicado.',
+'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować 2 razy.':'Acerta 10 objetivos que se hacen más pequeños. Tienes 45 segundos y puedes fallar 2 veces.',
+'Traf 8 małych celów w 35 sekund. Nie możesz spudłować ani razu.':'Acerta 8 objetivos pequeños en 35 segundos sin fallar.',
+'Traf 12 celów w 40 sekund. Możesz spudłować najwyżej 2 razy.':'Acerta 12 objetivos en 40 segundos. Puedes fallar como máximo 2 veces.',
+'Celuj w środek pojawiających się celów i pilnuj limitu czasu oraz pudeł.':'Apunta al centro de cada objetivo y vigila el tiempo y los fallos permitidos.',
+'Podgląd układu trwa tylko chwilę. Zapamiętaj pola w pół sekundy.':'El patrón se muestra muy poco tiempo. Memoriza las casillas en medio segundo.',
+'Po podglądzie wybierz lustrzane odbicie zapamiętanego układu.':'Después de la vista previa, selecciona el reflejo del patrón.',
+'Możesz popełnić jedną pomyłkę przy odtwarzaniu układu.':'Puedes cometer un error al reproducir el patrón.',
+'Zapamiętaj podświetlone pola i odtwórz ich położenie.':'Memoriza las casillas iluminadas y reproduce su posición.',
+'Ciąg cyfr będzie widoczny krócej niż zwykle.':'La secuencia de números será visible durante menos tiempo de lo habitual.',
+'Wpisz zapamiętany ciąg od końca do początku.':'Escribe la secuencia memorizada al revés.',
+'Zapamiętaj ciąg, w którym żadna cyfra się nie powtarza.':'Memoriza una secuencia en la que no se repite ningún dígito.',
+'Zapamiętaj ciąg cyfr, zanim zniknie z ekranu.':'Memoriza los números antes de que desaparezcan.',
+'Na każdą odpowiedź masz mniej niż 2 sekundy.':'Tienes menos de 2 segundos para cada respuesta.',
+'Tym razem wybieraj treść słowa, a nie kolor jego czcionki.':'Esta vez elige la palabra, no el color de la letra.',
+'Odpowiedz na 12 pytań. Możesz popełnić tylko jeden błąd.':'Responde a 12 preguntas. Solo puedes cometer un error.',
+'Wybieraj właściwą odpowiedź, ignorując rozpraszające informacje.':'Elige la respuesta correcta e ignora la información que distrae.',
+'Przepisz zdanie bez żadnego błędu.':'Escribe la frase sin cometer errores.',
+'Przepisz dłuższe zdanie, zachowując dokładność.':'Escribe una frase más larga manteniendo la precisión.',
+'Zapamiętaj zdanie. Po chwili zniknie i trzeba będzie wpisać je z pamięci.':'Memoriza la frase. Desaparecerá y tendrás que escribirla de memoria.',
+'Przepisz zdanie dokładnie i bez zbędnych przerw.':'Escribe la frase con precisión y sin pausas innecesarias.',
+'Znajdź pole o innym odcieniu pośród podobnych kolorów.':'Encuentra la casilla de otro tono entre colores similares.',
+'Różnica odcienia jest bardzo niewielka. Pomyłka kończy próbę.':'La diferencia de tono es mínima. Un error termina el intento.',
+'Odmienne pole zmienia położenie. Obserwuj planszę.':'La casilla diferente cambia de posición. Observa el tablero.',
+'Znajdź 8 odmiennych pól, zanim minie 12 sekund.':'Encuentra 8 casillas diferentes antes de que pasen 12 segundos.',
+'Klikaj pojawiający się cel, zanim zniknie, i omijaj pułapki.':'Haz clic en el objetivo antes de que desaparezca y evita las trampas.',
+'Cel znika bardzo szybko. Traf 10 razy w 15 sekund.':'El objetivo desaparece muy rápido. Acerta 10 veces en 15 segundos.',
+'Na planszy pojawią się pułapki. Nie klikaj czerwonych pól.':'Aparecerán trampas en el tablero. No pulses las casillas rojas.',
+'Zdobądź 14 trafień bez żadnej pomyłki.':'Consigue 14 aciertos sin cometer errores.',
+'Strefa trafienia jest bardzo wąska. Zdobądź 5 trafień.':'La zona de acierto es muy estrecha. Consigue 5 aciertos.',
+'Na pierścieniu pojawią się dwie strefy trafienia.':'Aparecerán dos zonas de acierto en el anillo.',
+'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'El indicador gira en sentido contrario. Acierta 5 veces.',
+'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La precisión, el ritmo y la concentración ayudan a lograr mejores resultados en cada sesión.',
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un ritmo constante ayuda a escribir con rapidez y precisión.'
+};
+TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
+
 @Injectable({ providedIn: 'root' })
 export class JezykService {
   private readonly platformId = inject(PLATFORM_ID);
