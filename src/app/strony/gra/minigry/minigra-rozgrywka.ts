@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject, signal } from '@angular/core';
 import { JezykService } from '../../../uslugi/jezyk.service';
+import { WynikiService } from '../../../uslugi/wyniki.service';
 
 type StanMinigry = 'start' | 'podglad' | 'gra' | 'wynik';
 interface KolorOpcja { klucz: string; hex: string; }
@@ -12,6 +13,7 @@ interface KolorOpcja { klucz: string; hex: string; }
 })
 export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly tl = inject(JezykService);
+  private readonly wynikiService = inject(WynikiService);
   @Input() slug = '';
   @Input() wariant = 'standard';
   @Input() trybWyzwania = false;
@@ -60,6 +62,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   private ruchInterval: ReturnType<typeof setInterval> | null = null;
   private czasInterval: ReturnType<typeof setInterval> | null = null;
   private wyemitowanoWynik = false;
+  private zapisanoSamodzielnyWynik = false;
 
   get nazwaKlucza(): string {
     return ({
@@ -94,6 +97,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.wyczyscStan();
     this.stan.set('start');
     this.wyemitowanoWynik = false;
+    this.zapisanoSamodzielnyWynik = false;
   }
 
   ngOnDestroy(): void { this.wyczyscTimery(); }
@@ -102,6 +106,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.wyczyscTimery();
     this.wyczyscStan();
     this.wyemitowanoWynik = false;
+    this.zapisanoSamodzielnyWynik = false;
     switch (this.slug) {
       case 'pamiec-kwadraty': this.noweKwadraty(); break;
       case 'pamiec-liczb': this.nowyCiagLiczb(); break;
@@ -371,6 +376,10 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.wyczyscTimery();
     this.sukces.set(sukces);
     this.stan.set('wynik');
+    if (!this.trybWyzwania && !this.zapisanoSamodzielnyWynik) {
+      this.zapisanoSamodzielnyWynik = true;
+      this.wynikiService.dodajWynikMinigry(this.slug, this.punkty(), sukces);
+    }
     if (this.trybWyzwania && !this.wyemitowanoWynik) {
       this.wyemitowanoWynik = true;
       if (sukces) this.zaliczono.emit();
