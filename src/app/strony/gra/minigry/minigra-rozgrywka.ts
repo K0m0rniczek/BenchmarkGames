@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject, signal } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject, signal } from '@angular/core';
 import { JezykService } from '../../../uslugi/jezyk.service';
 import { WynikiService } from '../../../uslugi/wyniki.service';
 
@@ -56,7 +56,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly katWskazowki = signal(0);
   readonly katyCelu = signal<number[]>([110]);
   readonly szerokoscStrefySkill = signal(40);
-  readonly promienStrefySkill = 82;
+  readonly promienStrefySkill = 106;
   readonly gruboscStrefySkill = signal(22);
   readonly trafieniaSkill = signal(0);
   readonly pudlaSkill = signal(0);
@@ -427,6 +427,13 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
     const dodatkowyKatKoncowki = Math.asin((this.gruboscStrefySkill() / 2) / this.promienStrefySkill) * 180 / Math.PI;
     return roznica <= this.szerokoscStrefySkill() / 2 + dodatkowyKatKoncowki;
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  obsluzKlawiszSkill(event: KeyboardEvent): void {
+    if (event.code !== 'Space' || this.slug !== 'skill-check' || this.stan() !== 'gra') return;
+    event.preventDefault();
+    this.kliknijSkillCheck();
   }
 
   kliknijSkillCheck(): void {
