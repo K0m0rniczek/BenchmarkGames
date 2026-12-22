@@ -101,7 +101,7 @@
       <p class="instrukcja-minigry">{{ tl.t('Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.') }}</p>
       <button type="button" class="skill-kolo" (click)="kliknijSkillCheck()" [attr.aria-label]="tl.t('Zatrzymaj wskazówkę')">
         @for (cel of katyCelu(); track $index) {
-          <span class="skill-strefa" [style.transform]="'rotate(' + cel + 'deg) translateY(-116px) rotate(-' + cel + 'deg)'"></span>
+          <span class="skill-strefa" [style.transform]="'rotate(' + cel + 'deg) translateY(116px) rotate(-' + cel + 'deg)'"></span>
         }
         <span class="skill-wskazowka" [style.transform]="'rotate(' + katWskazowki() + 'deg)'"></span>
         <span class="skill-srodek"></span>
