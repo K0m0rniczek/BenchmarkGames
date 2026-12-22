@@ -1568,6 +1568,66 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 };
 TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
 
+
+const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
+'Próba zręczności':'Test de timing','Zatrzymaj obracający się wskaźnik w wyznaczonej strefie pierścienia.':'Arrêtez l’indicateur rotatif dans la zone marquée de l’anneau.',
+'Układanka 15':'Taquin','Ułóż ponumerowane kafelki w prawidłowej kolejności.':'Placez les cases numérotées dans le bon ordre.',
+'Sekwencja rytmu':'Séquence rythmique','Odtwórz sekwencję dźwięków i kliknięć.':'Reproduisez la séquence de sons et de clics.',
+'Unikaj przeszkód':'Évitez les obstacles','Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.':'Traversez une série d’obstacles mobiles tout en restant concentré.',
+'MINIGRA / TRENING':'MINI-JEU / ENTRAÎNEMENT','Gotowy na próbę?':'Prêt pour une manche ?','Rozpocznij grę':'Commencer',
+'ZADANIE WYKONANE':'DÉFI RÉUSSI','PRÓBA NIEUDANA':'ESSAI ÉCHOUÉ','Świetna robota!':'Excellent travail !',
+'Wynik zapisano w dzisiejszym wyzwaniu.':'Votre résultat a été enregistré dans le défi du jour.','Zagraj ponownie':'Rejouer','Runda':'Manche',
+'Zapamiętaj podświetlone pola.':'Mémorisez les cases éclairées.','Odtwórz układ, zaznaczając odpowiednie pola.':'Reproduisez le motif en sélectionnant les bonnes cases.',
+'Pole':'Case','Zaznacz pola, a potem sprawdź odpowiedź.':'Sélectionnez les cases, puis vérifiez votre réponse.','Sprawdź układ':'Vérifier le motif',
+'Zapamiętaj ten ciąg':'Mémorisez cette séquence','Wpisz zapamiętany ciąg cyfr.':'Saisissez la suite de chiffres mémorisée.','Sprawdź ciąg':'Vérifier la suite',
+'Wybierz treść słowa, nie kolor czcionki.':'Choisissez le mot, pas la couleur du texte.','Wybierz kolor czcionki, ignorując treść słowa.':'Choisissez la couleur du texte en ignorant le mot.',
+'Czerwony':'Rouge','Niebieski':'Bleu','Zielony':'Vert','Żółty':'Jaune','Klikaj cel, gdy się pojawi. Nie trafiaj w pułapkę.':'Cliquez sur la cible lorsqu’elle apparaît. Évitez le piège.',
+'Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.':'Appuyez lorsque l’aiguille entre dans la zone marquée.','Zatrzymaj wskazówkę':'Arrêter l’aiguille','ZATRZYMAJ!':'ARRÊTEZ !',
+'Zapamiętaj zdanie. Za chwilę zniknie.':'Mémorisez la phrase. Elle va bientôt disparaître.','Przepisz zdanie dokładnie tak, jak je zapamiętałeś.':'Recopiez la phrase exactement comme vous vous en souvenez.',
+'Dopuszczalne pudła':'Ratés autorisés','Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.':'Touchez le nombre de cibles requis avant la fin du temps. Les ratés sont limités.',
+'Trafiono wszystkie wymagane cele.':'Toutes les cibles requises ont été touchées.','Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.':'Vous n’avez pas touché assez de cibles avant la fin du temps ou la limite de ratés.',
+'1. Traf w wymagane cele':'1. Touchez les cibles requises','2. Nie przekrocz limitu pudeł':'2. Respectez la limite de ratés',
+'tolerancja ±{tolerance} ms · {attempts} próby':'tolérance : ±{tolerance} ms · {attempts} essais','Świetnie! Trafiłeś w tolerancję ±{tolerance} ms.':'Bravo ! Vous êtes dans la tolérance de ±{tolerance} ms.',
+'Zatrzymaj licznik jak najbliżej 3 sekund. Masz 3 próby, a tolerancja wynosi ±100 ms.':'Arrêtez le chronomètre au plus près de 3 secondes. Vous avez 3 essais et une tolérance de ±100 ms.',
+'Cel to 2 sekundy. Masz 3 próby, a tolerancja wynosi ±120 ms.':'L’objectif est de 2 secondes. Vous avez 3 essais et une tolérance de ±120 ms.',
+'Cel to 4 sekundy. Masz tylko 2 próby, a tolerancja wynosi ±80 ms.':'L’objectif est de 4 secondes. Vous n’avez que 2 essais et une tolérance de ±80 ms.',
+'Kliknij przycisk, poczekaj na sygnał i zatrzymaj licznik blisko wskazanego czasu.':'Lancez le chronomètre, attendez le signal et arrêtez-le près du temps indiqué.',
+'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować 2 razy.':'Touchez 10 cibles qui rétrécissent. Vous avez 45 secondes et droit à 2 ratés.',
+'Traf 8 małych celów w 35 sekund. Nie możesz spudłować ani razu.':'Touchez 8 petites cibles en 35 secondes sans aucun raté.',
+'Traf 12 celów w 40 sekund. Możesz spudłować najwyżej 2 razy.':'Touchez 12 cibles en 40 secondes. Vous pouvez rater 2 fois au maximum.',
+'Celuj w środek pojawiających się celów i pilnuj limitu czasu oraz pudeł.':'Visez le centre des cibles et surveillez le temps et le nombre de ratés.',
+'Podgląd układu trwa tylko chwilę. Zapamiętaj pola w pół sekundy.':'Le motif ne reste affiché qu’un instant. Mémorisez les cases en une demi-seconde.',
+'Po podglądzie wybierz lustrzane odbicie zapamiętanego układu.':'Après l’aperçu, sélectionnez l’image miroir du motif.',
+'Możesz popełnić jedną pomyłkę przy odtwarzaniu układu.':'Vous pouvez faire une seule erreur en reproduisant le motif.',
+'Zapamiętaj podświetlone pola i odtwórz ich położenie.':'Mémorisez les cases éclairées et reproduisez leur position.',
+'Ciąg cyfr będzie widoczny krócej niż zwykle.':'La suite de chiffres sera visible moins longtemps que d’habitude.',
+'Wpisz zapamiętany ciąg od końca do początku.':'Saisissez la suite mémorisée à l’envers.',
+'Zapamiętaj ciąg, w którym żadna cyfra się nie powtarza.':'Mémorisez une suite où aucun chiffre ne se répète.',
+'Zapamiętaj ciąg cyfr, zanim zniknie z ekranu.':'Mémorisez les chiffres avant qu’ils ne disparaissent.',
+'Na każdą odpowiedź masz mniej niż 2 sekundy.':'Vous avez moins de 2 secondes pour chaque réponse.',
+'Tym razem wybieraj treść słowa, a nie kolor jego czcionki.':'Cette fois, choisissez le mot et non la couleur de son texte.',
+'Odpowiedz na 12 pytań. Możesz popełnić tylko jeden błąd.':'Répondez à 12 questions. Une seule erreur est autorisée.',
+'Wybieraj właściwą odpowiedź, ignorując rozpraszające informacje.':'Choisissez la bonne réponse en ignorant les informations distrayantes.',
+'Przepisz zdanie bez żadnego błędu.':'Recopiez la phrase sans faire d’erreur.',
+'Przepisz dłuższe zdanie, zachowując dokładność.':'Recopiez une phrase plus longue en restant précis.',
+'Zapamiętaj zdanie. Po chwili zniknie i trzeba będzie wpisać je z pamięci.':'Mémorisez la phrase. Elle disparaîtra et vous devrez la saisir de mémoire.',
+'Przepisz zdanie dokładnie i bez zbędnych przerw.':'Recopiez la phrase précisément, sans pauses inutiles.',
+'Znajdź pole o innym odcieniu pośród podobnych kolorów.':'Trouvez la case d’une autre nuance parmi des couleurs similaires.',
+'Różnica odcienia jest bardzo niewielka. Pomyłka kończy próbę.':'La différence de nuance est minime. Une erreur met fin à l’essai.',
+'Odmienne pole zmienia położenie. Obserwuj planszę.':'La case différente change de position. Observez le plateau.',
+'Znajdź 8 odmiennych pól, zanim minie 12 sekund.':'Trouvez 8 cases différentes avant la fin des 12 secondes.',
+'Klikaj pojawiający się cel, zanim zniknie, i omijaj pułapki.':'Cliquez sur la cible avant sa disparition et évitez les pièges.',
+'Cel znika bardzo szybko. Traf 10 razy w 15 sekund.':'La cible disparaît très vite. Touchez-la 10 fois en 15 secondes.',
+'Na planszy pojawią się pułapki. Nie klikaj czerwonych pól.':'Des pièges apparaîtront sur le plateau. Ne cliquez pas sur les cases rouges.',
+'Zdobądź 14 trafień bez żadnej pomyłki.':'Obtenez 14 touches sans aucune erreur.',
+'Strefa trafienia jest bardzo wąska. Zdobądź 5 trafień.':'La zone de réussite est très étroite. Obtenez 5 touches.',
+'Na pierścieniu pojawią się dwie strefy trafienia.':'Deux zones de réussite apparaîtront sur l’anneau.',
+'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'L’aiguille tourne dans le sens inverse. Réussissez 5 fois.',
+'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La précision, le rythme et la concentration aident à obtenir de meilleurs résultats à chaque séance.',
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un rythme régulier aide à écrire vite et précisément.'
+};
+TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
+
 @Injectable({ providedIn: 'root' })
 export class JezykService {
   private readonly platformId = inject(PLATFORM_ID);
