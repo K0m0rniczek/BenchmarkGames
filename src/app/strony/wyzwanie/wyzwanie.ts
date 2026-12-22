@@ -154,7 +154,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   readonly postep = computed(() => this.etapy().length ? Math.round((this.liczbaUkonczonych() / this.etapy().length) * 100) : 0);
   readonly najlepszaRoznica = computed(() => this.roznice().length ? Math.min(...this.roznice()) : null);
   readonly podejsciaDzisiaj = this.historiaService.podejsciaDzisiaj;
-  readonly celSekundy = computed(() => ((this.aktywny()?.celMs ?? 3000) / 1000).toFixed(2).replace('.', ','));
+  readonly celSekundy = computed(() => ((this.aktywny()?.celMs ?? 3000) / 1000).toLocaleString(this.tl.locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   readonly tolerancja = computed(() => this.aktywny()?.tolerancjaMs ?? 100);
   readonly limitProb = computed(() => this.aktywny()?.limitProb ?? 3);
   readonly czyZaliczone = computed(() => this.roznice().some(roznica => roznica <= this.tolerancja()));
