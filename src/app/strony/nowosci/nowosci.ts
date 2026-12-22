@@ -1,9 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { JezykService } from '../../uslugi/jezyk.service';
-import { Dekoracje } from '../../wspolne/dekoracje/dekoracje';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 
-@Component({ selector: 'app-nowosci', imports: [Nawigacja, Dekoracje], templateUrl: './nowosci.html', styleUrl: './nowosci.css' })
+@Component({ selector: 'app-nowosci', imports: [Nawigacja], templateUrl: './nowosci.html', styleUrl: './nowosci.css' })
 export class Nowosci {
   readonly tl = inject(JezykService);
   // Nowe wpisy dodawaj na górze listy.
