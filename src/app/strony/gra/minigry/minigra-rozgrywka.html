@@ -114,9 +114,12 @@
     @if (slug === 'skill-check') {
       <p class="instrukcja-minigry">{{ tl.t('Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.') }}</p>
       <button type="button" class="skill-kolo" (click)="kliknijSkillCheck()" [attr.aria-label]="tl.t('Zatrzymaj wskazówkę')">
-        @for (cel of katyCelu(); track $index) {
-          <span class="skill-strefa" [style.transform]="'rotate(' + cel + 'deg)'"></span>
-        }
+        <svg class="skill-strefy" viewBox="0 0 280 280" aria-hidden="true">
+          @for (cel of katyCelu(); track $index) {
+            <path [attr.d]="sciezkaStrefySkill(cel)" fill="none" stroke="#8bd5ad"
+              stroke-width="14" stroke-linecap="round"></path>
+          }
+        </svg>
         <span class="skill-wskazowka" [style.transform]="'rotate(' + katWskazowki() + 'deg)'"></span>
         <span class="skill-srodek"></span>
       </button>
