@@ -55,7 +55,9 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly trafieniaKrecika = signal(0);
   readonly katWskazowki = signal(0);
   readonly katyCelu = signal<number[]>([110]);
-  readonly szerokoscStrefySkill = signal(20);
+  readonly szerokoscStrefySkill = signal(40);
+  readonly promienStrefySkill = 90;
+  readonly gruboscStrefySkill = 22;
   readonly trafieniaSkill = signal(0);
   readonly pudlaSkill = signal(0);
   readonly kierunekWskazowki = signal(1);
@@ -356,14 +358,14 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   // Próba zręczności na obracającym się pierścieniu
   private rozpocznijSkillCheck(): void {
     this.trafieniaSkill.set(0);
-    this.szerokoscStrefySkill.set(this.wariant === 'skillcheck-waski' ? 14 : 20);
+    this.szerokoscStrefySkill.set(this.wariant === 'skillcheck-waski' ? 32 : 40);
     this.pudlaSkill.set(0);
     this.kierunekWskazowki.set(this.wariant === 'skillcheck-odwrotnie' ? -1 : 1);
     this.katWskazowki.set(Math.floor(Math.random() * 360));
     this.losujStrefySkillCheck();
     this.stan.set('gra');
     this.interval = setInterval(() => {
-      const predkosc = Math.min(11, 2.5 + this.trafieniaSkill() * 1.25);
+      const predkosc = Math.min(9.5, 3.2 + this.trafieniaSkill() * 0.9);
       this.katWskazowki.update(kat => (kat + this.kierunekWskazowki() * predkosc + 360) % 360);
     }, 16);
   }
@@ -375,7 +377,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   }
 
   sciezkaStrefySkill(kat: number): string {
-    const promien = 112;
+    const promien = this.promienStrefySkill;
     const polowa = this.szerokoscStrefySkill() / 2;
     const punkt = (stopnie: number) => {
       const radiany = stopnie * Math.PI / 180;
@@ -389,18 +391,21 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${promien} ${promien} 0 0 1 ${koniec.x.toFixed(2)} ${koniec.y.toFixed(2)}`;
   }
 
+  czyTrafienieSkill(kat: number, cel: number): boolean {
+    const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
+    const dodatkowyKatKoncowki = Math.asin((this.gruboscStrefySkill / 2) / this.promienStrefySkill) * 180 / Math.PI;
+    return roznica <= this.szerokoscStrefySkill() / 2 + dodatkowyKatKoncowki;
+  }
+
   kliknijSkillCheck(): void {
     if (this.stan() !== 'gra') return;
     const kat = this.katWskazowki();
-    const trafienie = this.katyCelu().some(cel => {
-      const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
-      return roznica <= this.szerokoscStrefySkill() / 2;
-    });
+    const trafienie = this.katyCelu().some(cel => this.czyTrafienieSkill(kat, cel));
     if (trafienie) {
       this.trafieniaSkill.update(v => v + 1);
       this.punkty.update(v => v + (this.wariant === 'skillcheck-waski' ? 200 : 150));
-      const zmniejszenie = this.wariant === 'skillcheck-waski' ? 1.1 : 1.6;
-      this.szerokoscStrefySkill.update(v => Math.max(3.5, v - zmniejszenie));
+      const zmniejszenie = this.wariant === 'skillcheck-waski' ? 2.8 : 2.4;
+      this.szerokoscStrefySkill.update(v => Math.max(8, v - zmniejszenie));
       this.kierunekWskazowki.update(kierunek => kierunek * -1);
       if (this.trybWyzwania && this.trafieniaSkill() >= 5) { this.zakoncz(true); return; }
       this.losujStrefySkillCheck();
@@ -462,7 +467,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.ciagLiczb.set(''); this.wpisanyCiag.set('');
     this.polaKolorow.set([]); this.pozycjaKrecika.set(-1); this.pozycjaPulapki.set(-1);
     this.trafieniaKrecika.set(0); this.trafionePoleKrecika.set(-1); this.poprzedniaPozycjaKrecika = -1;
-    this.trafieniaSkill.set(0); this.szerokoscStrefySkill.set(20); this.pudlaSkill.set(0);
+    this.trafieniaSkill.set(0); this.szerokoscStrefySkill.set(40); this.pudlaSkill.set(0);
     this.wpisanyTekst.set(''); this.bledyPisania.set(0); this.czasPozostaly.set(20);
   }
 
