@@ -298,9 +298,10 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       this.losujPozycjeKrecika();
       return;
     }
-    if (indeks === this.pozycjaPulapki() || this.wariant === 'krecik-seria') {
-      this.pudla.update(v => v + 1);
-      if (this.wariant === 'krecik-seria' || this.pudla() >= 3) this.zakoncz(false);
+    const trafionoPulapke = indeks === this.pozycjaPulapki();
+    this.pudla.update(v => v + 1);
+    if (this.wariant === 'krecik-seria' || (trafionoPulapke && this.wariant === 'krecik-pulapki') || this.pudla() >= 3) {
+      this.zakoncz(false);
     }
   }
 
