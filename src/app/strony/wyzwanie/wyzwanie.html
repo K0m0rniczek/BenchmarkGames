@@ -41,6 +41,10 @@
         <h2>{{ tl.t(gra.nazwa) }}</h2>
         <p class="quirk">{{ tl.t(gra.quirk) }}</p>
         <p class="opis">{{ tl.t(gra.opis) }}</p>
+        @if (gra.ukonczona) {
+          <div class="ukonczone-info">{{ tl.t("To wyzwanie zostało zaliczone.") }}</div>
+          <button class="przycisk-dalej" type="button" (click)="przejdzDalej()">{{ tl.t("Następne wyzwanie →") }}</button>
+        } @else {
         @if (gra.slug === 'czas-reakcji') {
           <div class="reakcja">
             <div class="reakcja-info"><span>{{ tl.t("CEL") }}</span><strong>{{ celSekundy() }} s</strong><small>{{ tl.t('tolerancja ±{tolerance} ms · {attempts} próby').replace('{tolerance}', tolerancja().toString()).replace('{attempts}', limitProb().toString()) }}</small></div>
@@ -65,9 +69,6 @@
           <app-minigra-rozgrywka [slug]="gra.slug" [wariant]="gra.wariant" [trybWyzwania]="true" [restartToken]="restartToken()"
             (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         }
-        @if (gra.ukonczona && !zakonczone()) {
-          <div class="ukonczone-info">{{ tl.t("To wyzwanie zostało zaliczone.") }}</div>
-          <button class="przycisk-dalej" type="button" (click)="przejdzDalej()">{{ tl.t("Następne wyzwanie →") }}</button>
         }
       </section>
     </div>
