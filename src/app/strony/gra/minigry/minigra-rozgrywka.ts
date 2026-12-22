@@ -56,7 +56,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly katWskazowki = signal(0);
   readonly katyCelu = signal<number[]>([110]);
   readonly szerokoscStrefySkill = signal(40);
-  readonly promienStrefySkill = 106;
+  readonly promienStrefySkill = 90;
   readonly gruboscStrefySkill = signal(22);
   readonly trafieniaSkill = signal(0);
   readonly pudlaSkill = signal(0);
@@ -361,8 +361,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   // Próba zręczności na obracającym się pierścieniu
   private rozpocznijSkillCheck(): void {
     this.trafieniaSkill.set(0);
-    this.szerokoscStrefySkill.set(this.wariant === 'skillcheck-waski' ? 32 : 40);
-    this.gruboscStrefySkill.set(22);
+    this.szerokoscStrefySkill.set(this.wariant === 'skillcheck-waski' ? 16 : 16);
+    this.gruboscStrefySkill.set(8);
     this.pudlaSkill.set(0);
     this.kierunekWskazowki.set(this.wariant === 'skillcheck-odwrotnie' ? -1 : 1);
     const startowyKat = Math.floor(Math.random() * 360);
@@ -396,10 +396,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     return this.sciezkaLukuSkill(kat, this.szerokoscStrefySkill());
   }
 
-  sciezkaAkcentuSkill(kat: number): string {
-    const polowa = this.szerokoscStrefySkill() / 2;
-    return this.sciezkaLukuSkill(kat + polowa - 3, 5);
-  }
+
 
   private aktualnyKatSkill(czas = performance.now()): number {
     const przesuniecie = this.kierunekWskazowki() * this.skillSpeed * (czas - this.skillTimeAt) / 1000;
@@ -424,19 +421,11 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   }
 
   czyTrafienieSkill(kat: number, cel: number): boolean {
-    // Trafienie liczymy jako rzeczywiste zetknięcie końcówki wskazówki z widocznym łukiem.
-    // Uwzględnia to promień łuku, grubość kreski i zaokrągloną końcówkę.
-    const roznica = Math.abs(((kat - cel + 540) % 360) - 180) * Math.PI / 180;
-    const polowaLuku = this.szerokoscStrefySkill() / 2 * Math.PI / 180;
-    const pozaKoncem = Math.max(0, roznica - polowaLuku);
-    const promienLuku = this.promienStrefySkill;
-    const promienWskazowki = 110;
-    const odleglosc = Math.sqrt(
-      promienLuku * promienLuku + promienWskazowki * promienWskazowki
-      - 2 * promienLuku * promienWskazowki * Math.cos(pozaKoncem)
-    );
-    const promienHitboxa = this.gruboscStrefySkill() / 2 + 5;
-    return odleglosc <= promienHitboxa;
+    // Wskazówka przecina łuk na promieniu 90. Trafienie obejmuje wyłącznie
+    // grubość widocznej kreski łuku i wskazówki — bez dodatkowej strefy.
+    const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
+    const polowaHitboxa = (this.gruboscStrefySkill() / 2 + 4.25) / this.promienStrefySkill * 180 / Math.PI;
+    return roznica <= this.szerokoscStrefySkill() / 2 + polowaHitboxa;
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -454,9 +443,6 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     if (trafienie) {
       this.trafieniaSkill.update(v => v + 1);
       this.punkty.update(v => v + (this.wariant === 'skillcheck-waski' ? 200 : 150));
-      const zmniejszenie = this.wariant === 'skillcheck-waski' ? 2.8 : 2.4;
-      this.szerokoscStrefySkill.update(v => Math.max(8, v - zmniejszenie));
-      this.gruboscStrefySkill.update(v => Math.max(8, v - 1.8));
       this.skillSpeed = Math.min(620, this.skillSpeed + 32);
       this.kierunekWskazowki.update(kierunek => kierunek * -1);
       if (this.trybWyzwania && this.trafieniaSkill() >= 5) { this.zakoncz(true); return; }
@@ -519,7 +505,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.ciagLiczb.set(''); this.wpisanyCiag.set('');
     this.polaKolorow.set([]); this.pozycjaKrecika.set(-1); this.pozycjaPulapki.set(-1);
     this.trafieniaKrecika.set(0); this.trafionePoleKrecika.set(-1); this.poprzedniaPozycjaKrecika = -1;
-    this.trafieniaSkill.set(0); this.szerokoscStrefySkill.set(40); this.gruboscStrefySkill.set(22); this.pudlaSkill.set(0);
+    this.trafieniaSkill.set(0); this.szerokoscStrefySkill.set(16); this.gruboscStrefySkill.set(8); this.pudlaSkill.set(0);
     this.skillAngleAt = 0; this.skillTimeAt = 0; this.skillSpeed = 210;
     this.wpisanyTekst.set(''); this.bledyPisania.set(0); this.czasPozostaly.set(20);
   }
