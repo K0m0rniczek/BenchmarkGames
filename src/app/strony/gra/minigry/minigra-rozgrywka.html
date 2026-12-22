@@ -31,6 +31,10 @@
       } @else if (slug === 'skill-check') {
         <span>{{ tl.t('Trafienia') }}: {{ trafieniaSkill() }}/5</span>
         <span>{{ tl.t('Pudła') }}: {{ pudlaSkill() }}/3</span>
+      } @else if (slug === 'roznica-kolorow') {
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+        <span>{{ tl.t('Pudła') }}: {{ pudla() }}</span>
+        @if (wariant === 'kolory-szybko') { <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span> }
       } @else {
         <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
       }
