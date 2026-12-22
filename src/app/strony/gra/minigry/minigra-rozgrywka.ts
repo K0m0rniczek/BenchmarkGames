@@ -236,6 +236,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.celKoloru.set(cel);
     this.stan.set('gra');
     if (this.wariant === 'kolory-szybko' && this.runda() === 0) {
+      this.czasPozostaly.set(12);
+      this.czasInterval = setInterval(() => this.czasPozostaly.update(v => Math.max(0, v - 1)), 1000);
       this.timeout = setTimeout(() => { this.timeout = null; this.zakoncz(false); }, 12_000);
     }
     if (this.wariant === 'kolory-ruchome' && this.ruchInterval === null) {
