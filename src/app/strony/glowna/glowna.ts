@@ -16,7 +16,6 @@ export class Glowna implements OnInit, OnDestroy {
   readonly losowaMinigra = signal<MiniGra>(WSZYSTKIE_GRY[1]);
   readonly uruchamianaGra = signal<string | null>(null);
   readonly zmianaZestawu = signal(false);
-  readonly codzienneWyzwanie = WSZYSTKIE_GRY.find(gra => gra.slug === 'czas-reakcji')!;
 
   private zegar: ReturnType<typeof setTimeout> | undefined;
   private opoznienie: ReturnType<typeof setTimeout> | undefined;
@@ -45,7 +44,12 @@ export class Glowna implements OnInit, OnDestroy {
   }
 
   private losujGry(): void {
-    const pula = [...WSZYSTKIE_GRY].sort(() => Math.random() - 0.5);
+    // Fisher–Yates: każda kolejność jest równie prawdopodobna.
+    const pula = [...WSZYSTKIE_GRY];
+    for (let i = pula.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pula[i], pula[j]] = [pula[j], pula[i]];
+    }
     const wybrane = pula.slice(0, 4);
     const pozostale = pula.slice(4);
 
