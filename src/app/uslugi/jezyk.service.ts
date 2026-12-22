@@ -1605,6 +1605,7 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / PRUEBA',
 'TA MINIGRA JEST W PRZYGOTOWANIU':'ESTE MINIJUEGO ESTÁ EN DESARROLLO',
 'Wyzwanie':'Desafío',
+"Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.":"Elige la longitud del texto y vuelve a escribirlo con rapidez y precisión. Cada carácter incorrecto cuenta, incluso si lo corriges con Retroceso.",
 };
 TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
 
@@ -1692,6 +1693,7 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 '3. Zareaguj jak najszybciej':'3. Réagissez le plus vite possible',
 'TA MINIGRA JEST W PRZYGOTOWANIU':'CE MINI-JEU EST EN COURS DE DÉVELOPPEMENT',
 'Wyzwanie':'Défi',
+'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / TEST',
 };
 TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
 
@@ -1779,6 +1781,7 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 '3. Zareaguj jak najszybciej':'3. जितनी जल्दी हो सके प्रतिक्रिया दें',
 'TA MINIGRA JEST W PRZYGOTOWANIU':'यह मिनी-गेम अभी विकसित किया जा रहा है',
 'Wyzwanie':'चुनौती',
+'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / TEST',
 };
 TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
 
@@ -1866,6 +1869,7 @@ const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
 '3. Zareaguj jak najszybciej':'3. 尽快做出反应',
 'TA MINIGRA JEST W PRZYGOTOWANIU':'此小游戏仍在开发中',
 'Wyzwanie':'挑战',
+'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / TEST',
 };
 TLUMACZENIA.zh = { ...(TLUMACZENIA.zh ?? {}), ...TLUMACZENIA_MINIGIER_ZH };
 
