@@ -1,6 +1,6 @@
 <app-nawigacja />
 <app-dekoracje />
-<main>
+<main class="kartka">
   <h1>{{ tl.t('Nowości') }}</h1>
   @for (w of wpisy; track w.tytul) {
     <article><h2>{{ tl.t(w.tytul) }}</h2><p>{{ tl.t(w.opis) }}</p></article>

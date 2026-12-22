@@ -1,4 +1,4 @@
-:host { display: none; }
+:host { display: contents; }
 svg { position: fixed; left: 8px; width: clamp(52px, calc((100vw - 1180px) / 2), 120px); pointer-events: none; z-index: 1; }
 svg.prawa { left: auto; right: 8px; }
-@media (min-width: 1300px) { :host { display: contents; } }
+@media (max-width: 1299px) { svg { display: none; } }

@@ -3,3 +3,7 @@ h1 { font-family: 'Kalam', cursive; color: #c8202f; }
 h2 { font-family: 'Kalam', cursive; font-size: 24px; margin: 24px 0 4px; }
 p { font-size: 18px; line-height: 32px; margin: 0; }
 @media (max-width: 800px) { main { margin: 24px 12px; } }
+
+/* Tryb ciemny: przygaszona kartka */
+:host-context(html.motyw-ciemny) main { color: #d5ddd6; background: linear-gradient(90deg, transparent 36px, rgb(220 90 100 / .35) 36px 38px, transparent 38px), repeating-linear-gradient(transparent 0 31px, rgb(140 180 230 / .1) 31px 32px), #1b2420; }
+:host-context(html.motyw-ciemny) h1 { color: #ff8a93; }

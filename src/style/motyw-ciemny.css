@@ -83,7 +83,7 @@ html.motyw-ciemny :is(.link-prosty,.link-wszystkie,.naglowek-historii>a,.wersja-
 html.motyw-ciemny .karta-gry{background:rgba(38,32,48,.96)!important;color:#f8f5ed!important}
 html.motyw-ciemny .karta-dnia{background:#397153!important}
 html.motyw-ciemny .karta-dnia h2,html.motyw-ciemny .karta-dnia>p{color:#fff!important}
-html.motyw-ciemny .dolny-pasek{background:#244129!important;border-color:#6b9572!important}
+html.motyw-ciemny .dolny-pasek{background:#244129!important}
 html.motyw-ciemny .dolny-pasek p:last-child{color:#d2e7d6!important}
 html.motyw-ciemny .hero h1 em{color:#ffe5a9!important}
 html.motyw-ciemny .karta-katalogu h2,html.motyw-ciemny .karta-dol strong{color:#f8f5ed!important}

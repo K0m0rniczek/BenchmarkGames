@@ -1,3 +1,4 @@
+<div class="opady" aria-hidden="true"></div>
 @for (o of ozdoby; track $index) {
   <svg viewBox="0 0 100 120" aria-hidden="true" [class.prawa]="o.strona === 'p'" [style.top.%]="o.gora" [style.rotate.deg]="o.obrot">
     @switch (o.typ) {
