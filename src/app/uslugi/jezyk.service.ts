@@ -1688,6 +1688,66 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 };
 TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
 
+
+const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
+'Próba zręczności':'时机挑战','Zatrzymaj obracający się wskaźnik w wyznaczonej strefie pierścienia.':'在指针转到圆环标记区域时按下按钮。',
+'Układanka 15':'数字华容道','Ułóż ponumerowane kafelki w prawidłowej kolejności.':'将编号方块按正确顺序排列。',
+'Sekwencja rytmu':'节奏序列','Odtwórz sekwencję dźwięków i kliknięć.':'重复声音和点击的顺序。',
+'Unikaj przeszkód':'躲避障碍','Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.':'躲避一连串移动障碍并保持专注。',
+'MINIGRA / TRENING':'小游戏 / 练习','Gotowy na próbę?':'准备好了吗？','Rozpocznij grę':'开始游戏',
+'ZADANIE WYKONANE':'挑战完成','PRÓBA NIEUDANA':'挑战失败','Świetna robota!':'做得好！',
+'Wynik zapisano w dzisiejszym wyzwaniu.':'成绩已记录到今日挑战中。','Zagraj ponownie':'再玩一次','Runda':'回合',
+'Zapamiętaj podświetlone pola.':'记住亮起的方格。','Odtwórz układ, zaznaczając odpowiednie pola.':'选择正确的方格来还原图案。',
+'Pole':'方格','Zaznacz pola, a potem sprawdź odpowiedź.':'选好方格后检查答案。','Sprawdź układ':'检查图案',
+'Zapamiętaj ten ciąg':'记住这串数字','Wpisz zapamiętany ciąg cyfr.':'输入你记住的数字序列。','Sprawdź ciąg':'检查序列',
+'Wybierz treść słowa, nie kolor czcionki.':'选择单词内容，而不是字体颜色。','Wybierz kolor czcionki, ignorując treść słowa.':'忽略单词内容，选择字体颜色。',
+'Czerwony':'红色','Niebieski':'蓝色','Zielony':'绿色','Żółty':'黄色','Klikaj cel, gdy się pojawi. Nie trafiaj w pułapkę.':'目标出现时点击它。不要点到陷阱。',
+'Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.':'指针进入标记区域时按下按钮。','Zatrzymaj wskazówkę':'停止指针','ZATRZYMAJ!':'停止！',
+'Zapamiętaj zdanie. Za chwilę zniknie.':'记住这句话，它很快就会消失。','Przepisz zdanie dokładnie tak, jak je zapamiętałeś.':'准确输入你记住的句子。',
+'Dopuszczalne pudła':'允许失误次数','Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.':'在时间结束前命中规定数量的目标。失误次数有限。',
+'Trafiono wszystkie wymagane cele.':'已命中所有规定目标。','Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.':'未能在时间结束或达到失误上限前命中足够的目标。',
+'1. Traf w wymagane cele':'1. 命中规定目标','2. Nie przekrocz limitu pudeł':'2. 不要超过失误上限',
+'tolerancja ±{tolerance} ms · {attempts} próby':'容差 ±{tolerance} 毫秒 · {attempts} 次尝试','Świetnie! Trafiłeś w tolerancję ±{tolerance} ms.':'很好！你的结果在 ±{tolerance} 毫秒容差范围内。',
+'Zatrzymaj licznik jak najbliżej 3 sekund. Masz 3 próby, a tolerancja wynosi ±100 ms.':'尽量在3秒时停止计时。你有3次机会，容差为±100毫秒。',
+'Cel to 2 sekundy. Masz 3 próby, a tolerancja wynosi ±120 ms.':'目标是2秒。你有3次机会，容差为±120毫秒。',
+'Cel to 4 sekundy. Masz tylko 2 próby, a tolerancja wynosi ±80 ms.':'目标是4秒。你只有2次机会，容差为±80毫秒。',
+'Kliknij przycisk, poczekaj na sygnał i zatrzymaj licznik blisko wskazanego czasu.':'启动计时器，等待信号，并尽量在指定时间停止。',
+'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować 2 razy.':'命中10个目标，每次命中后目标都会变小。你有45秒时间，最多允许失误2次。',
+'Traf 8 małych celów w 35 sekund. Nie możesz spudłować ani razu.':'在35秒内命中8个小目标，不能失误。',
+'Traf 12 celów w 40 sekund. Możesz spudłować najwyżej 2 razy.':'在40秒内命中12个目标，最多允许失误2次。',
+'Celuj w środek pojawiających się celów i pilnuj limitu czasu oraz pudeł.':'瞄准每个目标的中心，并留意时间和失误次数。',
+'Podgląd układu trwa tylko chwilę. Zapamiętaj pola w pół sekundy.':'图案只显示很短时间。请在半秒内记住方格。',
+'Po podglądzie wybierz lustrzane odbicie zapamiętanego układu.':'预览结束后，选择记忆图案的镜像。',
+'Możesz popełnić jedną pomyłkę przy odtwarzaniu układu.':'还原图案时允许犯一次错误。',
+'Zapamiętaj podświetlone pola i odtwórz ich położenie.':'记住亮起的方格并还原它们的位置。',
+'Ciąg cyfr będzie widoczny krócej niż zwykle.':'数字序列的显示时间会比平时更短。',
+'Wpisz zapamiętany ciąg od końca do początku.':'请倒序输入记住的数字序列。',
+'Zapamiętaj ciąg, w którym żadna cyfra się nie powtarza.':'记住一串不含重复数字的序列。',
+'Zapamiętaj ciąg cyfr, zanim zniknie z ekranu.':'在数字消失前记住它们。',
+'Na każdą odpowiedź masz mniej niż 2 sekundy.':'每道题的作答时间少于2秒。',
+'Tym razem wybieraj treść słowa, a nie kolor jego czcionki.':'这次请选择单词内容，而不是字体颜色。',
+'Odpowiedz na 12 pytań. Możesz popełnić tylko jeden błąd.':'回答12道题，只允许犯一次错误。',
+'Wybieraj właściwą odpowiedź, ignorując rozpraszające informacje.':'忽略干扰信息，选择正确答案。',
+'Przepisz zdanie bez żadnego błędu.':'准确无误地输入句子。',
+'Przepisz dłuższe zdanie, zachowując dokładność.':'准确输入较长的句子。',
+'Zapamiętaj zdanie. Po chwili zniknie i trzeba będzie wpisać je z pamięci.':'记住句子。它会消失，你需要凭记忆输入。',
+'Przepisz zdanie dokładnie i bez zbędnych przerw.':'准确输入句子，不要不必要地停顿。',
+'Znajdź pole o innym odcieniu pośród podobnych kolorów.':'在相似颜色中找出颜色不同的方格。',
+'Różnica odcienia jest bardzo niewielka. Pomyłka kończy próbę.':'颜色差异非常细微。一次失误就会结束挑战。',
+'Odmienne pole zmienia położenie. Obserwuj planszę.':'不同颜色的方格会改变位置。请留意棋盘。',
+'Znajdź 8 odmiennych pól, zanim minie 12 sekund.':'在12秒结束前找出8个不同的方格。',
+'Klikaj pojawiający się cel, zanim zniknie, i omijaj pułapki.':'在目标消失前点击它，并避开陷阱。',
+'Cel znika bardzo szybko. Traf 10 razy w 15 sekund.':'目标消失得很快。请在15秒内命中10次。',
+'Na planszy pojawią się pułapki. Nie klikaj czerwonych pól.':'棋盘上会出现陷阱。不要点击红色方格。',
+'Zdobądź 14 trafień bez żadnej pomyłki.':'连续命中14次，不允许失误。',
+'Strefa trafienia jest bardzo wąska. Zdobądź 5 trafień.':'命中区域非常窄。请命中5次。',
+'Na pierścieniu pojawią się dwie strefy trafienia.':'圆环上会出现两个命中区域。',
+'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'指针会反方向旋转。请命中5次。',
+'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'准确性、节奏和专注有助于每次练习取得更好的成绩。',
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'稳定的节奏有助于快速而准确地打字。'
+};
+TLUMACZENIA.zh = { ...(TLUMACZENIA.zh ?? {}), ...TLUMACZENIA_MINIGIER_ZH };
+
 @Injectable({ providedIn: 'root' })
 export class JezykService {
   private readonly platformId = inject(PLATFORM_ID);
