@@ -1447,6 +1447,67 @@ for (const kod of Object.keys(DODATKOWE_TLUMACZENIA) as KodJezyka[]) {
   TLUMACZENIA[kod] = { ...(TLUMACZENIA[kod] ?? {}), ...DODATKOWE_TLUMACZENIA[kod]! };
 }
 
+
+const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
+'Próba zręczności':'Skill Check','Zatrzymaj obracający się wskaźnik w wyznaczonej strefie pierścienia.':'Stop the rotating pointer inside the marked ring zone.',
+'Układanka 15':'15 Puzzle','Ułóż ponumerowane kafelki w prawidłowej kolejności.':'Arrange the numbered tiles in the correct order.',
+'Sekwencja rytmu':'Rhythm Sequence','Odtwórz sekwencję dźwięków i kliknięć.':'Repeat the sequence of sounds and taps.',
+'Unikaj przeszkód':'Obstacle Run','Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.':'Navigate moving obstacles and stay focused.',
+'MINIGRA / TRENING':'MINI-GAME / PRACTICE','Gotowy na próbę?':'Ready for a round?','Rozpocznij grę':'Start game',
+'ZADANIE WYKONANE':'TASK COMPLETED','PRÓBA NIEUDANA':'ATTEMPT FAILED','Świetna robota!':'Great job!',
+'Wynik zapisano w dzisiejszym wyzwaniu.':'Your result has been recorded in today’s challenge.','Zagraj ponownie':'Play again','Runda':'Round',
+'Zapamiętaj podświetlone pola.':'Memorise the highlighted squares.','Odtwórz układ, zaznaczając odpowiednie pola.':'Recreate the pattern by selecting the correct squares.',
+'Pole':'Tile','Zaznacz pola, a potem sprawdź odpowiedź.':'Select the squares, then check your answer.','Sprawdź układ':'Check pattern',
+'Zapamiętaj ten ciąg':'Memorise this sequence','Wpisz zapamiętany ciąg cyfr.':'Enter the sequence of digits you memorised.','Sprawdź ciąg':'Check sequence',
+'Wybierz treść słowa, nie kolor czcionki.':'Choose the word itself, not the font colour.','Wybierz kolor czcionki, ignorując treść słowa.':'Choose the font colour, ignoring the word itself.',
+'Czerwony':'Red','Niebieski':'Blue','Zielony':'Green','Żółty':'Yellow','Klikaj cel, gdy się pojawi. Nie trafiaj w pułapkę.':'Click the target when it appears. Avoid the trap.',
+'Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.':'Press the button when the pointer enters the marked zone.','Zatrzymaj wskazówkę':'Stop the pointer','ZATRZYMAJ!':'STOP!',
+'Zapamiętaj zdanie. Za chwilę zniknie.':'Memorise the sentence. It will disappear shortly.','Przepisz zdanie dokładnie tak, jak je zapamiętałeś.':'Type the sentence exactly as you remember it.',
+'Dopuszczalne pudła':'Allowed misses','Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.':'Hit the required number of targets before time runs out. Misses are limited.',
+'Trafiono wszystkie wymagane cele.':'All required targets were hit.','Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.':'You did not hit enough targets before time ran out or the miss limit was reached.',
+'1. Traf w wymagane cele':'1. Hit the required targets','2. Nie przekrocz limitu pudeł':'2. Stay within the miss limit',
+'tolerancja ±{tolerance} ms · {attempts} próby':'tolerance: ±{tolerance} ms · {attempts} attempts','Świetnie! Trafiłeś w tolerancję ±{tolerance} ms.':'Great! You hit the ±{tolerance} ms tolerance window.',
+'Zatrzymaj licznik jak najbliżej 3 sekund. Masz 3 próby, a tolerancja wynosi ±100 ms.':'Stop the timer as close to 3 seconds as possible. You have 3 attempts and a ±100 ms tolerance.',
+'Cel to 2 sekundy. Masz 3 próby, a tolerancja wynosi ±120 ms.':'The target is 2 seconds. You have 3 attempts and a ±120 ms tolerance.',
+'Cel to 4 sekundy. Masz tylko 2 próby, a tolerancja wynosi ±80 ms.':'The target is 4 seconds. You have only 2 attempts and a ±80 ms tolerance.',
+'Kliknij przycisk, poczekaj na sygnał i zatrzymaj licznik blisko wskazanego czasu.':'Start the timer, wait, then stop it as close as possible to the target time.',
+'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować 2 razy.':'Hit 10 targets that shrink after each hit. You have 45 seconds and may miss twice.',
+'Traf 8 małych celów w 35 sekund. Nie możesz spudłować ani razu.':'Hit 8 small targets in 35 seconds without a single miss.',
+'Traf 12 celów w 40 sekund. Możesz spudłować najwyżej 2 razy.':'Hit 12 targets in 40 seconds. You may miss no more than twice.',
+'Celuj w środek pojawiających się celów i pilnuj limitu czasu oraz pudeł.':'Aim for the centre of each target and watch the time and miss limits.',
+'Podgląd układu trwa tylko chwilę. Zapamiętaj pola w pół sekundy.':'The pattern is shown very briefly. Memorise it in half a second.',
+'Po podglądzie wybierz lustrzane odbicie zapamiętanego układu.':'After the preview, select the mirror image of the pattern.',
+'Możesz popełnić jedną pomyłkę przy odtwarzaniu układu.':'You may make one mistake when recreating the pattern.',
+'Zapamiętaj podświetlone pola i odtwórz ich położenie.':'Memorise the highlighted squares and recreate their positions.',
+'Ciąg cyfr będzie widoczny krócej niż zwykle.':'The digit sequence will be visible for less time than usual.',
+'Wpisz zapamiętany ciąg od końca do początku.':'Enter the memorised sequence backwards.',
+'Zapamiętaj ciąg, w którym żadna cyfra się nie powtarza.':'Memorise a sequence in which no digit is repeated.',
+'Zapamiętaj ciąg cyfr, zanim zniknie z ekranu.':'Memorise the digits before they disappear.',
+'Na każdą odpowiedź masz mniej niż 2 sekundy.':'You have less than 2 seconds for each answer.',
+'Tym razem wybieraj treść słowa, a nie kolor jego czcionki.':'This time, choose the word itself rather than its font colour.',
+'Odpowiedz na 12 pytań. Możesz popełnić tylko jeden błąd.':'Answer 12 questions. You may make only one mistake.',
+'Wybieraj właściwą odpowiedź, ignorując rozpraszające informacje.':'Choose the correct answer while ignoring distracting information.',
+'Przepisz zdanie bez żadnego błędu.':'Retype the sentence without any mistakes.',
+'Przepisz dłuższe zdanie, zachowując dokładność.':'Retype a longer sentence while staying accurate.',
+'Zapamiętaj zdanie. Po chwili zniknie i trzeba będzie wpisać je z pamięci.':'Memorise the sentence. It will disappear, and you will need to type it from memory.',
+'Przepisz zdanie dokładnie i bez zbędnych przerw.':'Retype the sentence accurately and without unnecessary pauses.',
+'Przepisz zdanie dokładnie i bez zbędnych przerw.':'Retype the sentence accurately and without unnecessary pauses.',
+'Znajdź pole o innym odcieniu pośród podobnych kolorów.':'Find the tile with a different shade among similar colours.',
+'Różnica odcienia jest bardzo niewielka. Pomyłka kończy próbę.':'The shade difference is tiny. One mistake ends the attempt.',
+'Odmienne pole zmienia położenie. Obserwuj planszę.':'The odd tile changes position. Keep watching the board.',
+'Znajdź 8 odmiennych pól, zanim minie 12 sekund.':'Find 8 different tiles before 12 seconds run out.',
+'Klikaj pojawiający się cel, zanim zniknie, i omijaj pułapki.':'Click the target before it disappears and avoid the traps.',
+'Cel znika bardzo szybko. Traf 10 razy w 15 sekund.':'The target disappears quickly. Hit it 10 times in 15 seconds.',
+'Na planszy pojawią się pułapki. Nie klikaj czerwonych pól.':'Traps will appear on the board. Do not click the red tiles.',
+'Zdobądź 14 trafień bez żadnej pomyłki.':'Get 14 hits without making a mistake.',
+'Strefa trafienia jest bardzo wąska. Zdobądź 5 trafień.':'The hit zone is very narrow. Score 5 hits.',
+'Na pierścieniu pojawią się dwie strefy trafienia.':'Two hit zones will appear on the ring.',
+'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'The pointer rotates in the opposite direction. Score 5 hits.',
+'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'Accuracy, rhythm and focus help you achieve better results in every practice session.',
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'A steady rhythm helps you type quickly and accurately.'
+};
+TLUMACZENIA.en = { ...(TLUMACZENIA.en ?? {}), ...TLUMACZENIA_MINIGIER_EN };
+
 @Injectable({ providedIn: 'root' })
 export class JezykService {
   private readonly platformId = inject(PLATFORM_ID);
