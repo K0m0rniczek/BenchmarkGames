@@ -156,11 +156,11 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const bok = this.rozmiarSiatkiKwadratow();
     const liczba = Math.min(bok * bok - 1, 3 + this.runda());
     const pula = Array.from({ length: bok * bok }, (_, i) => i);
-    this.polaKwadratow.set(pula);
     for (let i = pula.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [pula[i], pula[j]] = [pula[j], pula[i]];
     }
+    this.polaKwadratow.set(pula);
     const wzor = pula.slice(0, liczba);
     this.wzorPodgladu.set(wzor);
     this.wzorDocelowy = this.wariant === 'kwadraty-lustro'
@@ -376,7 +376,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const kat = this.katWskazowki();
     const trafienie = this.katyCelu().some(cel => {
       const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
-      return roznica <= (this.wariant === 'skillcheck-waski' ? 3.5 : 7);
+      return roznica <= (this.wariant === 'skillcheck-waski' ? 2.5 : 5);
     });
     if (trafienie) {
       this.trafieniaSkill.update(v => v + 1);
