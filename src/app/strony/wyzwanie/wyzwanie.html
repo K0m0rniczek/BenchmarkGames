@@ -59,10 +59,10 @@
           <app-trener-celnosci [trybWyzwania]="true" [wariantWyzwania]="gra.wariant"
             [wymaganeTrafienia]="gra.wymaganeTrafienia ?? 10"
             [limitCzasuWyzwania]="gra.limitCzasu ?? 45"
-            [dopuszczalnePudla]="gra.dopuszczalnePudla ?? 2"
+            [dopuszczalnePudla]="gra.dopuszczalnePudla ?? 2" [restartToken]="restartToken()"
             (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         } @else {
-          <app-minigra-rozgrywka [slug]="gra.slug" [wariant]="gra.wariant" [trybWyzwania]="true"
+          <app-minigra-rozgrywka [slug]="gra.slug" [wariant]="gra.wariant" [trybWyzwania]="true" [restartToken]="restartToken()"
             (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         }
         @if (gra.ukonczona && !zakonczone()) {
