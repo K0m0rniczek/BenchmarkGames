@@ -1506,6 +1506,16 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'Accuracy, rhythm and focus help you achieve better results in every practice session.',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'A steady rhythm helps you type quickly and accurately.'
 'Czas':'Time',
+'MINIGRY':'MINI-GAMES',
+'Historia pozostałych minigier':'Other mini-game history',
+'Gra':'Game',
+'Status':'Status',
+'Ukończono':'Completed',
+'Nie udało się':'Unsuccessful',
+'Brak wyników z pozostałych minigier':'No results from other mini-games yet',
+'Ukończ minigrę, a jej wynik pojawi się tutaj.':'Complete a mini-game and its result will appear here.',
+'Przejdź do katalogu gier →':'Go to the game library →',
+'Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.':'This mini-game is still in development. Its card remains in the library as a preview of a future mechanic.',
 };
 TLUMACZENIA.en = { ...(TLUMACZENIA.en ?? {}), ...TLUMACZENIA_MINIGIER_EN };
 
@@ -1567,6 +1577,16 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La precisión, el ritmo y la concentración ayudan a lograr mejores resultados en cada sesión.',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un ritmo constante ayuda a escribir con rapidez y precisión.'
 'Czas':'Tiempo',
+'MINIGRY':'MINIJUEGOS',
+'Historia pozostałych minigier':'Historial de otros minijuegos',
+'Gra':'Juego',
+'Status':'Estado',
+'Ukończono':'Completado',
+'Nie udało się':'No completado',
+'Brak wyników z pozostałych minigier':'Todavía no hay resultados de otros minijuegos',
+'Ukończ minigrę, a jej wynik pojawi się tutaj.':'Completa un minijuego y el resultado aparecerá aquí.',
+'Przejdź do katalogu gier →':'Ir al catálogo de juegos →',
+'Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.':'Este minijuego todavía está en desarrollo. Su tarjeta permanece en el catálogo como adelanto de una futura mecánica.',
 };
 TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
 
@@ -1628,6 +1648,16 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La précision, le rythme et la concentration aident à obtenir de meilleurs résultats à chaque séance.',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un rythme régulier aide à écrire vite et précisément.'
 'Czas':'Temps',
+'MINIGRY':'MINI-JEUX',
+'Historia pozostałych minigier':'Historique des autres mini-jeux',
+'Gra':'Jeu',
+'Status':'Statut',
+'Ukończono':'Terminé',
+'Nie udało się':'Échec',
+'Brak wyników z pozostałych minigier':'Aucun résultat des autres mini-jeux pour le moment',
+'Ukończ minigrę, a jej wynik pojawi się tutaj.':'Terminez un mini-jeu pour voir son résultat ici.',
+'Przejdź do katalogu gier →':'Accéder au catalogue de jeux →',
+'Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.':'Ce mini-jeu est encore en développement. Sa carte reste dans le catalogue comme aperçu d’une future mécanique.',
 };
 TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
 
@@ -1689,6 +1719,16 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'सटीकता, लय और एकाग्रता हर अभ्यास में बेहतर परिणाम पाने में मदद करते हैं।',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'स्थिर लय तेज़ और सटीक टाइपिंग में मदद करती है।'
 'Czas':'समय',
+'MINIGRY':'मिनी-गेम',
+'Historia pozostałych minigier':'अन्य मिनी-गेम का इतिहास',
+'Gra':'खेल',
+'Status':'स्थिति',
+'Ukończono':'पूरा हुआ',
+'Nie udało się':'असफल',
+'Brak wyników z pozostałych minigier':'अन्य मिनी-गेम के परिणाम अभी उपलब्ध नहीं हैं',
+'Ukończ minigrę, a jej wynik pojawi się tutaj.':'मिनी-गेम पूरा करें और उसका परिणाम यहाँ दिखाई देगा।',
+'Przejdź do katalogu gier →':'गेम सूची पर जाएँ →',
+'Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.':'यह मिनी-गेम अभी तैयार किया जा रहा है। इसकी सूची भविष्य की नई गेम सुविधा का पूर्वावलोकन है।',
 };
 TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
 
@@ -1750,6 +1790,16 @@ const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'准确性、节奏和专注有助于每次练习取得更好的成绩。',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'稳定的节奏有助于快速而准确地打字。'
 'Czas':'时间',
+'MINIGRY':'小游戏',
+'Historia pozostałych minigier':'其他小游戏记录',
+'Gra':'游戏',
+'Status':'状态',
+'Ukończono':'已完成',
+'Nie udało się':'未完成',
+'Brak wyników z pozostałych minigier':'暂无其他小游戏成绩',
+'Ukończ minigrę, a jej wynik pojawi się tutaj.':'完成一款小游戏后，成绩会显示在这里。',
+'Przejdź do katalogu gier →':'前往游戏目录 →',
+'Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.':'这款小游戏仍在开发中。目录中的卡片是未来新玩法的预览。',
 };
 TLUMACZENIA.zh = { ...(TLUMACZENIA.zh ?? {}), ...TLUMACZENIA_MINIGIER_ZH };
 
