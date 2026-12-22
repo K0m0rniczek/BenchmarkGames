@@ -5,6 +5,7 @@ import { WSZYSTKIE_GRY } from '../../dane/gry';
 import { WynikiService } from '../../uslugi/wyniki.service';
 import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
 import { TrenerCelnosci } from './trener-celnosci/trener-celnosci';
+import { MinigraRozgrywka } from './minigry/minigra-rozgrywka';
 import { JezykService, type KodJezyka } from '../../uslugi/jezyk.service';
 
 type StanReakcji = 'start' | 'czekanie' | 'teraz' | 'zaWczesnie' | 'wynik';
@@ -64,7 +65,7 @@ const TEKSTY: Record<DlugoscTekstu, string[]> = {
 
 @Component({
   selector: 'app-gra',
-  imports: [RouterLink, Nawigacja, ObslugaSpacji, TrenerCelnosci],
+  imports: [RouterLink, Nawigacja, ObslugaSpacji, TrenerCelnosci, MinigraRozgrywka],
   templateUrl: './gra.html',
   styleUrls: ['./gra-wspolne.css', './gra-czas-reakcji.css', './gra-szybkosc-pisania.css']
 })
@@ -126,6 +127,11 @@ export class Gra implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void { if (this.timer) clearTimeout(this.timer); }
+
+  czyMinigraSpecjalna(): boolean {
+    return ['pamiec-kwadraty', 'pamiec-liczb', 'test-stroopa', 'roznica-kolorow',
+      'uderz-krecika', 'skill-check'].includes(this.slug());
+  }
 
   obsluzSpacje(): void {
     if (!this.czyCzasReakcji()) return;
