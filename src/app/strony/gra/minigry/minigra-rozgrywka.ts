@@ -245,7 +245,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
         if (this.stan() !== 'gra') return;
         const polaNowe = [...this.polaKolorow()];
         const poprzedni = this.celKoloru();
-        const nastepny = Math.floor(Math.random() * polaNowe.length);
+        let nastepny = Math.floor(Math.random() * polaNowe.length);
+        while (nastepny === poprzedni) nastepny = Math.floor(Math.random() * polaNowe.length);
         polaNowe[poprzedni] = this.bazowyKolor;
         polaNowe[nastepny] = this.specjalnyKolor;
         this.polaKolorow.set(polaNowe);
