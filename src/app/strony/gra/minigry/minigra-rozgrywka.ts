@@ -56,7 +56,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly katWskazowki = signal(0);
   readonly katyCelu = signal<number[]>([110]);
   readonly szerokoscStrefySkill = signal(40);
-  readonly promienStrefySkill = 90;
+  readonly promienStrefySkill = 82;
   readonly gruboscStrefySkill = signal(22);
   readonly trafieniaSkill = signal(0);
   readonly pudlaSkill = signal(0);
@@ -69,7 +69,10 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   private odpowiedzTimeout: ReturnType<typeof setTimeout> | null = null;
   private krecikRuchTimeout: ReturnType<typeof setTimeout> | null = null;
   private efektTrafieniaTimeout: ReturnType<typeof setTimeout> | null = null;
-  private interval: ReturnType<typeof setInterval> | null = null;
+  private skillFrameId: number | null = null;
+  private skillAngleAt = 0;
+  private skillTimeAt = 0;
+  private skillSpeed = 210;
   private ruchInterval: ReturnType<typeof setInterval> | null = null;
   private czasInterval: ReturnType<typeof setInterval> | null = null;
   private wyemitowanoWynik = false;
@@ -362,13 +365,14 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.gruboscStrefySkill.set(22);
     this.pudlaSkill.set(0);
     this.kierunekWskazowki.set(this.wariant === 'skillcheck-odwrotnie' ? -1 : 1);
-    this.katWskazowki.set(Math.floor(Math.random() * 360));
+    const startowyKat = Math.floor(Math.random() * 360);
+    this.skillAngleAt = startowyKat;
+    this.skillTimeAt = performance.now();
+    this.skillSpeed = 210;
+    this.katWskazowki.set(startowyKat);
     this.losujStrefySkillCheck();
     this.stan.set('gra');
-    this.interval = setInterval(() => {
-      const predkosc = Math.min(9.5, 3.2 + this.trafieniaSkill() * 0.9);
-      this.katWskazowki.update(kat => (kat + this.kierunekWskazowki() * predkosc + 360) % 360);
-    }, 16);
+    this.uruchomPetleSkillCheck();
   }
 
   private losujStrefySkillCheck(): void {
@@ -377,19 +381,46 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       ? [pierwsza, (pierwsza + 155) % 360] : [pierwsza]);
   }
 
-  sciezkaStrefySkill(kat: number): string {
+  private sciezkaLukuSkill(kat: number, szerokosc: number): string {
     const promien = this.promienStrefySkill;
-    const polowa = this.szerokoscStrefySkill() / 2;
     const punkt = (stopnie: number) => {
       const radiany = stopnie * Math.PI / 180;
-      return {
-        x: 140 - promien * Math.sin(radiany),
-        y: 140 + promien * Math.cos(radiany)
-      };
+      return { x: 140 - promien * Math.sin(radiany), y: 140 + promien * Math.cos(radiany) };
     };
-    const start = punkt(kat - polowa);
-    const koniec = punkt(kat + polowa);
-    return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${promien} ${promien} 0 0 1 ${koniec.x.toFixed(2)} ${koniec.y.toFixed(2)}`;
+    const start = punkt(kat - szerokosc / 2);
+    const koniec = punkt(kat + szerokosc / 2);
+    return `M ${start.x.toFixed(3)} ${start.y.toFixed(3)} A ${promien} ${promien} 0 0 1 ${koniec.x.toFixed(3)} ${koniec.y.toFixed(3)}`;
+  }
+
+  sciezkaStrefySkill(kat: number): string {
+    return this.sciezkaLukuSkill(kat, this.szerokoscStrefySkill());
+  }
+
+  sciezkaAkcentuSkill(kat: number): string {
+    const polowa = this.szerokoscStrefySkill() / 2;
+    return this.sciezkaLukuSkill(kat + polowa - 3, 5);
+  }
+
+  private aktualnyKatSkill(czas = performance.now()): number {
+    const przesuniecie = this.kierunekWskazowki() * this.skillSpeed * (czas - this.skillTimeAt) / 1000;
+    return ((this.skillAngleAt + przesuniecie) % 360 + 360) % 360;
+  }
+
+  private uruchomPetleSkillCheck(): void {
+    const klatka = () => {
+      if (this.stan() !== 'gra' || this.slug !== 'skill-check') return;
+      this.katWskazowki.set(this.aktualnyKatSkill());
+      this.skillFrameId = requestAnimationFrame(klatka);
+    };
+    this.skillFrameId = requestAnimationFrame(klatka);
+  }
+
+  private zakotwiczKatSkill(czas = performance.now()): number {
+    const kat = this.aktualnyKatSkill(czas);
+    this.skillAngleAt = kat;
+    this.skillTimeAt = czas;
+    this.katWskazowki.set(kat);
+    return kat;
   }
 
   czyTrafienieSkill(kat: number, cel: number): boolean {
@@ -400,7 +431,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
 
   kliknijSkillCheck(): void {
     if (this.stan() !== 'gra') return;
-    const kat = this.katWskazowki();
+    const teraz = performance.now();
+    const kat = this.zakotwiczKatSkill(teraz);
     const trafienie = this.katyCelu().some(cel => this.czyTrafienieSkill(kat, cel));
     if (trafienie) {
       this.trafieniaSkill.update(v => v + 1);
@@ -408,6 +440,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       const zmniejszenie = this.wariant === 'skillcheck-waski' ? 2.8 : 2.4;
       this.szerokoscStrefySkill.update(v => Math.max(8, v - zmniejszenie));
       this.gruboscStrefySkill.update(v => Math.max(8, v - 1.8));
+      this.skillSpeed = Math.min(620, this.skillSpeed + 32);
       this.kierunekWskazowki.update(kierunek => kierunek * -1);
       if (this.trybWyzwania && this.trafieniaSkill() >= 5) { this.zakoncz(true); return; }
       this.losujStrefySkillCheck();
@@ -470,6 +503,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.polaKolorow.set([]); this.pozycjaKrecika.set(-1); this.pozycjaPulapki.set(-1);
     this.trafieniaKrecika.set(0); this.trafionePoleKrecika.set(-1); this.poprzedniaPozycjaKrecika = -1;
     this.trafieniaSkill.set(0); this.szerokoscStrefySkill.set(40); this.gruboscStrefySkill.set(22); this.pudlaSkill.set(0);
+    this.skillAngleAt = 0; this.skillTimeAt = 0; this.skillSpeed = 210;
     this.wpisanyTekst.set(''); this.bledyPisania.set(0); this.czasPozostaly.set(20);
   }
 
@@ -489,10 +523,11 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     if (this.odpowiedzTimeout !== null) clearTimeout(this.odpowiedzTimeout);
     if (this.krecikRuchTimeout !== null) clearTimeout(this.krecikRuchTimeout);
     if (this.efektTrafieniaTimeout !== null) clearTimeout(this.efektTrafieniaTimeout);
-    if (this.interval !== null) clearInterval(this.interval);
+    if (this.skillFrameId !== null) cancelAnimationFrame(this.skillFrameId);
     if (this.ruchInterval !== null) clearInterval(this.ruchInterval);
     if (this.czasInterval !== null) clearInterval(this.czasInterval);
     this.timeout = this.odpowiedzTimeout = this.krecikRuchTimeout = this.efektTrafieniaTimeout = null;
-    this.interval = this.ruchInterval = this.czasInterval = null;
+    this.skillFrameId = null;
+    this.ruchInterval = this.czasInterval = null;
   }
 }
