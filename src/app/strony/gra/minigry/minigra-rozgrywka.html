@@ -26,15 +26,21 @@
     <div class="pasek-postepu-minigry">
       <span>{{ tl.t('Runda') }} {{ runda() + 1 }}</span>
       @if (slug === 'uderz-krecika') {
-        <span>{{ tl.t('Trafienia') }}: {{ trafieniaKrecika() }}/{{ wariant === 'krecik-seria' ? 14 : 10 }}</span>
-        <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span>
+        <span>{{ tl.t('Trafienia') }}: {{ trafieniaKrecika() }}@if (trybWyzwania) { /{{ wariant === 'krecik-seria' ? 14 : 10 }} }</span>
+        @if (trybWyzwania) { <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span> }
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
       } @else if (slug === 'skill-check') {
-        <span>{{ tl.t('Trafienia') }}: {{ trafieniaSkill() }}/5</span>
+        <span>{{ tl.t('Trafienia') }}: {{ trafieniaSkill() }}@if (trybWyzwania) { /5 }</span>
         <span>{{ tl.t('Pudła') }}: {{ pudlaSkill() }}/3</span>
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+      } @else if (slug === 'test-stroopa') {
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+        <span>{{ tl.t('Pudła') }}: {{ pudla() }}</span>
+        <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span>
       } @else if (slug === 'roznica-kolorow') {
         <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
         <span>{{ tl.t('Pudła') }}: {{ pudla() }}</span>
-        @if (wariant === 'kolory-szybko') { <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span> }
+        <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span>
       } @else {
         <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
       }
@@ -42,8 +48,9 @@
 
     @if (slug === 'pamiec-kwadraty') {
       <div class="opis-zadania">{{ tl.t(stan() === 'podglad' ? 'Zapamiętaj podświetlone pola.' : 'Odtwórz układ, zaznaczając odpowiednie pola.') }}</div>
-      <div class="siatka-kwadratow" [class.podglad]="stan() === 'podglad'">
-        @for (i of [0,1,2,3,4,5,6,7,8]; track i) {
+      <div class="siatka-kwadratow" [class.podglad]="stan() === 'podglad'"
+        [style.gridTemplateColumns]="'repeat(' + rozmiarSiatkiKwadratow() + ', minmax(0, 1fr))'">
+        @for (i of polaKwadratow(); track i) {
           <button type="button" [disabled]="stan() !== 'gra'"
             [class.podswietlony]="stan() === 'podglad' && wzorPodgladu().includes(i)"
             [class.zaznaczony]="stan() === 'gra' && zaznaczoneKwadraty().includes(i)"
@@ -59,11 +66,12 @@
     @if (slug === 'pamiec-liczb') {
       @if (stan() === 'podglad') {
         <p class="etykieta-minigry">{{ tl.t('Zapamiętaj ten ciąg') }}</p>
-        <div class="ciag-liczb">{{ ciagLiczb() }}</div>
+        <div class="ciag-liczb" (copy)="$event.preventDefault()" (contextmenu)="$event.preventDefault()">{{ ciagLiczb() }}</div>
       } @else {
         <p class="instrukcja-minigry">{{ tl.t('Wpisz zapamiętany ciąg cyfr.') }}</p>
-        <input class="pole-odpowiedzi" inputmode="numeric" autocomplete="off" [value]="wpisanyCiag()"
-          (input)="wpisanyCiag.set($any($event.target).value)" [attr.maxlength]="ciagLiczb().length" [attr.aria-label]="tl.t('Wpisz zapamiętany ciąg cyfr.')" />
+        <input class="pole-odpowiedzi" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" [value]="wpisanyCiag()"
+          (input)="wpisanyCiag.set($any($event.target).value)" (paste)="zablokujWklejanie($event)"
+          [attr.maxlength]="ciagLiczb().length" [attr.aria-label]="tl.t('Wpisz zapamiętany ciąg cyfr.')" />
         <button type="button" class="przycisk-minigry" (click)="sprawdzLiczby()">{{ tl.t('Sprawdź ciąg') }}</button>
       }
     }
@@ -80,7 +88,7 @@
 
     @if (slug === 'roznica-kolorow') {
       <p class="instrukcja-minigry">{{ tl.t('Znajdź pole o innym odcieniu.') }}</p>
-      <div class="siatka-kolorow">
+      <div class="siatka-kolorow" [style.gridTemplateColumns]="'repeat(' + (4 + runda()) + ', minmax(0, 1fr))'">
         @for (kolor of polaKolorow(); track $index) {
           <button type="button" [style.background]="kolor" (click)="kliknijKolor($index)"
             [attr.aria-label]="tl.t('Pole') + ' ' + ($index + 1)"></button>
@@ -93,8 +101,10 @@
       <div class="siatka-krecika">
         @for (i of [0,1,2,3,4,5,6,7,8]; track i) {
           <button type="button" [class.krecik]="pozycjaKrecika() === i"
-            [class.pulapka]="pozycjaPulapki() === i" (click)="kliknijPoleKrecika(i)" [attr.aria-label]="tl.t('Pole') + ' ' + (i + 1)">
-            @if (pozycjaKrecika() === i) { <span aria-hidden="true">●</span> }
+            [class.pulapka]="pozycjaPulapki() === i" [class.trafiony]="trafionePoleKrecika() === i"
+            (click)="kliknijPoleKrecika(i)" [attr.aria-label]="tl.t('Pole') + ' ' + (i + 1)">
+            @if (trafionePoleKrecika() === i) { <span class="efekt-trafienia" aria-hidden="true">+100</span> }
+            @else if (pozycjaKrecika() === i) { <span aria-hidden="true">●</span> }
             @else if (pozycjaPulapki() === i) { <span aria-hidden="true">✕</span> }
           </button>
         }
@@ -105,7 +115,7 @@
       <p class="instrukcja-minigry">{{ tl.t('Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.') }}</p>
       <button type="button" class="skill-kolo" (click)="kliknijSkillCheck()" [attr.aria-label]="tl.t('Zatrzymaj wskazówkę')">
         @for (cel of katyCelu(); track $index) {
-          <span class="skill-strefa" [style.transform]="'rotate(' + cel + 'deg) translateY(116px) rotate(-' + cel + 'deg)'"></span>
+          <span class="skill-strefa" [style.transform]="'rotate(' + cel + 'deg)'"></span>
         }
         <span class="skill-wskazowka" [style.transform]="'rotate(' + katWskazowki() + 'deg)'"></span>
         <span class="skill-srodek"></span>
