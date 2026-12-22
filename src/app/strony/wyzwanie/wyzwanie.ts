@@ -224,6 +224,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
     this.indeks.set(0);
     this.trybTestera.set(true);
     this.zapisanoHistorie = false;
+    this.restartToken.update(v => v + 1);
     this.resetReakcji();
     this.zapisz();
   }
