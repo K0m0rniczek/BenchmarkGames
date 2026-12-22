@@ -7,6 +7,8 @@ import { WynikiService } from '../../uslugi/wyniki.service';
 import { WyzwaniaService } from '../../uslugi/wyzwania.service';
 import type { TrybCelnosci } from '../../uslugi/wyniki.service';
 import { JezykService } from '../../uslugi/jezyk.service';
+import { WSZYSTKIE_GRY } from '../../dane/gry';
+import type { WynikMinigry } from '../../uslugi/wyniki.service';
 
 interface PunktWykresu {
   etykieta: string;
@@ -38,6 +40,8 @@ export class Statystyki {
   readonly wyniki = this.wynikiService.wyniki;
   readonly wynikiPisania = this.wynikiService.wynikiPisania;
   readonly wynikiCelnosci = this.wynikiService.wynikiCelnosci;
+  readonly wynikiMinigier = this.wynikiService.wynikiMinigier;
+  readonly ostatnieMinigry = computed(() => [...this.filtrujPoZakresie(this.wynikiMinigier())].reverse().slice(0, 20));
   readonly zakresDat = signal<'7' | '30' | 'all'>('7');
   readonly wynikiReakcjiWOkresie = computed(() => this.filtrujPoZakresie(this.wyniki()));
   readonly wynikiPisaniaWOkresie = computed(() => this.filtrujPoZakresie(this.wynikiPisania()));
@@ -64,7 +68,7 @@ export class Statystyki {
   readonly aktualnaPodpowiedz = computed(() => this.podpowiedziStatystyk[this.indeksPodpowiedzi()]);
 
   readonly liczbaWszystkichTreningow = computed(() =>
-    this.wyniki().length + this.wynikiPisania().length + this.wynikiCelnosci().length);
+    this.wyniki().length + this.wynikiPisania().length + this.wynikiCelnosci().length + this.wynikiMinigier().length);
   readonly liczbaProb = computed(() => this.wynikiReakcjiWOkresie().length);
   readonly najlepszyWynik = computed(() => {
     const czasy = this.wynikiReakcjiWOkresie().map(wynik => wynik.czas);
@@ -188,6 +192,11 @@ export class Statystyki {
   etykietaDlugosci(dlugosc: string): string {
     const etykieta = ({ krotki: 'Krótki', sredni: 'Średni', dlugi: 'Długi' } as Record<string, string>)[dlugosc] ?? dlugosc;
     return this.tl.t(etykieta);
+  }
+
+  etykietaMinigry(slug: string): string {
+    const gra = WSZYSTKIE_GRY.find(element => element.slug === slug);
+    return this.tl.t(gra?.nazwa ?? 'Minigra');
   }
 
   przelaczPrzypiecie(id: string): void { this.wyzwaniaService.przelaczPrzypiecie(id); }
