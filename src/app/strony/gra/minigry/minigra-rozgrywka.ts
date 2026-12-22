@@ -29,6 +29,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly czasPozostaly = signal(20);
 
   readonly wzorPodgladu = signal<number[]>([]);
+  readonly polaKwadratow = signal<number[]>([]);
   readonly zaznaczoneKwadraty = signal<number[]>([]);
   private wzorDocelowy: number[] = [];
   readonly ciagLiczb = signal('');
@@ -39,7 +40,9 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     { klucz: 'Czerwony', hex: '#e65e67' },
     { klucz: 'Niebieski', hex: '#4c86d8' },
     { klucz: 'Zielony', hex: '#389b75' },
-    { klucz: 'Żółty', hex: '#d8ad32' }
+    { klucz: 'Żółty', hex: '#d8ad32' },
+    { klucz: 'Fioletowy', hex: '#9364c7' },
+    { klucz: 'Pomarańczowy', hex: '#e88a3a' }
   ];
   readonly polaKolorow = signal<string[]>([]);
   readonly celKoloru = signal(0);
@@ -47,6 +50,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   private bazowyKolor = '#777777';
   readonly pozycjaKrecika = signal(-1);
   readonly pozycjaPulapki = signal(-1);
+  readonly trafionePoleKrecika = signal(-1);
+  private poprzedniaPozycjaKrecika = -1;
   readonly trafieniaKrecika = signal(0);
   readonly katWskazowki = signal(0);
   readonly katyCelu = signal<number[]>([110]);
@@ -58,6 +63,9 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   readonly bledyPisania = signal(0);
 
   private timeout: ReturnType<typeof setTimeout> | null = null;
+  private odpowiedzTimeout: ReturnType<typeof setTimeout> | null = null;
+  private krecikRuchTimeout: ReturnType<typeof setTimeout> | null = null;
+  private efektTrafieniaTimeout: ReturnType<typeof setTimeout> | null = null;
   private interval: ReturnType<typeof setInterval> | null = null;
   private ruchInterval: ReturnType<typeof setInterval> | null = null;
   private czasInterval: ReturnType<typeof setInterval> | null = null;
@@ -72,6 +80,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       'szybkosc-pisania': 'Szybkość pisania'
     } as Record<string, string>)[this.slug] ?? 'Minigra';
   }
+
+  rozmiarSiatkiKwadratow(): number { return 3 + this.runda(); }
 
   get opisKlucza(): string {
     return ({
@@ -137,13 +147,16 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       ? pomylki + brakujace <= 1 : pomylki === 0 && brakujace === 0;
     if (!poprawnie) { this.pudla.update(v => v + 1); this.zakoncz(false); return; }
     this.punkty.update(v => v + 100);
-    if (this.runda() >= 4) this.zakoncz(true);
-    else { this.runda.update(v => v + 1); this.noweKwadraty(); }
+    if (this.trybWyzwania && this.runda() >= 4) { this.zakoncz(true); return; }
+    this.runda.update(v => v + 1);
+    this.noweKwadraty();
   }
 
   private noweKwadraty(): void {
-    const liczba = 3 + Math.min(this.runda(), 3);
-    const pula = Array.from({ length: 9 }, (_, i) => i);
+    const bok = this.rozmiarSiatkiKwadratow();
+    const liczba = Math.min(bok * bok - 1, 3 + this.runda());
+    const pula = Array.from({ length: bok * bok }, (_, i) => i);
+    this.polaKwadratow.set(pula);
     for (let i = pula.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [pula[i], pula[j]] = [pula[j], pula[i]];
@@ -151,7 +164,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const wzor = pula.slice(0, liczba);
     this.wzorPodgladu.set(wzor);
     this.wzorDocelowy = this.wariant === 'kwadraty-lustro'
-      ? wzor.map(i => Math.floor(i / 3) * 3 + (2 - i % 3)) : [...wzor];
+      ? wzor.map(i => Math.floor(i / bok) * bok + (bok - 1 - i % bok)) : [...wzor];
     this.zaznaczoneKwadraty.set([]);
     this.stan.set('podglad');
     this.timeout = setTimeout(() => { this.timeout = null; this.stan.set('gra'); },
@@ -185,8 +198,9 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       this.pudla.update(v => v + 1); this.zakoncz(false); return;
     }
     this.punkty.update(v => v + 100);
-    if (this.runda() >= 3) this.zakoncz(true);
-    else { this.runda.update(v => v + 1); this.nowyCiagLiczb(); }
+    if (this.trybWyzwania && this.runda() >= 3) { this.zakoncz(true); return; }
+    this.runda.update(v => v + 1);
+    this.nowyCiagLiczb();
   }
 
   // Test Stroopa
@@ -198,27 +212,32 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.slowoStroopa.set(slowo);
     this.kolorStroopa.set(kolor);
     this.stan.set('gra');
+    if (this.runda() === 0) this.uruchomLimitCzasu(this.wariant === 'stroop-szybko' ? 20 : 30);
     if (this.wariant === 'stroop-szybko') {
-      this.timeout = setTimeout(() => {
-        this.timeout = null; this.nastepnyStroop(false);
+      this.odpowiedzTimeout = setTimeout(() => {
+        this.odpowiedzTimeout = null;
+        this.nastepnyStroop(false);
       }, 1700);
     }
   }
 
   odpowiedzStroop(odpowiedz: string): void {
     if (this.stan() !== 'gra') return;
-    if (this.timeout !== null) clearTimeout(this.timeout);
-    this.timeout = null;
+    if (this.odpowiedzTimeout !== null) clearTimeout(this.odpowiedzTimeout);
+    this.odpowiedzTimeout = null;
     const cel = this.wariant === 'stroop-odwrotnie' ? this.slowoStroopa() : this.kolorStroopa();
     this.nastepnyStroop(odpowiedz === cel);
   }
 
   private nastepnyStroop(poprawnie: boolean): void {
+    if (this.odpowiedzTimeout !== null) clearTimeout(this.odpowiedzTimeout);
+    this.odpowiedzTimeout = null;
     if (!poprawnie && this.wariant !== 'stroop-seria') { this.zakoncz(false); return; }
     if (!poprawnie) this.pudla.update(v => v + 1);
     else this.punkty.update(v => v + 100);
     if (this.wariant === 'stroop-seria' && this.pudla() >= 2) { this.zakoncz(false); return; }
-    if (this.runda() >= (this.wariant === 'stroop-seria' ? 11 : 9)) { this.zakoncz(true); return; }
+    const limitRund = this.wariant === 'stroop-seria' ? 11 : 9;
+    if (this.trybWyzwania && this.runda() >= limitRund) { this.zakoncz(true); return; }
     this.runda.update(v => v + 1);
     this.nowyStroop();
   }
@@ -229,17 +248,14 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const roznica = this.wariant === 'kolory-trudne' ? 7 : this.wariant === 'kolory-szybko' ? 12 : 20;
     this.bazowyKolor = 'hsl(' + hue + ' 58% 55%)';
     this.specjalnyKolor = 'hsl(' + hue + ' 72% ' + Math.min(78, 55 + roznica) + '%)';
-    const pola = Array.from({ length: 16 }, () => this.bazowyKolor);
+    const bok = 4 + this.runda();
+    const pola = Array.from({ length: bok * bok }, () => this.bazowyKolor);
     const cel = Math.floor(Math.random() * pola.length);
     pola[cel] = this.specjalnyKolor;
     this.polaKolorow.set(pola);
     this.celKoloru.set(cel);
     this.stan.set('gra');
-    if (this.wariant === 'kolory-szybko' && this.runda() === 0) {
-      this.czasPozostaly.set(12);
-      this.czasInterval = setInterval(() => this.czasPozostaly.update(v => Math.max(0, v - 1)), 1000);
-      this.timeout = setTimeout(() => { this.timeout = null; this.zakoncz(false); }, 12_000);
-    }
+    if (this.runda() === 0) this.uruchomLimitCzasu(this.wariant === 'kolory-szybko' ? 12 : 45);
     if (this.wariant === 'kolory-ruchome' && this.ruchInterval === null) {
       this.ruchInterval = setInterval(() => {
         if (this.stan() !== 'gra') return;
@@ -263,7 +279,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
       return;
     }
     this.punkty.update(v => v + 100);
-    if (this.runda() >= (this.wariant === 'kolory-szybko' ? 7 : 4)) { this.zakoncz(true); return; }
+    const limitRund = this.wariant === 'kolory-szybko' ? 7 : 4;
+    if (this.trybWyzwania && this.runda() >= limitRund) { this.zakoncz(true); return; }
     this.runda.update(v => v + 1);
     this.noweKolory();
   }
@@ -272,33 +289,60 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
   private rozpocznijKrecika(): void {
     this.trafieniaKrecika.set(0);
     const limit = this.wariant === 'krecik-szybko' ? 15 : 20;
-    this.czasPozostaly.set(limit);
+    this.czasPozostaly.set(this.trybWyzwania ? limit : 0);
+    this.poprzedniaPozycjaKrecika = -1;
     this.stan.set('gra');
     this.losujPozycjeKrecika();
-    this.interval = setInterval(() => this.losujPozycjeKrecika(),
-      this.wariant === 'krecik-szybko' ? 480 : 820);
-    this.czasInterval = setInterval(() => this.czasPozostaly.update(v => Math.max(0, v - 1)), 1000);
-    this.timeout = setTimeout(() => {
-      this.timeout = null; this.zakoncz(this.trafieniaKrecika() >= this.celTrafienKrecika());
-    }, limit * 1000);
+    this.zaplanujRuchKrecika();
+    if (this.trybWyzwania) {
+      this.czasInterval = setInterval(() => this.czasPozostaly.update(v => Math.max(0, v - 1)), 1000);
+      this.timeout = setTimeout(() => {
+        this.timeout = null; this.zakoncz(this.trafieniaKrecika() >= this.celTrafienKrecika());
+      }, limit * 1000);
+    }
+  }
+
+  private zaplanujRuchKrecika(): void {
+    const przyspieszenie = Math.min(260, this.trafieniaKrecika() * 7);
+    const opoznienie = Math.max(230, (this.wariant === 'krecik-szybko' ? 430 : 720) - przyspieszenie)
+      + Math.random() * 520;
+    this.krecikRuchTimeout = setTimeout(() => {
+      this.krecikRuchTimeout = null;
+      if (this.stan() !== 'gra') return;
+      this.losujPozycjeKrecika();
+      this.zaplanujRuchKrecika();
+    }, opoznienie);
   }
 
   private celTrafienKrecika(): number { return this.wariant === 'krecik-seria' ? 14 : 10; }
 
   private losujPozycjeKrecika(): void {
-    const pozycja = Math.floor(Math.random() * 9);
+    const mozliwe = Array.from({ length: 9 }, (_, i) => i)
+      .filter(i => i !== this.poprzedniaPozycjaKrecika);
+    const pozycja = mozliwe[Math.floor(Math.random() * mozliwe.length)];
+    this.poprzedniaPozycjaKrecika = pozycja;
     this.pozycjaKrecika.set(pozycja);
+    const pulapki = mozliwe.filter(i => i !== pozycja);
     this.pozycjaPulapki.set(this.wariant === 'krecik-pulapki'
-      ? (pozycja + 1 + Math.floor(Math.random() * 8)) % 9 : -1);
+      ? pulapki[Math.floor(Math.random() * pulapki.length)] : -1);
   }
 
   kliknijPoleKrecika(indeks: number): void {
     if (this.stan() !== 'gra') return;
     if (indeks === this.pozycjaKrecika()) {
+      this.trafionePoleKrecika.set(indeks);
+      if (this.efektTrafieniaTimeout !== null) clearTimeout(this.efektTrafieniaTimeout);
+      this.efektTrafieniaTimeout = setTimeout(() => {
+        this.trafionePoleKrecika.set(-1);
+        this.efektTrafieniaTimeout = null;
+      }, 420);
       this.trafieniaKrecika.update(v => v + 1);
       this.punkty.update(v => v + 100);
-      if (this.trafieniaKrecika() >= this.celTrafienKrecika()) { this.zakoncz(true); return; }
+      if (this.trybWyzwania && this.trafieniaKrecika() >= this.celTrafienKrecika()) { this.zakoncz(true); return; }
+      if (this.krecikRuchTimeout !== null) clearTimeout(this.krecikRuchTimeout);
+      this.krecikRuchTimeout = null;
       this.losujPozycjeKrecika();
+      this.zaplanujRuchKrecika();
       return;
     }
     const trafionoPulapke = indeks === this.pozycjaPulapki();
@@ -332,12 +376,13 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const kat = this.katWskazowki();
     const trafienie = this.katyCelu().some(cel => {
       const roznica = Math.abs(((kat - cel + 540) % 360) - 180);
-      return roznica <= (this.wariant === 'skillcheck-waski' ? 5 : 12);
+      return roznica <= (this.wariant === 'skillcheck-waski' ? 3.5 : 7);
     });
     if (trafienie) {
       this.trafieniaSkill.update(v => v + 1);
       this.punkty.update(v => v + (this.wariant === 'skillcheck-waski' ? 200 : 150));
-      if (this.trafieniaSkill() >= 5) { this.zakoncz(true); return; }
+      this.kierunekWskazowki.update(kierunek => kierunek * -1);
+      if (this.trybWyzwania && this.trafieniaSkill() >= 5) { this.zakoncz(true); return; }
       this.losujStrefySkillCheck();
     } else {
       this.pudlaSkill.update(v => v + 1);
@@ -393,18 +438,34 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
 
   private wyczyscStan(): void {
     this.sukces.set(false); this.punkty.set(0); this.runda.set(0); this.pudla.set(0);
-    this.wzorPodgladu.set([]); this.zaznaczoneKwadraty.set([]);
+    this.wzorPodgladu.set([]); this.polaKwadratow.set([]); this.zaznaczoneKwadraty.set([]);
     this.ciagLiczb.set(''); this.wpisanyCiag.set('');
     this.polaKolorow.set([]); this.pozycjaKrecika.set(-1); this.pozycjaPulapki.set(-1);
-    this.trafieniaKrecika.set(0); this.trafieniaSkill.set(0); this.pudlaSkill.set(0);
+    this.trafieniaKrecika.set(0); this.trafionePoleKrecika.set(-1); this.poprzedniaPozycjaKrecika = -1;
+    this.trafieniaSkill.set(0); this.pudlaSkill.set(0);
     this.wpisanyTekst.set(''); this.bledyPisania.set(0); this.czasPozostaly.set(20);
   }
 
+  private uruchomLimitCzasu(sekundy: number): void {
+    this.czasPozostaly.set(sekundy);
+    this.czasInterval = setInterval(() => this.czasPozostaly.update(v => Math.max(0, v - 1)), 1000);
+    this.timeout = setTimeout(() => {
+      this.timeout = null;
+      this.zakoncz(this.punkty() > 0);
+    }, sekundy * 1000);
+  }
+
+  zablokujWklejanie(event: ClipboardEvent): void { event.preventDefault(); }
+
   private wyczyscTimery(): void {
     if (this.timeout !== null) clearTimeout(this.timeout);
+    if (this.odpowiedzTimeout !== null) clearTimeout(this.odpowiedzTimeout);
+    if (this.krecikRuchTimeout !== null) clearTimeout(this.krecikRuchTimeout);
+    if (this.efektTrafieniaTimeout !== null) clearTimeout(this.efektTrafieniaTimeout);
     if (this.interval !== null) clearInterval(this.interval);
     if (this.ruchInterval !== null) clearInterval(this.ruchInterval);
     if (this.czasInterval !== null) clearInterval(this.czasInterval);
-    this.timeout = this.interval = this.ruchInterval = this.czasInterval = null;
+    this.timeout = this.odpowiedzTimeout = this.krecikRuchTimeout = this.efektTrafieniaTimeout = null;
+    this.interval = this.ruchInterval = this.czasInterval = null;
   }
 }
