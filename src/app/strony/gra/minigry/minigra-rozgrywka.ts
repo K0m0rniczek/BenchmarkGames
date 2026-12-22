@@ -380,8 +380,8 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     const punkt = (stopnie: number) => {
       const radiany = stopnie * Math.PI / 180;
       return {
-        x: 140 + promien * Math.sin(radiany),
-        y: 140 - promien * Math.cos(radiany)
+        x: 140 - promien * Math.sin(radiany),
+        y: 140 + promien * Math.cos(radiany)
       };
     };
     const start = punkt(kat - polowa);
