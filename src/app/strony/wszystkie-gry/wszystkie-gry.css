@@ -1,44 +1,44 @@
-:host{display:block;min-height:100vh;background:#f2efff;color:#2c2440}
+:host{display:block;min-height:100vh;background:#fffaef;color:#244031}
 *{box-sizing:border-box}
 .podstrona{max-width:1120px;margin:0 auto;padding:54px 28px 75px}
-.naglowek-podstrony{position:relative;max-width:740px;padding:23px 25px 29px;background:#ded3ff;border:2px solid #2c2440;border-radius:18px 13px 19px 12px;box-shadow:5px 5px 0 #2c2440}
-.nadtytul{margin:0 0 10px;color:#7546c8;font-size:10px;font-weight:1000;letter-spacing:2px}
-.naglowek-podstrony h1{margin:0;color:#2c2440;font-family:'Fredoka',sans-serif;font-size:56px;font-weight:600;letter-spacing:-1.3px}
-.naglowek-podstrony>p:last-child{max-width:610px;margin:12px 0 0;color:#625977;font-size:13px;line-height:1.7;font-weight:700}
+.naglowek-podstrony{position:relative;max-width:740px;padding:23px 25px 29px;background:#fff2d3;border:2px solid #244031;border-radius:18px 13px 19px 12px;box-shadow:5px 5px 0 #244031}
+.nadtytul{margin:0 0 10px;color:#33ab6b;font-size:10px;font-weight:1000;letter-spacing:2px}
+.naglowek-podstrony h1{margin:0;color:#244031;font-family:'Fredoka',sans-serif;font-size:56px;font-weight:600;letter-spacing:-1.3px}
+.naglowek-podstrony>p:last-child{max-width:610px;margin:12px 0 0;color:#496254;font-size:13px;line-height:1.7;font-weight:700}
 .narzedzia{margin:31px 0 25px}
-.wyszukiwarka{display:flex;align-items:center;gap:11px;max-width:510px;padding:0 14px;background:#fffefe;border:2px solid #2c2440;border-radius:11px;box-shadow:3px 3px 0 #b6a1e2}
-.wyszukiwarka span{font-size:24px;color:#7546c8}
-.wyszukiwarka input{width:100%;height:46px;border:0;outline:0;background:transparent;color:#2c2440;font-size:13px;font-weight:700}
-.wyszukiwarka input::placeholder{color:#9990aa}
+.wyszukiwarka{display:flex;align-items:center;gap:11px;max-width:510px;padding:0 14px;background:#fffefe;border:2px solid #244031;border-radius:11px;box-shadow:3px 3px 0 #a1e2bf}
+.wyszukiwarka span{font-size:24px;color:#33ab6b}
+.wyszukiwarka input{width:100%;height:46px;border:0;outline:0;background:transparent;color:#244031;font-size:13px;font-weight:700}
+.wyszukiwarka input::placeholder{color:#709180}
 .filtry{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.filtry button{padding:8px 12px;background:#fffefe;border:1.5px solid #c8b9e8;border-radius:9px;color:#625977;font-size:10px;font-weight:900;cursor:pointer}
-.filtry button:hover{border-color:#7546c8;color:#7546c8}
-.filtry button.aktywny{background:#7546c8;border-color:#2c2440;color:#fff;box-shadow:2px 2px 0 #2c2440}
-.licznik-wynikow{margin:0 0 12px;color:#887f9c;font-size:10px;font-weight:800}
-.licznik-wynikow strong{color:#2c2440}
+.filtry button{padding:8px 12px;background:#fffefe;border:1.5px solid #b9e8cf;border-radius:9px;color:#496254;font-size:10px;font-weight:900;cursor:pointer}
+.filtry button:hover{border-color:#33ab6b;color:#33ab6b}
+.filtry button.aktywny{background:#33ab6b;border-color:#244031;color:#fff;box-shadow:2px 2px 0 #244031}
+.licznik-wynikow{margin:0 0 12px;color:#658373;font-size:10px;font-weight:800}
+.licznik-wynikow strong{color:#244031}
 .siatka-katalogu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.karta-katalogu{position:relative;min-height:220px;display:flex;flex-direction:column;align-items:flex-start;padding:17px 18px 15px;background:#fffefe;border:2px solid #2c2440;border-radius:15px 12px 17px 11px;color:#2c2440;text-decoration:none;box-shadow:4px 4px 0 var(--kolor);transition:transform .15s,box-shadow .15s}
+.karta-katalogu{position:relative;min-height:220px;display:flex;flex-direction:column;align-items:flex-start;padding:17px 18px 15px;background:#fffefe;border:2px solid #244031;border-radius:15px 12px 17px 11px;color:#244031;text-decoration:none;box-shadow:4px 4px 0 var(--kolor);transition:transform .15s,box-shadow .15s}
 .karta-katalogu:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:7px 7px 0 var(--kolor)}
-.karta-top{width:100%;display:flex;justify-content:space-between;color:#80758f;font-size:9px;font-weight:1000;letter-spacing:1.2px;text-transform:uppercase}
+.karta-top{width:100%;display:flex;justify-content:space-between;color:#60766a;font-size:9px;font-weight:1000;letter-spacing:1.2px;text-transform:uppercase}
 .karta-top b{color:var(--kolor);font-size:18px}
 .symbol-karty{margin:13px 0 5px;color:var(--kolor);font-family:'Fredoka',sans-serif;font-size:31px;font-weight:700}
 .karta-katalogu h2{margin:0;font-family:'Fredoka',sans-serif;font-size:22px;font-weight:600}
-.karta-katalogu p{margin:7px 0 18px;color:#756e88;font-size:11px;line-height:1.5;font-weight:700}
-.karta-status{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1.5px dashed #e2d9f1;color:#7546c8;font-size:9px;font-weight:1000}
-.karta-status .gotowa{color:#3f896d}
-.karta-status .w-przygotowaniu{color:#9289a1}
-.brak-wynikow{grid-column:1/-1;padding:35px;background:#fffefe;border:2px solid #2c2440;border-radius:14px;text-align:center}
+.karta-katalogu p{margin:7px 0 18px;color:#5a7064;font-size:11px;line-height:1.5;font-weight:700}
+.karta-status{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1.5px dashed #f1ead9;color:#33ab6b;font-size:9px;font-weight:1000}
+.karta-status .gotowa{color:#3f894b}
+.karta-status .w-przygotowaniu{color:#6c8879}
+.brak-wynikow{grid-column:1/-1;padding:35px;background:#fffefe;border:2px solid #244031;border-radius:14px;text-align:center}
 .brak-wynikow strong{font-family:'Fredoka',sans-serif;font-size:23px}
-.brak-wynikow p{color:#756e88;font-size:12px}
-.brak-wynikow button{padding:9px 13px;background:#7546c8;border:2px solid #2c2440;border-radius:8px;color:#fff;font-size:11px;font-weight:900}
-.stopka-podstrony{max-width:1120px;margin:0 auto;padding:20px 28px 30px;border-top:2px dashed #d1c5e8;display:flex;justify-content:space-between;color:#887f9c;font-size:10px;font-weight:700}
-.stopka-podstrony a{color:#6840b3;text-decoration:none;font-weight:1000}
+.brak-wynikow p{color:#5a7064;font-size:12px}
+.brak-wynikow button{padding:9px 13px;background:#33ab6b;border:2px solid #244031;border-radius:8px;color:#fff;font-size:11px;font-weight:900}
+.stopka-podstrony{max-width:1120px;margin:0 auto;padding:20px 28px 30px;border-top:2px dashed #e8dec5;display:flex;justify-content:space-between;color:#658373;font-size:10px;font-weight:700}
+.stopka-podstrony a{color:#349360;text-decoration:none;font-weight:1000}
 @media(max-width:850px){.siatka-katalogu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.podstrona{padding:38px 17px 55px}.naglowek-podstrony h1{font-size:45px}.siatka-katalogu{grid-template-columns:1fr}.karta-katalogu{min-height:190px}.stopka-podstrony{padding-left:17px;padding-right:17px;gap:15px;flex-direction:column}}
 
 
 /* Motyw zeszytu — zachowany dotychczasowy układ */
-:host{background:transparent!important;color:#34313a}
+:host{background:transparent!important;color:#313a35}
 .podstrona{background:transparent}
 .naglowek-podstrony{background:rgba(255,231,157,.48);border-style:dashed;border-radius:4px 7px 5px 8px}
 .naglowek-podstrony h1,.karta-katalogu h2,.brak-wynikow strong{font-family:'Caveat',cursive!important}

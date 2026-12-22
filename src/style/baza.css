@@ -2,14 +2,14 @@
   color-scheme:light;
   --bg:#fffdf5;
   --paper:#fffef9;
-  --ink:#34313a;
-  --muted:#756e88;
-  --purple:#7546c8;
-  --purple-dark:#35254f;
-  --coral:#ff806d;
-  --mint:#79d3c4;
+  --ink:#313a35;
+  --muted:#5a7064;
+  --purple:#33ab6b;
+  --purple-dark:#254f39;
+  --coral:#ff6d7c;
+  --mint:#79d388;
   --yellow:#f6d66b;
-  --line:#c8dff0;
+  --line:#f0e4c8;
 }
 html{scroll-behavior:smooth;background:var(--bg)}
 body{
@@ -39,7 +39,7 @@ body:before{
 app-root{position:relative;z-index:1;display:block;min-height:100vh}
 button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit}
-::selection{color:#fff;background:#7546c8}
+::selection{color:#fff;background:#33ab6b}
 h1,h2,h3,h4,.nadtytul,.karta-dol strong,.karta-katalogu h2,.panel-glowny h2,.naglowek-gry h1,.niedostepna h1{
   font-family:'Kalam','Patrick Hand',cursive!important;
   font-weight:700!important;

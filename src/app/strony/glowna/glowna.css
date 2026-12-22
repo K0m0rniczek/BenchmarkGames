@@ -1,39 +1,39 @@
-:host{display:block;background:#f2efff;color:#2c2440}
+:host{display:block;background:#fffaef;color:#244031}
 *{box-sizing:border-box}
 .strona-glowna{position:relative;max-width:1180px;margin:0 auto;padding:53px 28px 76px}
-.strona-glowna:before{content:'';position:absolute;top:10px;right:6%;width:115px;height:115px;border:2px dashed #c5b4eb;border-radius:50%;opacity:.6;pointer-events:none}
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.75fr);align-items:center;gap:65px;padding:13px 4px 75px;border-bottom:2px dashed #d1c5e8}
-.nadtytul{margin:0 0 14px;color:#7546c8;font-size:10px;font-weight:1000;letter-spacing:2px;text-transform:uppercase}
-.hero h1{margin:0;color:#2c2440;font-family:'Fredoka',sans-serif;font-size:clamp(58px,7vw,87px);font-weight:700;line-height:.94;letter-spacing:-2.7px}
-.hero h1 em{position:relative;color:#7546c8;font-style:normal}
-.hero h1 em:after{content:'';position:absolute;left:2px;right:-5px;bottom:2px;height:8px;background:#ff806d;opacity:.5;border-radius:50%;transform:rotate(-2deg);z-index:-1}
-.opis-hero{max-width:505px;margin:23px 0 0;color:#756e88;font-size:14px;line-height:1.75;font-weight:700}
+.strona-glowna:before{content:'';position:absolute;top:10px;right:6%;width:115px;height:115px;border:2px dashed #b4ebce;border-radius:50%;opacity:.6;pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.75fr);align-items:center;gap:65px;padding:13px 4px 75px;border-bottom:2px dashed #e8dec5}
+.nadtytul{margin:0 0 14px;color:#33ab6b;font-size:10px;font-weight:1000;letter-spacing:2px;text-transform:uppercase}
+.hero h1{margin:0;color:#244031;font-family:'Fredoka',sans-serif;font-size:clamp(58px,7vw,87px);font-weight:700;line-height:.94;letter-spacing:-2.7px}
+.hero h1 em{position:relative;color:#33ab6b;font-style:normal}
+.hero h1 em:after{content:'';position:absolute;left:2px;right:-5px;bottom:2px;height:8px;background:#ff6d7c;opacity:.5;border-radius:50%;transform:rotate(-2deg);z-index:-1}
+.opis-hero{max-width:505px;margin:23px 0 0;color:#5a7064;font-size:14px;line-height:1.75;font-weight:700}
 .hero-akcje{display:flex;align-items:center;gap:24px;margin-top:28px}
-.przycisk-glowny{display:inline-flex;align-items:center;gap:23px;padding:14px 19px;background:#7546c8;border:2px solid #2c2440;color:#fff;text-decoration:none;font-size:12px;font-weight:1000;border-radius:11px;box-shadow:4px 4px 0 #2c2440;transition:transform .15s,box-shadow .15s}
-.przycisk-glowny:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #2c2440;color:#fff}
+.przycisk-glowny{display:inline-flex;align-items:center;gap:23px;padding:14px 19px;background:#33ab6b;border:2px solid #244031;color:#fff;text-decoration:none;font-size:12px;font-weight:1000;border-radius:11px;box-shadow:4px 4px 0 #244031;transition:transform .15s,box-shadow .15s}
+.przycisk-glowny:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #244031;color:#fff}
 .przycisk-glowny span,.link-prosty{color:#f6d66b}
-.link-prosty{color:#65469d;text-decoration:none;font-size:12px;font-weight:1000}
+.link-prosty{color:#39815b;text-decoration:none;font-size:12px;font-weight:1000}
 .link-prosty:hover{text-decoration:underline}
-.karta-dnia{position:relative;isolation:isolate;min-height:330px;padding:22px 24px 23px;background:#7546c8;border:2px solid #2c2440;border-radius:18px 22px 15px 20px;box-shadow:8px 8px 0 #2c2440;overflow:hidden;transform:rotate(1.3deg)}
-.karta-dnia:before{content:'';position:absolute;z-index:-1;width:245px;height:245px;right:-78px;top:50px;background:#ff806d;border:2px solid #2c2440;border-radius:47% 53% 63% 37% / 39% 42% 58% 61%;transform:rotate(-17deg)}
+.karta-dnia{position:relative;isolation:isolate;min-height:330px;padding:22px 24px 23px;background:#33ab6b;border:2px solid #244031;border-radius:18px 22px 15px 20px;box-shadow:8px 8px 0 #244031;overflow:hidden;transform:rotate(1.3deg)}
+.karta-dnia:before{content:'';position:absolute;z-index:-1;width:245px;height:245px;right:-78px;top:50px;background:#ff6d7c;border:2px solid #244031;border-radius:47% 53% 63% 37% / 39% 42% 58% 61%;transform:rotate(-17deg)}
 .karta-dnia:after{content:'✦';position:absolute;right:28px;top:24px;color:#fff3a7;font-size:36px;transform:rotate(13deg)}
-.karta-dnia-gora{display:flex;justify-content:space-between;position:relative;z-index:1;color:#eee5ff;font-size:9px;font-weight:1000;letter-spacing:2px}
-.karta-dnia-gora b{font-size:9px;color:#e3d4ff}
-.znak-dnia{position:relative;z-index:1;width:82px;height:82px;display:grid;place-items:center;margin:35px 0 14px;background:#f6d66b;border:2px solid #2c2440;border-radius:23px;color:#35254f;font-size:47px;line-height:1;transform:rotate(-7deg);box-shadow:4px 4px 0 #2c2440}
+.karta-dnia-gora{display:flex;justify-content:space-between;position:relative;z-index:1;color:#fff7e5;font-size:9px;font-weight:1000;letter-spacing:2px}
+.karta-dnia-gora b{font-size:9px;color:#fff2d4}
+.znak-dnia{position:relative;z-index:1;width:82px;height:82px;display:grid;place-items:center;margin:35px 0 14px;background:#f6d66b;border:2px solid #244031;border-radius:23px;color:#254f39;font-size:47px;line-height:1;transform:rotate(-7deg);box-shadow:4px 4px 0 #244031}
 .etykieta-dnia{position:relative;z-index:1;margin:0 0 5px;color:#f6d66b;font-size:9px;font-weight:1000;letter-spacing:2px}
 .karta-dnia h2{position:relative;z-index:1;margin:0;color:#fff;font-family:'Fredoka',sans-serif;font-size:32px;font-weight:600}
-.karta-dnia>p:not(.etykieta-dnia){position:relative;z-index:1;max-width:235px;color:#f0e9ff;font-size:12px;line-height:1.6;font-weight:700}
+.karta-dnia>p:not(.etykieta-dnia){position:relative;z-index:1;max-width:235px;color:#fff8e9;font-size:12px;line-height:1.6;font-weight:700}
 .karta-dnia>a{position:absolute;z-index:2;left:24px;bottom:22px;color:#fff;text-decoration:none;font-size:11px;font-weight:1000}
 .karta-dnia>a span{margin-left:9px;color:#f6d66b}
 .sekcja-gier{padding:57px 0 0}
 .naglowek-sekcji{display:flex;align-items:end;justify-content:space-between;gap:20px}
 .naglowek-sekcji .nadtytul{margin-bottom:7px}
-.naglowek-sekcji h2,.dolny-pasek h2{margin:0;color:#2c2440;font-family:'Fredoka',sans-serif;font-size:36px;font-weight:600;letter-spacing:-.7px}
-.link-wszystkie{color:#6840b3;text-decoration:none;font-size:12px;font-weight:1000}
-.link-wszystkie span{margin-left:8px;color:#ff806d}
+.naglowek-sekcji h2,.dolny-pasek h2{margin:0;color:#244031;font-family:'Fredoka',sans-serif;font-size:36px;font-weight:600;letter-spacing:-.7px}
+.link-wszystkie{color:#349360;text-decoration:none;font-size:12px;font-weight:1000}
+.link-wszystkie span{margin-left:8px;color:#ff6d7c}
 .link-wszystkie:hover{text-decoration:underline}
 .siatka-gier{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);grid-template-rows:164px 106px 164px;gap:14px 16px;max-width:930px;margin:29px auto 0}
-.karta-gry{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;padding:15px 17px 14px;background:#fffefe;border:2px solid #2c2440;border-radius:16px 13px 18px 12px;color:#2c2440;text-align:left;cursor:pointer;box-shadow:4px 4px 0 var(--kolor);transition:transform .18s,box-shadow .18s}
+.karta-gry{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;padding:15px 17px 14px;background:#fffefe;border:2px solid #244031;border-radius:16px 13px 18px 12px;color:#244031;text-align:left;cursor:pointer;box-shadow:4px 4px 0 var(--kolor);transition:transform .18s,box-shadow .18s}
 .karta-gry:before{content:'';position:absolute;z-index:-1;width:95px;height:95px;right:13px;top:32px;background:color-mix(in srgb,var(--kolor) 20%,white);border:1.5px solid var(--kolor);border-radius:49% 51% 42% 58% / 54% 37% 63% 46%;transform:rotate(14deg)}
 .karta-gry:nth-child(1){grid-column:1;grid-row:1;transform:rotate(-1deg)}
 .karta-gry:nth-child(2){grid-column:3;grid-row:1;transform:rotate(1.2deg)}
@@ -41,31 +41,31 @@
 .karta-gry:nth-child(4){grid-column:3;grid-row:3;transform:rotate(-1.1deg)}
 .karta-gry:hover{transform:translateY(-4px) rotate(0);box-shadow:7px 8px 0 var(--kolor)}
 .karta-gry:disabled,.losowa-minigra:disabled{cursor:default}
-.karta-meta{display:flex;justify-content:space-between;color:#7e748e;font-size:9px;font-weight:1000;letter-spacing:1.1px;text-transform:uppercase}
+.karta-meta{display:flex;justify-content:space-between;color:#5f7569;font-size:9px;font-weight:1000;letter-spacing:1.1px;text-transform:uppercase}
 .karta-meta i{font-size:18px;color:var(--kolor);font-style:normal}
 .karta-symbol{position:absolute;right:32px;top:49px;color:var(--kolor);font-family:'Fredoka',sans-serif;font-size:39px;line-height:1;font-weight:700}
 .karta-dol{position:relative;z-index:1;display:block;max-width:78%}
 .karta-dol strong,.karta-dol small{display:block}
 .karta-dol strong{font-family:'Fredoka',sans-serif;font-size:20px;line-height:1.1;font-weight:600}
-.karta-dol small{margin-top:5px;color:#756e88;font-size:10px;line-height:1.35;font-weight:700}
-.status-gry{position:absolute;right:13px;bottom:14px;padding:5px 7px;background:#f4efff;border:1px solid #d5c7ee;border-radius:7px;color:#7a669e;font-size:8px;font-weight:1000;text-transform:uppercase}
-.losowa-minigra{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;background:#ff806d;border:2px solid #2c2440;border-radius:17px 12px 18px 11px;color:#2c2440;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #2c2440;transform:rotate(-1deg);transition:transform .15s,box-shadow .15s}
-.losowa-minigra:hover{transform:rotate(0) scale(1.045);box-shadow:6px 6px 0 #2c2440}
-.losowa-minigra small{color:#5d326f;font-size:8px;font-weight:1000;letter-spacing:1.4px}
+.karta-dol small{margin-top:5px;color:#5a7064;font-size:10px;line-height:1.35;font-weight:700}
+.status-gry{position:absolute;right:13px;bottom:14px;padding:5px 7px;background:#fffaef;border:1px solid #eee2c7;border-radius:7px;color:#538269;font-size:8px;font-weight:1000;text-transform:uppercase}
+.losowa-minigra{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;background:#ff6d7c;border:2px solid #244031;border-radius:17px 12px 18px 11px;color:#244031;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #244031;transform:rotate(-1deg);transition:transform .15s,box-shadow .15s}
+.losowa-minigra:hover{transform:rotate(0) scale(1.045);box-shadow:6px 6px 0 #244031}
+.losowa-minigra small{color:#295b40;font-size:8px;font-weight:1000;letter-spacing:1.4px}
 .losowa-minigra strong{font-family:'Fredoka',sans-serif;font-size:17px;line-height:1.12;font-weight:600}
-.losowa-minigra>span{font-size:9px;color:#4f3a5b;font-weight:900}
+.losowa-minigra>span{font-size:9px;color:#3a5b49;font-weight:900}
 .losowa-minigra>span b{margin-left:5px;color:#fff}
 .karta-gry.odpalana,.losowa-minigra.odpalana{transform:scale(.97);opacity:.65}
-.dopisek-losowania{margin:19px 0 0;text-align:center;color:#887f9c;font-size:10px;font-weight:700}
-.dolny-pasek{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:65px;padding:27px 30px;background:#c9eee7;border:2px solid #2c2440;border-radius:17px 12px 16px 12px;box-shadow:5px 5px 0 #2c2440}
-.dolny-pasek .nadtytul{margin-bottom:7px;color:#4e3881}
+.dopisek-losowania{margin:19px 0 0;text-align:center;color:#658373;font-size:10px;font-weight:700}
+.dolny-pasek{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:65px;padding:27px 30px;background:#c9eecf;border:2px solid #244031;border-radius:17px 12px 16px 12px;box-shadow:5px 5px 0 #244031}
+.dolny-pasek .nadtytul{margin-bottom:7px;color:#2e6a4a}
 .dolny-pasek h2{font-size:28px}
-.dolny-pasek p:last-child{max-width:600px;margin:8px 0 0;color:#5e5871;font-size:12px;line-height:1.6;font-weight:700}
-.dolny-pasek>a{flex:0 0 auto;color:#483075;text-decoration:none;font-size:11px;font-weight:1000}
-.dolny-pasek>a span{margin-left:10px;color:#e65c53}
-.stopka{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px;margin:0 auto;padding:25px 28px 32px;border-top:2px dashed #d1c5e8;color:#887f9c;font-size:10px;font-weight:700}
-.stopka>div strong{display:block;color:#35254f;font-family:'Fredoka',sans-serif;font-size:16px;letter-spacing:.5px}
-.stopka>div strong span{color:#7546c8}
+.dolny-pasek p:last-child{max-width:600px;margin:8px 0 0;color:#485d52;font-size:12px;line-height:1.6;font-weight:700}
+.dolny-pasek>a{flex:0 0 auto;color:#276042;text-decoration:none;font-size:11px;font-weight:1000}
+.dolny-pasek>a span{margin-left:10px;color:#e65362}
+.stopka{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px;margin:0 auto;padding:25px 28px 32px;border-top:2px dashed #e8dec5;color:#658373;font-size:10px;font-weight:700}
+.stopka>div strong{display:block;color:#254f39;font-family:'Fredoka',sans-serif;font-size:16px;letter-spacing:.5px}
+.stopka>div strong span{color:#33ab6b}
 .stopka small{display:block;margin-top:5px;font-size:10px}
 @media(max-width:760px){.strona-glowna{padding:36px 18px 52px}.strona-glowna:before{width:65px;height:65px;right:7px;top:5px}.hero{grid-template-columns:1fr;gap:35px;padding-bottom:48px}.hero h1{font-size:64px}.karta-dnia{min-height:285px}.sekcja-gier{padding-top:43px}.naglowek-sekcji h2{font-size:30px}.siatka-gier{grid-template-columns:1fr 1fr;grid-template-rows:145px 94px 145px;gap:12px;margin-top:22px}.karta-gry:nth-child(1){grid-column:1;grid-row:1}.karta-gry:nth-child(2){grid-column:2;grid-row:1}.karta-gry:nth-child(3){grid-column:1;grid-row:3}.karta-gry:nth-child(4){grid-column:2;grid-row:3}.losowa-minigra{grid-column:1/3;grid-row:2;justify-self:center;width:190px}.karta-dol{max-width:100%}.karta-symbol{right:25px;top:45px;font-size:30px}.karta-dol strong{font-size:16px}.karta-dol small{max-width:85%;font-size:9px}.status-gry{position:static;align-self:flex-start;margin-top:5px}.dolny-pasek{align-items:flex-start;flex-direction:column;margin-top:45px;padding:23px}.stopka{padding:22px 18px 28px;align-items:flex-start;flex-direction:column}}
 @media(max-width:390px){.hero h1{font-size:54px}.hero-akcje{gap:15px;flex-wrap:wrap}.naglowek-sekcji h2{font-size:27px}.karta-gry{padding:12px}.karta-dol strong{font-size:14px}}
@@ -73,7 +73,7 @@
 
 
 /* Motyw zeszytu — bez zmian w układzie i wymiarach elementów */
-:host{background:transparent!important;color:#34313a}
+:host{background:transparent!important;color:#313a35}
 .strona-glowna{background:transparent}
 .hero h1,.naglowek-sekcji h2,.dolny-pasek h2{font-family:'Caveat',cursive;font-weight:700;letter-spacing:0}
 .nadtytul{font-family:'Patrick Hand',cursive;letter-spacing:1.2px;text-transform:none;font-size:15px}
@@ -90,9 +90,9 @@
 .siatka-gier{position:relative;isolation:isolate}
 .dekoracje-gier{position:absolute;z-index:-1;inset:-38px -34px;width:calc(100% + 68px);height:calc(100% + 76px);overflow:visible;pointer-events:none}
 .dekoracje-gier path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 7;opacity:.78}
-.dekoracje-gier .rysunek-fioletowy{stroke:#8d68ca}
-.dekoracje-gier .rysunek-koralowy{stroke:#f17d6b}
-.dekoracje-gier .rysunek-mietowy{stroke:#62bcae}
+.dekoracje-gier .rysunek-fioletowy{stroke:#41ba79}
+.dekoracje-gier .rysunek-koralowy{stroke:#f16b78}
+.dekoracje-gier .rysunek-mietowy{stroke:#62bc71}
 .dekoracje-gier .rysunek-zolty{stroke:#d9ae3d}
 .karta-gry,.losowa-minigra{z-index:1}
 .hero h1{font-size:clamp(62px,7vw,91px)}
@@ -105,9 +105,9 @@
 
 
 .stopka-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.wersja-strony{color:#6840a4;text-decoration:none;font-family:'Patrick Hand',cursive;font-size:14px;font-weight:700;border-bottom:1px dashed #9d83c4}
-.wersja-strony:hover{color:#35254f;border-bottom-style:solid}
-.wersja-strony:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
+.wersja-strony{color:#34865b;text-decoration:none;font-family:'Patrick Hand',cursive;font-size:14px;font-weight:700;border-bottom:1px dashed #5bb183}
+.wersja-strony:hover{color:#254f39;border-bottom-style:solid}
+.wersja-strony:focus-visible{outline:3px solid #ff6d7c;outline-offset:3px}
 @media(max-width:760px){.stopka-meta{align-items:flex-start;flex-direction:column;gap:7px}}
 
 
@@ -121,5 +121,9 @@
 /* Zeszyt: linie, margines i karteczka przyklejona taśmą */
 .hero { background: linear-gradient(90deg, transparent 27px, rgb(220 70 80 / .45) 27px 29px, transparent 29px), repeating-linear-gradient(transparent 0 31px, rgb(70 120 200 / .18) 31px 32px); padding-left: 48px; }
 .karta-dnia { position: relative; rotate: 1.5deg; }
-.karta-dnia::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg; background: rgb(240 215 130 / .75); }
+.karta-dnia-gora::before { content: ""; position: absolute; top: -34px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg; background: rgb(240 215 130 / .75); }
 @media (max-width: 600px) { .hero { padding-left: 40px; } .karta-dnia { rotate: none; } }
+
+.choinki { display: flex; justify-content: center; align-items: flex-end; gap: 24px; margin: 24px 0; }
+.choinki svg { width: clamp(56px, 12vw, 120px); height: auto; }
+.choinki svg:nth-child(odd) { width: clamp(44px, 9vw, 86px); }

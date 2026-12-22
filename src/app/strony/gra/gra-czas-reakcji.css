@@ -9,11 +9,11 @@
   min-height: clamp(250px, 38vw, 350px);
   margin: 4px auto 0;
   padding: 28px 18px;
-  color: #35254f;
+  color: #254f39;
   background: #f6d66b;
-  border: 3px dashed #35254f;
+  border: 3px dashed #254f39;
   border-radius: 8px 13px 7px 11px;
-  box-shadow: 6px 6px 0 #35254f;
+  box-shadow: 6px 6px 0 #254f39;
   text-align: center;
   cursor: pointer;
   transition: none;
@@ -30,34 +30,34 @@
   color: inherit;
   font: 700 clamp(23px, 4vw, 34px)/1.2 'Kalam', cursive;
 }
-.plansza:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 8px 8px 0 #35254f; }
-.plansza:focus-visible { outline: 4px solid #ff806d; outline-offset: 5px; }
+.plansza:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 8px 8px 0 #254f39; }
+.plansza:focus-visible { outline: 4px solid #ff6d7c; outline-offset: 5px; }
 .plansza:disabled { opacity: 1; cursor: default; }
 .plansza.czekanie {
   color: #fffdf5;
-  background: #d85b62;
-  border-color: #71323e;
-  box-shadow: 6px 6px 0 #71323e;
+  background: #d85b68;
+  border-color: #713238;
+  box-shadow: 6px 6px 0 #713238;
   cursor: pointer;
 }
 .plansza.teraz {
-  color: #173d31;
-  background: #79d3a6;
-  border-color: #245c46;
-  box-shadow: 6px 6px 0 #245c46;
+  color: #173d1d;
+  background: #79d388;
+  border-color: #245c2d;
+  box-shadow: 6px 6px 0 #245c2d;
   cursor: pointer;
   animation: sygnal-zielony .22s ease-out;
 }
 .plansza.falstart {
   color: #fff;
-  background: #d85b62;
-  border-color: #71323e;
-  box-shadow: 6px 6px 0 #71323e;
+  background: #d85b68;
+  border-color: #713238;
+  box-shadow: 6px 6px 0 #713238;
 }
 .plansza.rezultat {
-  color: #35254f;
-  background: #ded3ff;
-  border-color: #35254f;
+  color: #254f39;
+  background: #fff2d3;
+  border-color: #254f39;
 }
 @keyframes sygnal-zielony {
   from { transform: scale(.985); }
