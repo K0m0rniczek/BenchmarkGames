@@ -147,6 +147,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
   readonly roznice = signal<number[]>([]);
   readonly komunikat = signal('');
   readonly trybTestera = signal(false);
+  readonly restartToken = signal(0);
   readonly aktywny = computed(() => this.etapy()[this.indeks()] ?? null);
   readonly zakonczone = computed(() => this.etapy().length > 0 && this.etapy().every(g => g.ukonczona));
   readonly liczbaUkonczonych = computed(() => this.etapy().filter(g => g.ukonczona).length);
@@ -243,6 +244,7 @@ export class Wyzwanie implements OnInit, OnDestroy {
     this.etapy.update(lista => lista.map(gra => ({ ...gra, ukonczona: false })));
     this.indeks.set(0);
     this.zapisanoHistorie = false;
+    this.restartToken.update(v => v + 1);
     this.resetReakcji();
     this.komunikat.set(this.tl.t('Nie spełniono wymogu. Dzisiejsze wyzwanie zaczyna się od początku.'));
     this.zapisz();
