@@ -451,7 +451,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.czasInterval = setInterval(() => this.czasPozostaly.update(v => Math.max(0, v - 1)), 1000);
     this.timeout = setTimeout(() => {
       this.timeout = null;
-      this.zakoncz(this.punkty() > 0);
+      this.zakoncz(!this.trybWyzwania && this.punkty() > 0);
     }, sekundy * 1000);
   }
 
