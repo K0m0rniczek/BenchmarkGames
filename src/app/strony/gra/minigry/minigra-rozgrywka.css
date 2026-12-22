@@ -47,9 +47,8 @@
 .siatka-krecika button.pulapka{background:#ffe2dc;border:2px solid #c8796e;color:#a33f38}
 .skill-kolo{position:relative;display:block;box-sizing:border-box;width:280px;height:280px;margin:22px auto 12px;padding:0;border:4px solid #111318;border-radius:50%;background:#414750;box-shadow:inset 0 0 0 2px #69717a,0 4px 14px #1118;cursor:pointer;overflow:visible;touch-action:manipulation}
 .skill-grafika{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
-.skill-tor{stroke:#171a1f;stroke-width:13;opacity:1}
-.skill-strefa{stroke:#aab0b5;filter:drop-shadow(0 0 1px #111)}
-.skill-strefa-akcent{stroke:#f6f7f8;filter:drop-shadow(0 0 1px #111)}
+.skill-tor{stroke:#171a1f;stroke-width:8;opacity:1}
+.skill-strefa{stroke:#e5e8eb;filter:drop-shadow(0 0 1px #111)}
 .skill-wskazowka{stroke:#d21f25;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #111)}
 .skill-koncowka{fill:#e32128;stroke:#8d1016;stroke-width:1}
 .skill-srodek{fill:#17191d;stroke:#08090b;stroke-width:2}
@@ -81,6 +80,5 @@ html.motyw-ciemny .efekt-trafienia{color:#ffe5a0;text-shadow:0 1px #35254f}
 html.motyw-ciemny .tekst-wyzwania{background:#211c2a;border-color:#75658a;color:#f2edf8}
 html.motyw-ciemny .skill-kolo{background:#303640;border-color:#111318}
 html.motyw-ciemny .skill-tor{stroke:#171a1f;opacity:1}
-html.motyw-ciemny .skill-strefa{stroke:#aab0b5}
-html.motyw-ciemny .skill-strefa-akcent{stroke:#fff}
+html.motyw-ciemny .skill-strefa{stroke:#e5e8eb}
 html.motyw-ciemny .skill-wskazowka{stroke:#e32128}
