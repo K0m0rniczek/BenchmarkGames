@@ -232,5 +232,25 @@
       <div class="pusta-historia"><span>⌖</span><h3>{{ tl.t("Nie ma jeszcze wyników celności") }}</h3><p>{{ tl.t("Ukończ pierwszy trening, aby zapisać punkty, celność i najlepszą serię.") }}</p><a routerLink="/gra/trener-celnosci">{{ tl.t("Uruchom Trenera celności →") }}</a></div>
     }
   </section>
+  <section class="historia historia-wynikow">
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("MINIGRY") }}</p><h2>{{ tl.t("Historia pozostałych minigier") }}</h2></div><span class="licznik-historii">{{ ostatnieMinigry().length }} {{ tl.t('zapisów') }}</span></div>
+    @if (ostatnieMinigry().length > 0) {
+      <div class="tabela-przewijana"><table>
+        <thead><tr><th>{{ tl.t("Data") }}</th><th>{{ tl.t("Gra") }}</th><th>{{ tl.t("Punkty") }}</th><th>{{ tl.t("Status") }}</th></tr></thead>
+        <tbody>
+          @for (wynik of ostatnieMinigry(); track wynik.data + wynik.slug) {
+            <tr>
+              <td>{{ formatujDate(wynik.data) }}</td>
+              <td>{{ etykietaMinigry(wynik.slug) }}</td>
+              <td class="czas">{{ wynik.punkty }}</td>
+              <td>{{ tl.t(wynik.sukces ? "Ukończono" : "Nie udało się") }}</td>
+            </tr>
+          }
+        </tbody>
+      </table></div>
+    } @else {
+      <div class="pusta-historia"><span>✦</span><h3>{{ tl.t("Brak wyników z pozostałych minigier") }}</h3><p>{{ tl.t("Ukończ minigrę, a jej wynik pojawi się tutaj.") }}</p><a routerLink="/gry">{{ tl.t("Przejdź do katalogu gier →") }}</a></div>
+    }
+  </section>
   <p class="informacja-o-danych">{{ tl.t("Dane są przechowywane lokalnie w pamięci przeglądarki. Wyczyszczenie danych witryny może usunąć historię.") }}</p>
 </main>
