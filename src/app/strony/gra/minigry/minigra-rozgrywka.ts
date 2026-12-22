@@ -195,7 +195,7 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.stan.set('gra');
     if (this.wariant === 'stroop-szybko') {
       this.timeout = setTimeout(() => {
-        this.timeout = null; this.pudla.update(v => v + 1); this.nastepnyStroop(false);
+        this.timeout = null; this.nastepnyStroop(false);
       }, 1700);
     }
   }
@@ -360,7 +360,9 @@ export class MinigraRozgrywka implements OnChanges, OnDestroy {
     this.bledyPisania.set(bledy);
     if (wartosc.length === tekst.length) {
       const bezBledow = wartosc === this.tekstDoWpisania();
-      this.zakoncz(bezBledow || (this.wariant !== 'pisanie-bezbledne' && bledy <= 2));
+      const poprawnie = bezBledow || (this.wariant !== 'pisanie-bezbledne' && bledy <= 2);
+      this.punkty.set(poprawnie ? Math.max(100, 1000 - bledy * 100) : 0);
+      this.zakoncz(poprawnie);
     }
   }
 
