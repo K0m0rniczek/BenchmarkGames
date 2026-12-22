@@ -1504,7 +1504,7 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 'Na pierścieniu pojawią się dwie strefy trafienia.':'Two hit zones will appear on the ring.',
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'The pointer rotates in the opposite direction. Score 5 hits.',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'Accuracy, rhythm and focus help you achieve better results in every practice session.',
-'Spokojny rytm pomaga pisać szybko i dokładnie.':'A steady rhythm helps you type quickly and accurately.,'
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'A steady rhythm helps you type quickly and accurately.',
 'Czas':'Time',
 'MINIGRY':'MINI-GAMES',
 'Historia pozostałych minigier':'Other mini-game history',
@@ -1583,7 +1583,7 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 'Na pierścieniu pojawią się dwie strefy trafienia.':'Aparecerán dos zonas de acierto en el anillo.',
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'El indicador gira en sentido contrario. Acierta 5 veces.',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La precisión, el ritmo y la concentración ayudan a lograr mejores resultados en cada sesión.',
-'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un ritmo constante ayuda a escribir con rapidez y precisión.,'
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un ritmo constante ayuda a escribir con rapidez y precisión.',
 'Czas':'Tiempo',
 'MINIGRY':'MINIJUEGOS',
 'Historia pozostałych minigier':'Historial de otros minijuegos',
@@ -1681,7 +1681,7 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 'Na pierścieniu pojawią się dwie strefy trafienia.':'Deux zones de réussite apparaîtront sur l’anneau.',
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'L’aiguille tourne dans le sens inverse. Réussissez 5 fois.',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La précision, le rythme et la concentration aident à obtenir de meilleurs résultats à chaque séance.',
-'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un rythme régulier aide à écrire vite et précisément.,'
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un rythme régulier aide à écrire vite et précisément.',
 'Czas':'Temps',
 'MINIGRY':'MINI-JEUX',
 'Historia pozostałych minigier':'Historique des autres mini-jeux',
@@ -1777,7 +1777,7 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 'Na pierścieniu pojawią się dwie strefy trafienia.':'रिंग पर दो हिट क्षेत्र दिखाई देंगे।',
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'संकेतक विपरीत दिशा में घूमता है। 5 बार हिट करें।',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'सटीकता, लय और एकाग्रता हर अभ्यास में बेहतर परिणाम पाने में मदद करते हैं।',
-'Spokojny rytm pomaga pisać szybko i dokładnie.':'स्थिर लय तेज़ और सटीक टाइपिंग में मदद करती है।,'
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'स्थिर लय तेज़ और सटीक टाइपिंग में मदद करती है।',
 'Czas':'समय',
 'MINIGRY':'मिनी-गेम',
 'Historia pozostałych minigier':'अन्य मिनी-गेम का इतिहास',
@@ -1873,7 +1873,7 @@ const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
 'Na pierścieniu pojawią się dwie strefy trafienia.':'圆环上会出现两个命中区域。',
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'指针会反方向旋转。请命中5次。',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'准确性、节奏和专注有助于每次练习取得更好的成绩。',
-'Spokojny rytm pomaga pisać szybko i dokładnie.':'稳定的节奏有助于快速而准确地打字。,'
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'稳定的节奏有助于快速而准确地打字。',
 'Czas':'时间',
 'MINIGRY':'小游戏',
 'Historia pozostałych minigier':'其他小游戏记录',
