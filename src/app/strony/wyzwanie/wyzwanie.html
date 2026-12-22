@@ -43,27 +43,27 @@
         <p class="opis">{{ tl.t(gra.opis) }}</p>
         @if (gra.slug === 'czas-reakcji') {
           <div class="reakcja">
-            <div class="reakcja-info"><span>{{ tl.t("CEL") }}</span><strong>3,00 s</strong><small>{{ tl.t('tolerancja ±100 ms · 3 próby') }}</small></div>
+            <div class="reakcja-info"><span>{{ tl.t("CEL") }}</span><strong>{{ celSekundy() }} s</strong><small>{{ tl.t('tolerancja ±{tolerance} ms · {attempts} próby').replace('{tolerance}', tolerancja().toString()).replace('{attempts}', limitProb().toString()) }}</small></div>
             @if (stan() === 'czekaj') { <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">{{ tl.t("CZEKAJ NA ZIELONE...") }}</button> }
             @else if (stan() === 'gotowy') { <button class="pole-reakcji gotowy" type="button" aria-live="polite" (click)="kliknijPole()">{{ tl.t("KLIK!") }}</button> }
             @else if (stan() === 'falstart') { <div class="pole-reakcji falstart">{{ tl.t("ZA WCZEŚNIE!") }}</div> }
             @else if (stan() === 'wynik') { <div class="pole-reakcji wynik">{{ tl.t('RÓŻNICA') }}: {{ najlepszaRoznica() }} ms</div> }
             @else { <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ tl.t(proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?') }}</button> }
             <p class="komunikat">{{ tl.t(komunikat() || 'Kliknij, aby rozpocząć odliczanie. Nie klikaj, zanim pole zmieni kolor.') }}</p>
-            <div class="proby">{{ tl.t('PRÓBY') }}: <strong>{{ proby() }}/3</strong></div>
+            <div class="proby">{{ tl.t('PRÓBY') }}: <strong>{{ proby() }}/{{ limitProb() }}</strong></div>
             @if (stan() === 'wynik' || stan() === 'falstart') {
-              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ tl.t(proby() < 3 ? 'Następna próba' : (czyZaliczone() ? 'Zakończ wyzwanie' : 'Sprawdź wynik i zacznij od nowa')) }} →</button>
+              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ tl.t(proby() < limitProb() ? 'Następna próba' : (czyZaliczone() ? 'Zakończ wyzwanie' : 'Sprawdź wynik i zacznij od nowa')) }} →</button>
             }
           </div>
         } @else if (gra.slug === 'trener-celnosci') {
-          <app-trener-celnosci [trybWyzwania]="true" (zaliczono)="zakonczTrenerWyzwanie()"
-            (niezaliczono)="niezaliczTrenerWyzwanie()" />
+          <app-trener-celnosci [trybWyzwania]="true" [wariantWyzwania]="gra.wariant"
+            [wymaganeTrafienia]="gra.wymaganeTrafienia ?? 10"
+            [limitCzasuWyzwania]="gra.limitCzasu ?? 45"
+            [dopuszczalnePudla]="gra.dopuszczalnePudla ?? 2"
+            (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         } @else {
-          <div class="placeholder">
-            <span class="placeholder-ikona">✳</span><strong>{{ tl.t("[Minigierka jest w trakcie pracy]") }}</strong>
-            <p>{{ tl.t("Ta minigierka zostanie podłączona do Wyzwania dnia w kolejnej aktualizacji.") }}</p>
-            <button class="przycisk-dalej" type="button" (click)="pominWersjeRobocza()">{{ tl.t("Pomiń na czas prac →") }}</button>
-          </div>
+          <app-minigra-rozgrywka [slug]="gra.slug" [wariant]="gra.wariant" [trybWyzwania]="true"
+            (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         }
         @if (gra.ukonczona && !zakonczone()) {
           <div class="ukonczone-info">{{ tl.t("To wyzwanie zostało zaliczone.") }}</div>
