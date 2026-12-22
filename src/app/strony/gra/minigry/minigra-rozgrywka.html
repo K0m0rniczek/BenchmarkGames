@@ -120,7 +120,7 @@
             <path class="skill-strefa" [attr.d]="sciezkaStrefySkill(cel)" fill="none"
               [attr.stroke-width]="gruboscStrefySkill()" stroke-linecap="round"></path>
             <path class="skill-strefa-akcent" [attr.d]="sciezkaAkcentuSkill(cel)" fill="none"
-              [attr.stroke-width]="Math.max(4, gruboscStrefySkill() - 3)" stroke-linecap="round"></path>
+              [attr.stroke-width]="gruboscStrefySkill() - 3" stroke-linecap="round"></path>
           }
           <g [attr.transform]="'rotate(' + katWskazowki() + ' 140 140)'">
             <line class="skill-wskazowka" x1="140" y1="140" x2="140" y2="258"></line>
