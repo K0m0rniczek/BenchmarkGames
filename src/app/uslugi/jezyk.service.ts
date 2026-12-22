@@ -1628,6 +1628,66 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 };
 TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
 
+
+const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
+'Próba zręczności':'समय-प्रतिक्रिया चुनौती','Zatrzymaj obracający się wskaźnik w wyznaczonej strefie pierścienia.':'घूमते संकेतक को वृत्त के चिह्नित क्षेत्र में रोकें।',
+'Układanka 15':'15 पहेली','Ułóż ponumerowane kafelki w prawidłowej kolejności.':'संख्या वाले खानों को सही क्रम में लगाएँ।',
+'Sekwencja rytmu':'लय क्रम','Odtwórz sekwencję dźwięków i kliknięć.':'ध्वनियों और क्लिकों के क्रम को दोहराएँ।',
+'Unikaj przeszkód':'बाधाओं से बचें','Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.':'चलती बाधाओं की श्रृंखला से बचें और ध्यान बनाए रखें।',
+'MINIGRA / TRENING':'मिनी-गेम / अभ्यास','Gotowy na próbę?':'क्या आप तैयार हैं?','Rozpocznij grę':'खेल शुरू करें',
+'ZADANIE WYKONANE':'कार्य पूरा हुआ','PRÓBA NIEUDANA':'प्रयास असफल','Świetna robota!':'बहुत बढ़िया!',
+'Wynik zapisano w dzisiejszym wyzwaniu.':'आपका परिणाम आज की चुनौती में सहेज लिया गया है।','Zagraj ponownie':'फिर से खेलें','Runda':'राउंड',
+'Zapamiętaj podświetlone pola.':'हाइलाइट किए गए खानों को याद रखें।','Odtwórz układ, zaznaczając odpowiednie pola.':'सही खानों को चुनकर पैटर्न दोहराएँ।',
+'Pole':'खाना','Zaznacz pola, a potem sprawdź odpowiedź.':'खाने चुनें और फिर उत्तर जाँचें।','Sprawdź układ':'पैटर्न जाँचें',
+'Zapamiętaj ten ciąg':'इस क्रम को याद रखें','Wpisz zapamiętany ciąg cyfr.':'याद किया हुआ अंकों का क्रम लिखें।','Sprawdź ciąg':'क्रम जाँचें',
+'Wybierz treść słowa, nie kolor czcionki.':'शब्द चुनें, अक्षरों का रंग नहीं।','Wybierz kolor czcionki, ignorując treść słowa.':'शब्द को अनदेखा करके अक्षरों का रंग चुनें।',
+'Czerwony':'लाल','Niebieski':'नीला','Zielony':'हरा','Żółty':'पीला','Klikaj cel, gdy się pojawi. Nie trafiaj w pułapkę.':'लक्ष्य दिखते ही क्लिक करें। जाल पर क्लिक न करें।',
+'Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.':'जब संकेतक चिह्नित क्षेत्र में आए, तब बटन दबाएँ।','Zatrzymaj wskazówkę':'संकेतक रोकें','ZATRZYMAJ!':'रोकें!',
+'Zapamiętaj zdanie. Za chwilę zniknie.':'वाक्य याद रखें। यह जल्द ही गायब हो जाएगा।','Przepisz zdanie dokładnie tak, jak je zapamiętałeś.':'वाक्य को ठीक वैसे ही लिखें जैसे आपको याद है।',
+'Dopuszczalne pudła':'अनुमत चूक','Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.':'समय समाप्त होने से पहले आवश्यक लक्ष्यों को हिट करें। चूक की संख्या सीमित है।',
+'Trafiono wszystkie wymagane cele.':'सभी आवश्यक लक्ष्यों को हिट कर लिया गया।','Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.':'समय या चूक सीमा समाप्त होने से पहले पर्याप्त लक्ष्य हिट नहीं हुए।',
+'1. Traf w wymagane cele':'1. आवश्यक लक्ष्यों को हिट करें','2. Nie przekrocz limitu pudeł':'2. चूक सीमा पार न करें',
+'tolerancja ±{tolerance} ms · {attempts} próby':'सहनशीलता ±{tolerance} ms · {attempts} प्रयास','Świetnie! Trafiłeś w tolerancję ±{tolerance} ms.':'बहुत अच्छा! आपका परिणाम ±{tolerance} ms की सीमा में है।',
+'Zatrzymaj licznik jak najbliżej 3 sekund. Masz 3 próby, a tolerancja wynosi ±100 ms.':'टाइमर को 3 सेकंड के जितना करीब हो सके रोकें। आपके पास 3 प्रयास और ±100 ms की सीमा है।',
+'Cel to 2 sekundy. Masz 3 próby, a tolerancja wynosi ±120 ms.':'लक्ष्य 2 सेकंड है। आपके पास 3 प्रयास और ±120 ms की सीमा है।',
+'Cel to 4 sekundy. Masz tylko 2 próby, a tolerancja wynosi ±80 ms.':'लक्ष्य 4 सेकंड है। आपके पास केवल 2 प्रयास और ±80 ms की सीमा है।',
+'Kliknij przycisk, poczekaj na sygnał i zatrzymaj licznik blisko wskazanego czasu.':'बटन दबाएँ, संकेत की प्रतीक्षा करें और टाइमर को दिए गए समय के पास रोकें।',
+'Traf 10 celów, a każdy następny będzie mniejszy. Masz 45 sekund i możesz spudłować 2 razy.':'10 लक्ष्यों को हिट करें; हर अगला लक्ष्य छोटा होगा। आपके पास 45 सेकंड और 2 चूक हैं।',
+'Traf 8 małych celów w 35 sekund. Nie możesz spudłować ani razu.':'35 सेकंड में 8 छोटे लक्ष्य हिट करें। कोई चूक स्वीकार नहीं है।',
+'Traf 12 celów w 40 sekund. Możesz spudłować najwyżej 2 razy.':'40 सेकंड में 12 लक्ष्य हिट करें। अधिकतम 2 चूक की अनुमति है।',
+'Celuj w środek pojawiających się celów i pilnuj limitu czasu oraz pudeł.':'लक्ष्यों के केंद्र पर निशाना लगाएँ और समय व चूक सीमा पर ध्यान दें।',
+'Podgląd układu trwa tylko chwilę. Zapamiętaj pola w pół sekundy.':'पैटर्न बहुत थोड़ी देर दिखेगा। आधे सेकंड में खाने याद रखें।',
+'Po podglądzie wybierz lustrzane odbicie zapamiętanego układu.':'झलक के बाद याद किए गए पैटर्न का दर्पण प्रतिबिंब चुनें।',
+'Możesz popełnić jedną pomyłkę przy odtwarzaniu układu.':'पैटर्न दोहराते समय एक गलती की अनुमति है।',
+'Zapamiętaj podświetlone pola i odtwórz ich położenie.':'हाइलाइट किए गए खाने याद रखें और उनकी स्थिति दोहराएँ।',
+'Ciąg cyfr będzie widoczny krócej niż zwykle.':'अंकों का क्रम सामान्य से कम समय तक दिखेगा।',
+'Wpisz zapamiętany ciąg od końca do początku.':'याद किए गए क्रम को उल्टा लिखें।',
+'Zapamiętaj ciąg, w którym żadna cyfra się nie powtarza.':'ऐसा क्रम याद रखें जिसमें कोई अंक दोहराया न जाए।',
+'Zapamiętaj ciąg cyfr, zanim zniknie z ekranu.':'अंकों के गायब होने से पहले उन्हें याद करें।',
+'Na każdą odpowiedź masz mniej niż 2 sekundy.':'हर उत्तर के लिए 2 सेकंड से कम समय है।',
+'Tym razem wybieraj treść słowa, a nie kolor jego czcionki.':'इस बार अक्षरों के रंग के बजाय शब्द चुनें।',
+'Odpowiedz na 12 pytań. Możesz popełnić tylko jeden błąd.':'12 प्रश्नों के उत्तर दें। केवल एक गलती की अनुमति है।',
+'Wybieraj właściwą odpowiedź, ignorując rozpraszające informacje.':'ध्यान भटकाने वाली जानकारी को अनदेखा करके सही उत्तर चुनें।',
+'Przepisz zdanie bez żadnego błędu.':'वाक्य को बिना किसी गलती के लिखें।',
+'Przepisz dłuższe zdanie, zachowując dokładność.':'सटीकता बनाए रखते हुए लंबा वाक्य लिखें।',
+'Zapamiętaj zdanie. Po chwili zniknie i trzeba będzie wpisać je z pamięci.':'वाक्य याद करें। यह गायब हो जाएगा और आपको इसे स्मृति से लिखना होगा।',
+'Przepisz zdanie dokładnie i bez zbędnych przerw.':'वाक्य को सही ढंग से और बिना अनावश्यक रुकावट के लिखें।',
+'Znajdź pole o innym odcieniu pośród podobnych kolorów.':'मिलते-जुलते रंगों के बीच अलग शेड वाला खाना खोजें।',
+'Różnica odcienia jest bardzo niewielka. Pomyłka kończy próbę.':'रंग का अंतर बहुत छोटा है। एक गलती से प्रयास समाप्त हो जाएगा।',
+'Odmienne pole zmienia położenie. Obserwuj planszę.':'अलग रंग वाला खाना अपनी जगह बदलता है। बोर्ड पर ध्यान दें।',
+'Znajdź 8 odmiennych pól, zanim minie 12 sekund.':'12 सेकंड पूरे होने से पहले 8 अलग खाने खोजें।',
+'Klikaj pojawiający się cel, zanim zniknie, i omijaj pułapki.':'लक्ष्य गायब होने से पहले क्लिक करें और जाल से बचें।',
+'Cel znika bardzo szybko. Traf 10 razy w 15 sekund.':'लक्ष्य बहुत जल्दी गायब होता है। 15 सेकंड में 10 बार हिट करें।',
+'Na planszy pojawią się pułapki. Nie klikaj czerwonych pól.':'बोर्ड पर जाल दिखाई देंगे। लाल खानों पर क्लिक न करें।',
+'Zdobądź 14 trafień bez żadnej pomyłki.':'बिना गलती किए 14 हिट प्राप्त करें।',
+'Strefa trafienia jest bardzo wąska. Zdobądź 5 trafień.':'हिट क्षेत्र बहुत संकरा है। 5 हिट प्राप्त करें।',
+'Na pierścieniu pojawią się dwie strefy trafienia.':'रिंग पर दो हिट क्षेत्र दिखाई देंगे।',
+'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'संकेतक विपरीत दिशा में घूमता है। 5 बार हिट करें।',
+'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'सटीकता, लय और एकाग्रता हर अभ्यास में बेहतर परिणाम पाने में मदद करते हैं।',
+'Spokojny rytm pomaga pisać szybko i dokładnie.':'स्थिर लय तेज़ और सटीक टाइपिंग में मदद करती है।'
+};
+TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
+
 @Injectable({ providedIn: 'root' })
 export class JezykService {
   private readonly platformId = inject(PLATFORM_ID);
