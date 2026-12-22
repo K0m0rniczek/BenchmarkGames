@@ -11,12 +11,13 @@ html.motyw-ciemny app-root > router-outlet ~ :not(app-gra)::before { --platek: r
 
 /* Neonowe światełka na ramkach (bez minigier) */
 app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-gry:not(.odpalana), .losowa-minigra:not(.odpalana), .dolny-pasek, main.kartka, .naglowek-podstrony, .karta-katalogu, .historia, .kafelek-stat, .panel-glowny, .lista-panel, .ustawienia-sekcja, .stopka-podstrony) {
-  outline: 3px dashed transparent; outline-offset: -3px; animation: swiatelka 12s ease-in-out infinite;
+  /* kreski z outline leżą na pełnym pierścieniu z box-shadow, więc kolory idą na zmianę */
+  outline: 3px dashed transparent; outline-offset: 0; border-color: transparent !important; animation: swiatelka 12s ease-in-out infinite;
 }
 @keyframes swiatelka {
-  0%, 100% { outline-color: #ff3b4e; box-shadow: 0 0 12px #ff3b4e99; }
-  25% { outline-color: #ffc93c; box-shadow: 0 0 12px #ffc93c99; }
-  50% { outline-color: #2ee67a; box-shadow: 0 0 12px #2ee67a99; }
-  75% { outline-color: #3cc8ff; box-shadow: 0 0 12px #3cc8ff99; }
+  0%, 100% { outline-color: #ff3b4e; box-shadow: 0 0 0 3px #2ee67a, 0 0 14px 3px #ff3b4e88; }
+  25% { outline-color: #ffc93c; box-shadow: 0 0 0 3px #3cc8ff, 0 0 14px 3px #ffc93c88; }
+  50% { outline-color: #2ee67a; box-shadow: 0 0 0 3px #ff3b4e, 0 0 14px 3px #2ee67a88; }
+  75% { outline-color: #3cc8ff; box-shadow: 0 0 0 3px #ffc93c, 0 0 14px 3px #3cc8ff88; }
 }
 @media (prefers-reduced-motion: reduce) { app-root > router-outlet ~ :not(app-gra)::before, app-root > router-outlet ~ :not(app-gra) * { animation: none !important; } }
