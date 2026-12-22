@@ -1516,6 +1516,12 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 'Ukończ minigrę, a jej wynik pojawi się tutaj.':'Complete a mini-game and its result will appear here.',
 'Przejdź do katalogu gier →':'Go to the game library →',
 'Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.':'This mini-game is still in development. Its card remains in the library as a preview of a future mechanic.',
+'Zapamiętaj podświetlone pola i odtwórz ich układ.':'Memorise the highlighted squares and recreate the pattern.',
+'Wybierz odpowiedź zgodną z poleceniem, ignorując rozpraszające informacje.':'Choose the answer that follows the instruction while ignoring distractions.',
+'Znajdź jedno pole o innym odcieniu.':'Find the one tile with a different shade.',
+'Klikaj pojawiający się cel, zanim zniknie.':'Click the target before it disappears.',
+'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'Press at the right moment when the pointer reaches the marked zone.',
+'Przepisz krótki tekst możliwie szybko i dokładnie.':'Retype a short passage as quickly and accurately as possible.',
 };
 TLUMACZENIA.en = { ...(TLUMACZENIA.en ?? {}), ...TLUMACZENIA_MINIGIER_EN };
 
@@ -1606,6 +1612,12 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 'TA MINIGRA JEST W PRZYGOTOWANIU':'ESTE MINIJUEGO ESTÁ EN DESARROLLO',
 'Wyzwanie':'Desafío',
 "Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.":"Elige la longitud del texto y vuelve a escribirlo con rapidez y precisión. Cada carácter incorrecto cuenta, incluso si lo corriges con Retroceso.",
+'Zapamiętaj podświetlone pola i odtwórz ich układ.':'Memoriza las casillas iluminadas y reproduce el patrón.',
+'Wybierz odpowiedź zgodną z poleceniem, ignorując rozpraszające informacje.':'Elige la respuesta que sigue la instrucción e ignora las distracciones.',
+'Znajdź jedno pole o innym odcieniu.':'Encuentra la única casilla de otro tono.',
+'Klikaj pojawiający się cel, zanim zniknie.':'Haz clic en el objetivo antes de que desaparezca.',
+'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'Pulsa en el momento justo cuando el indicador llegue a la zona marcada.',
+'Przepisz krótki tekst możliwie szybko i dokładnie.':'Vuelve a escribir un texto breve con rapidez y precisión.',
 };
 TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
 
@@ -1694,6 +1706,12 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 'TA MINIGRA JEST W PRZYGOTOWANIU':'CE MINI-JEU EST EN COURS DE DÉVELOPPEMENT',
 'Wyzwanie':'Défi',
 'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / TEST',
+'Zapamiętaj podświetlone pola i odtwórz ich układ.':'Mémorisez les cases éclairées et reproduisez le motif.',
+'Wybierz odpowiedź zgodną z poleceniem, ignorując rozpraszające informacje.':'Choisissez la réponse correspondant à la consigne en ignorant les distractions.',
+'Znajdź jedno pole o innym odcieniu.':'Trouvez l’unique case d’une autre nuance.',
+'Klikaj pojawiający się cel, zanim zniknie.':'Cliquez sur la cible avant qu’elle ne disparaisse.',
+'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'Appuyez au bon moment lorsque l’aiguille atteint la zone marquée.',
+'Przepisz krótki tekst możliwie szybko i dokładnie.':'Recopiez un court texte aussi vite et précisément que possible.',
 };
 TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
 
@@ -1782,6 +1800,12 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 'TA MINIGRA JEST W PRZYGOTOWANIU':'यह मिनी-गेम अभी विकसित किया जा रहा है',
 'Wyzwanie':'चुनौती',
 'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / TEST',
+'Zapamiętaj podświetlone pola i odtwórz ich układ.':'हाइलाइट किए गए खाने याद रखें और पैटर्न दोहराएँ।',
+'Wybierz odpowiedź zgodną z poleceniem, ignorując rozpraszające informacje.':'ध्यान भटकाने वाली बातों को अनदेखा करके निर्देश के अनुसार उत्तर चुनें।',
+'Znajdź jedno pole o innym odcieniu.':'अलग शेड वाला एक खाना खोजें।',
+'Klikaj pojawiający się cel, zanim zniknie.':'लक्ष्य गायब होने से पहले उस पर क्लिक करें।',
+'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'संकेतक के चिह्नित क्षेत्र में पहुँचते ही सही समय पर बटन दबाएँ।',
+'Przepisz krótki tekst możliwie szybko i dokładnie.':'छोटे पाठ को तेज़ी और सटीकता से दोबारा लिखें।',
 };
 TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
 
@@ -1870,6 +1894,12 @@ const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
 'TA MINIGRA JEST W PRZYGOTOWANIU':'此小游戏仍在开发中',
 'Wyzwanie':'挑战',
 'BENCHMARKGAMES / TEST':'BENCHMARKGAMES / TEST',
+'Zapamiętaj podświetlone pola i odtwórz ich układ.':'记住亮起的方格并还原图案。',
+'Wybierz odpowiedź zgodną z poleceniem, ignorując rozpraszające informacje.':'忽略干扰信息，选择符合指令的答案。',
+'Znajdź jedno pole o innym odcieniu.':'找出唯一一个颜色不同的方格。',
+'Klikaj pojawiający się cel, zanim zniknie.':'在目标消失前点击它。',
+'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'指针进入标记区域时，在正确的时机按下按钮。',
+'Przepisz krótki tekst możliwie szybko i dokładnie.':'尽可能快速、准确地重新输入一段短文。',
 };
 TLUMACZENIA.zh = { ...(TLUMACZENIA.zh ?? {}), ...TLUMACZENIA_MINIGIER_ZH };
 
