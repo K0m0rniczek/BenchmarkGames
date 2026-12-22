@@ -2,7 +2,7 @@
   <header class="naglowek-gry">
     <p class="nadtytul">{{ tl.t(trybWyzwania ? 'WYZWANIE DNIA / PRECYZJA' : 'TRENING MYSZKI / 03') }}</p>
     <h1>{{ tl.t("Trener celności") }}</h1>
-    <p>{{ tl.t(trybWyzwania ? 'Traf 10 celów, które po każdym trafieniu stają się mniejsze. Masz 45 sekund i tylko 2 dozwolone pudła.' : 'Ćwicz szybkość i precyzję ruchów myszką. Trafiaj bliżej środka, buduj serie i porównuj wyniki kolejnych treningów.') }}</p>
+    <p>{{ tl.t(trybWyzwania ? 'Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.' : 'Ćwicz szybkość i precyzję ruchów myszką. Trafiaj bliżej środka, buduj serie i porównuj wyniki kolejnych treningów.') }}</p>
   </header>
 
   @if (stan() === 'start') {
@@ -23,8 +23,8 @@
       </div>
     } @else {
       <div class="zasady-wyzwania">
-        <strong>{{ tl.t("CEL: 10 TRAFIEŃ") }}</strong>
-        <span>{{ tl.t("45 sekund · 3. pudło kończy próbę") }}</span>
+        <strong>{{ tl.t("CEL") }}: {{ wymaganeTrafienia }}</strong>
+        <span>{{ limitCzasuWyzwania }} s · {{ tl.t("Dopuszczalne pudła") }}: {{ dopuszczalnePudla }}</span>
         <small>{{ tl.t("Po każdym trafieniu cel zmniejsza się, więc kolejne są trudniejsze.") }}</small>
       </div>
     }
@@ -47,10 +47,10 @@
     <div class="wyniki-biezace" [attr.aria-label]="tl.t('Bieżące statystyki')">
       <div><span>{{ tl.t("CZAS") }}</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
       <div><span>{{ tl.t("PUNKTY") }}</span><strong>{{ punkty() }}</strong></div>
-      <div><span>{{ tl.t("TRAFIENIA") }}</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / 10' : '' }}</strong></div>
+      <div><span>{{ tl.t("TRAFIENIA") }}</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / ' + wymaganeTrafienia : '' }}</strong></div>
       <div><span>{{ tl.t("CELNOŚĆ") }}</span><strong>{{ dokladnosc() }}%</strong></div>
       <div><span>{{ tl.t("SERIA") }}</span><strong>{{ seria() }}×</strong></div>
-      <div><span>{{ tl.t("PUDŁA") }}</span><strong>{{ pudla() }}{{ trybWyzwania ? ' / 2' : '' }}</strong></div>
+      <div><span>{{ tl.t("PUDŁA") }}</span><strong>{{ pudla() }}{{ trybWyzwania ? ' / ' + dopuszczalnePudla : '' }}</strong></div>
     </div>
 
     <p class="podpowiedz-planszy">{{ tl.t("Kliknięcie poza okręgiem liczy się jako pudło. Trafienie bliżej środka daje więcej punktów.") }}</p>
@@ -59,7 +59,7 @@
       <span class="wynik-znacznik">{{ tl.t(trybWyzwania ? (sukcesWyzwania() ? 'WYZWANIE ZALICZONE' : 'NIEUDANA PRÓBA') : 'TRENING ZAKOŃCZONY') }}</span>
       <h2>{{ tl.t(trybWyzwania ? (sukcesWyzwania() ? 'Świetna celność!' : 'Tym razem się nie udało') : 'Wynik treningu') }}</h2>
       @if (trybWyzwania) {
-        <p>{{ tl.t(sukcesWyzwania() ? 'Trafiono wszystkie 10 malejących celów.' : 'Nie udało się trafić 10 celów przed końcem czasu lub przed trzecim pudłem.') }}</p>
+        <p>{{ tl.t(sukcesWyzwania() ? 'Trafiono wszystkie wymagane cele.' : 'Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.') }}</p>
       }
       <div class="wynik-podsumowania">
         <div><strong>{{ punkty() }}</strong><span>{{ tl.t("Punkty") }}</span></div>
@@ -81,7 +81,7 @@
   }
   <div class="instrukcja">
     @if (trybWyzwania) {
-      <span>{{ tl.t("1. Traf w 10 celów") }}</span><span>{{ tl.t("2. Unikaj trzech pudeł") }}</span><span>{{ tl.t("3. Każdy cel jest mniejszy od poprzedniego") }}</span>
+      <span>{{ tl.t("1. Traf w wymagane cele") }}</span><span>{{ tl.t("2. Nie przekrocz limitu pudeł") }}</span><span>{{ tl.t("3. Każdy cel jest mniejszy od poprzedniego") }}</span>
     } @else {
       <span>{{ tl.t("1. Kliknij rozpoczęcie treningu") }}</span><span>{{ tl.t("2. Trafiaj w kolejne cele") }}</span><span>{{ tl.t("3. Celuj bliżej środka, aby zdobywać bonusy") }}</span>
     }
