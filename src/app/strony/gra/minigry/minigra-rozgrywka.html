@@ -118,11 +118,11 @@
           <circle class="skill-tor" cx="140" cy="140" r="90" fill="none"></circle>
           @for (cel of katyCelu(); track $index) {
             <path class="skill-strefa" [attr.d]="sciezkaStrefySkill(cel)" fill="none"
-              [attr.stroke-width]="gruboscStrefySkill" stroke-linecap="round"></path>
+              [attr.stroke-width]="gruboscStrefySkill()" stroke-linecap="round"></path>
           }
           <g [attr.transform]="'rotate(' + katWskazowki() + ' 140 140)'">
-            <line class="skill-wskazowka" x1="140" y1="140" x2="140" y2="50"></line>
-            <circle class="skill-koncowka" cx="140" cy="50" r="6"></circle>
+            <line class="skill-wskazowka" x1="140" y1="140" x2="140" y2="230"></line>
+            <circle class="skill-koncowka" cx="140" cy="230" r="6"></circle>
           </g>
           <circle class="skill-srodek" cx="140" cy="140" r="9"></circle>
         </svg>
