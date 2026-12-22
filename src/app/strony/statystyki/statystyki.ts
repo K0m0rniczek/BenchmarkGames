@@ -8,7 +8,6 @@ import { WyzwaniaService } from '../../uslugi/wyzwania.service';
 import type { TrybCelnosci } from '../../uslugi/wyniki.service';
 import { JezykService } from '../../uslugi/jezyk.service';
 import { WSZYSTKIE_GRY } from '../../dane/gry';
-import type { WynikMinigry } from '../../uslugi/wyniki.service';
 
 interface PunktWykresu {
   etykieta: string;
