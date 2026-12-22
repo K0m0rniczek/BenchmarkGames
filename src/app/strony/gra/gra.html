@@ -73,6 +73,8 @@
       }
       <div class="instrukcja"><span>{{ tl.t("1. Kliknij pole lub naciśnij spację") }}</span><span>{{ tl.t("2. Poczekaj na zielony kolor") }}</span><span>{{ tl.t("3. Zareaguj jak najszybciej") }}</span></div>
     </section>
+  } @else if (czyMinigraSpecjalna()) {
+    <app-minigra-rozgrywka [slug]="slug()" />
   } @else {
     <section class="obszar-gry niedostepna">
       <p class="nadtytul">{{ tl.t("BENCHMARKGAMES / TEST") }}</p><div class="symbol">✦</div><h1>{{ tl.t(nazwa()) }}</h1><p>{{ tl.t(opis()) }}</p>
