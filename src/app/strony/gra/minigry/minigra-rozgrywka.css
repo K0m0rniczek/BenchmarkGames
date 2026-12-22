@@ -20,7 +20,7 @@
 .wynik-minigry p{margin:0;color:#756e88;font:15px 'Patrick Hand',cursive}
 .pasek-postepu-minigry{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 auto 12px;padding:8px 11px;background:#eee7ff;border:1px dashed #bca9dc;border-radius:5px;color:#59437d;font:15px 'Patrick Hand',cursive}
 .instrukcja-minigry,.opis-zadania{margin:8px auto 13px;color:#756e88;font:16px 'Patrick Hand',cursive}
-.siatka-kwadratow{display:grid;width:min(560px,92vw);aspect-ratio:1;gap:clamp(2px,.55vw,8px);justify-content:center;margin:15px auto}
+.siatka-kwadratow{display:grid;width:min(420px,92vw);aspect-ratio:1;gap:clamp(2px,.55vw,8px);justify-content:center;margin:15px auto}
 .siatka-kwadratow button{min-width:0;width:100%;height:auto;aspect-ratio:1;border:1.5px dashed #a894c7;border-radius:clamp(2px,1vw,7px);background:#f2edf9;cursor:pointer;transition:background .12s,transform .12s}
 .siatka-kwadratow button:disabled{cursor:default}
 .siatka-kwadratow button.podswietlony{background:#f6d66b;border:2px solid #9a7a29;box-shadow:inset 0 0 0 5px #ffe9a2}
@@ -34,7 +34,7 @@
 .opcje-stroopa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:580px;margin:0 auto}
 .opcje-stroopa button{min-height:48px;padding:8px 5px;background:#fffefa;border:1.5px dashed #bca9dc;border-radius:6px;color:#59437d;font:16px 'Patrick Hand',cursive;cursor:pointer}
 .opcje-stroopa button:hover{background:#eee7ff;border-color:#7546c8}
-.siatka-kolorow{display:grid;width:min(560px,92vw);aspect-ratio:1;gap:clamp(2px,.55vw,8px);justify-content:center;margin:16px auto}
+.siatka-kolorow{display:grid;width:min(420px,92vw);aspect-ratio:1;gap:clamp(2px,.55vw,8px);justify-content:center;margin:16px auto}
 .siatka-kolorow button{min-width:0;width:100%;aspect-ratio:1;border:2px solid #fff;border-radius:clamp(2px,1vw,7px);box-shadow:0 1px 4px #35254f44;cursor:pointer}
 .siatka-krecika{display:grid;grid-template-columns:repeat(3,76px);gap:9px;justify-content:center;margin:16px auto}
 .siatka-krecika button{display:grid;place-items:center;width:76px;height:76px;border:1.5px dashed #bca9dc;border-radius:50%;background:#e8e1ef;color:#35254f;font:34px 'Fredoka',sans-serif;cursor:pointer}
