@@ -1523,6 +1523,7 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'Press at the right moment when the pointer reaches the marked zone.',
 'Przepisz krótki tekst możliwie szybko i dokładnie.':'Retype a short passage as quickly and accurately as possible.',
 'Zatrzymaj obracający się wskaźnik w wyznaczonej strefie.': 'Stop the rotating pointer inside the marked zone.',
+'Źródło mapy':'Map source',
 };
 TLUMACZENIA.en = { ...(TLUMACZENIA.en ?? {}), ...TLUMACZENIA_MINIGIER_EN };
 
@@ -1620,6 +1621,7 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'Pulsa en el momento justo cuando el indicador llegue a la zona marcada.',
 'Przepisz krótki tekst możliwie szybko i dokładnie.':'Vuelve a escribir un texto breve con rapidez y precisión.',
 'Zatrzymaj obracający się wskaźnik w wyznaczonej strefie.': 'Detén el indicador giratorio dentro de la zona marcada.',
+'Źródło mapy':'Fuente del mapa',
 };
 TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
 
@@ -1715,6 +1717,7 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'Appuyez au bon moment lorsque l’aiguille atteint la zone marquée.',
 'Przepisz krótki tekst możliwie szybko i dokładnie.':'Recopiez un court texte aussi vite et précisément que possible.',
 'Zatrzymaj obracający się wskaźnik w wyznaczonej strefie.': 'Arrêtez l’indicateur rotatif dans la zone marquée.',
+'Źródło mapy':'Source de la carte',
 };
 TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
 
@@ -1810,6 +1813,7 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'संकेतक के चिह्नित क्षेत्र में पहुँचते ही सही समय पर बटन दबाएँ।',
 'Przepisz krótki tekst możliwie szybko i dokładnie.':'छोटे पाठ को तेज़ी और सटीकता से दोबारा लिखें।',
 'Zatrzymaj obracający się wskaźnik w wyznaczonej strefie.': 'घूमते संकेतक को चिह्नित क्षेत्र में रोकें।',
+'Źródło mapy':'मानचित्र स्रोत',
 };
 TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
 
@@ -1905,6 +1909,7 @@ const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
 'Naciśnij w odpowiednim momencie, gdy wskaźnik znajdzie się w zaznaczonym polu.':'指针进入标记区域时，在正确的时机按下按钮。',
 'Przepisz krótki tekst możliwie szybko i dokładnie.':'尽可能快速、准确地重新输入一段短文。',
 'Zatrzymaj obracający się wskaźnik w wyznaczonej strefie.': '在指针转到标记区域时按下按钮。',
+'Źródło mapy':'地图来源',
 };
 TLUMACZENIA.zh = { ...(TLUMACZENIA.zh ?? {}), ...TLUMACZENIA_MINIGIER_ZH };
 
