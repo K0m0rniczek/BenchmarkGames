@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, inject, signal, computed } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WynikiService, type TrybCelnosci } from '../../../uslugi/wyniki.service';
 import { JezykService } from '../../../uslugi/jezyk.service';
@@ -12,7 +12,7 @@ type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
   templateUrl: './trener-celnosci.html',
   styleUrl: './trener-celnosci.css'
 })
-export class TrenerCelnosci implements OnDestroy {
+export class TrenerCelnosci implements OnChanges, OnDestroy {
   readonly tl = inject(JezykService);
   private readonly wynikiService = inject(WynikiService);
 
@@ -25,6 +25,7 @@ export class TrenerCelnosci implements OnDestroy {
   @Input() wymaganeTrafienia = 10;
   @Input() limitCzasuWyzwania = 45;
   @Input() dopuszczalnePudla = 2;
+  @Input() restartToken = 0;
   readonly tryb = signal<TrybCelnosci>('klasyczny');
   readonly stan = signal<StanTreningu>('start');
   readonly odliczanie = signal(3);
@@ -69,6 +70,13 @@ export class TrenerCelnosci implements OnDestroy {
   private sumaCzasowTrafien = 0;
   private zapisanoWynik = false;
   private wyslanoWynikWyzwania = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['restartToken'] || changes['restartToken'].firstChange) return;
+    this.wyczyscTimery();
+    this.wyczyscWynik();
+    this.stan.set('start');
+  }
 
   ngOnDestroy(): void {
     this.wyczyscTimery();
