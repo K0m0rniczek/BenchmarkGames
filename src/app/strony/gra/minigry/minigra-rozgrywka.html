@@ -59,7 +59,7 @@
       } @else {
         <p class="instrukcja-minigry">{{ tl.t('Wpisz zapamiętany ciąg cyfr.') }}</p>
         <input class="pole-odpowiedzi" inputmode="numeric" autocomplete="off" [value]="wpisanyCiag()"
-          (input)="wpisanyCiag.set($any($event.target).value)" [attr.maxlength]="ciagLiczb().length" />
+          (input)="wpisanyCiag.set($any($event.target).value)" [attr.maxlength]="ciagLiczb().length" [attr.aria-label]="tl.t('Wpisz zapamiętany ciąg cyfr.')" />
         <button type="button" class="przycisk-minigry" (click)="sprawdzLiczby()">{{ tl.t('Sprawdź ciąg') }}</button>
       }
     }
@@ -89,7 +89,7 @@
       <div class="siatka-krecika">
         @for (i of [0,1,2,3,4,5,6,7,8]; track i) {
           <button type="button" [class.krecik]="pozycjaKrecika() === i"
-            [class.pulapka]="pozycjaPulapki() === i" (click)="kliknijPoleKrecika(i)">
+            [class.pulapka]="pozycjaPulapki() === i" (click)="kliknijPoleKrecika(i)" [attr.aria-label]="tl.t('Pole') + ' ' + (i + 1)">
             @if (pozycjaKrecika() === i) { <span aria-hidden="true">●</span> }
             @else if (pozycjaPulapki() === i) { <span aria-hidden="true">✕</span> }
           </button>
@@ -116,7 +116,7 @@
       } @else {
         <p class="instrukcja-minigry">{{ tl.t('Przepisz zdanie dokładnie tak, jak je zapamiętałeś.') }}</p>
         @if (wariant !== 'pisanie-pamiec') { <div class="tekst-wyzwania">{{ tekstDoWpisania() }}</div> }
-        <input class="pole-odpowiedzi" [value]="wpisanyTekst()" (input)="aktualizujPisanie($event)" autocomplete="off" />
+        <input class="pole-odpowiedzi" [value]="wpisanyTekst()" (input)="aktualizujPisanie($event)" autocomplete="off" [attr.aria-label]="tl.t('Przepisz zdanie dokładnie tak, jak je zapamiętałeś.')" />
         <p class="podpis-bledu">{{ tl.t('Błędy') }}: {{ bledyPisania() }}</p>
       }
     }
