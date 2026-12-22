@@ -45,13 +45,16 @@
 @keyframes krecik-trafiony{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(.94)}}
 @keyframes licznik-trafienia{0%{opacity:0;transform:translateY(9px) scale(.7)}35%{opacity:1;transform:translateY(-3px) scale(1.12)}100%{opacity:0;transform:translateY(-13px) scale(.9)}}
 .siatka-krecika button.pulapka{background:#ffe2dc;border:2px solid #c8796e;color:#a33f38}
-.skill-kolo{position:relative;display:block;box-sizing:border-box;width:280px;height:280px;margin:22px auto 12px;padding:0;border:12px solid #d5c9e8;border-radius:50%;background:radial-gradient(circle,#fff 0 5%,#f4effa 5.5% 63%,#e4d8f1 64% 100%);box-shadow:inset 0 0 0 2px #a88ac9,0 3px 13px #35254f18;cursor:pointer;overflow:visible}
-.skill-grafika{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);overflow:visible;pointer-events:none}
-.skill-tor{stroke:#b9a9d0;stroke-width:22;opacity:.38}
-.skill-strefa{stroke:#65c996;filter:drop-shadow(0 0 5px #65c996)}
-.skill-wskazowka{stroke:#7546c8;stroke-width:4;stroke-linecap:round}
-.skill-koncowka{fill:#ff806d;stroke:#35254f;stroke-width:2}
-.skill-srodek{fill:#f6d66b;stroke:#35254f;stroke-width:2}
+.skill-kolo{position:relative;display:block;box-sizing:border-box;width:280px;height:280px;margin:22px auto 12px;padding:0;border:4px solid #111318;border-radius:50%;background:#414750;box-shadow:inset 0 0 0 2px #69717a,0 4px 14px #1118;cursor:pointer;overflow:visible;touch-action:manipulation}
+.skill-grafika{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
+.skill-tor{stroke:#171a1f;stroke-width:13;opacity:1}
+.skill-strefa{stroke:#aab0b5;filter:drop-shadow(0 0 1px #111)}
+.skill-strefa-akcent{stroke:#f6f7f8;filter:drop-shadow(0 0 1px #111)}
+.skill-wskazowka{stroke:#d21f25;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #111)}
+.skill-koncowka{fill:#e32128;stroke:#8d1016;stroke-width:1}
+.skill-srodek{fill:#17191d;stroke:#08090b;stroke-width:2}
+.skill-klawisz{fill:#090a0c;stroke:#777d83;stroke-width:1}
+.skill-tekst-klawisza{fill:#f6f6f6;font:700 13px Arial,sans-serif;pointer-events:none}
 .skill-przycisk{margin:0 auto}
 .tekst-wyzwania{max-width:620px;margin:14px auto;padding:16px;background:#fffef9;border:1.5px dashed #bca9dc;border-radius:6px;color:#35254f;font:18px/1.5 'Patrick Hand',cursive}
 .podpis-bledu{color:#a34843;font:14px 'Patrick Hand',cursive}
@@ -76,7 +79,8 @@ html.motyw-ciemny .siatka-krecika button.krecik{background:#285b48;border-color:
 html.motyw-ciemny .siatka-krecika button.trafiony{background:#71551c;border-color:#e8bc54}
 html.motyw-ciemny .efekt-trafienia{color:#ffe5a0;text-shadow:0 1px #35254f}
 html.motyw-ciemny .tekst-wyzwania{background:#211c2a;border-color:#75658a;color:#f2edf8}
-html.motyw-ciemny .skill-kolo{background:radial-gradient(circle,#211c2a 0 5%,#30283b 5.5% 63%,#45365a 64% 100%);border-color:#5b4b70}
-html.motyw-ciemny .skill-tor{stroke:#8b7b9d;opacity:.45}
-html.motyw-ciemny .skill-strefa{stroke:#83e0ae}
-html.motyw-ciemny .skill-wskazowka{stroke:#c3a3f2}
+html.motyw-ciemny .skill-kolo{background:#303640;border-color:#111318}
+html.motyw-ciemny .skill-tor{stroke:#171a1f;opacity:1}
+html.motyw-ciemny .skill-strefa{stroke:#aab0b5}
+html.motyw-ciemny .skill-strefa-akcent{stroke:#fff}
+html.motyw-ciemny .skill-wskazowka{stroke:#e32128}
