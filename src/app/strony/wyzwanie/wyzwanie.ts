@@ -204,13 +204,13 @@ export class Wyzwanie implements OnInit, OnDestroy {
       return;
     }
     if (this.czyZaliczone()) {
-      this.ukonczBiezace();
+      this.zakonczBiezace();
       return;
     }
     this.nieudanePodejscie();
   }
 
-  zakonczTrenerWyzwanie(): void { this.ukonczBiezace(); }
+  zakonczTrenerWyzwanie(): void { this.zakonczBiezace(); }
   niezaliczTrenerWyzwanie(): void { this.nieudanePodejscie(); }
   przejdzDalej(): void {
     this.indeks.update(v => v + 1);
