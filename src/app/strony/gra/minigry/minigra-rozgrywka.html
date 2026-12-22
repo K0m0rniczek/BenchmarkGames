@@ -26,11 +26,11 @@
     <div class="pasek-postepu-minigry">
       <span>{{ tl.t('Runda') }} {{ runda() + 1 }}</span>
       @if (slug === 'uderz-krecika') {
-        <span>{{ tl.t('Trafienia') }}: {{ trafieniaKrecika() }}@if (trybWyzwania) { /{{ wariant === 'krecik-seria' ? 14 : 10 }} }</span>
+        <span>{{ tl.t('Trafienia') }}: {{ trafieniaKrecika() }}{{ trybWyzwania ? ' /' + (wariant === 'krecik-seria' ? 14 : 10) : '' }}</span>
         @if (trybWyzwania) { <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span> }
         <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
       } @else if (slug === 'skill-check') {
-        <span>{{ tl.t('Trafienia') }}: {{ trafieniaSkill() }}@if (trybWyzwania) { /5 }</span>
+        <span>{{ tl.t('Trafienia') }}: {{ trafieniaSkill() }}{{ trybWyzwania ? ' /5' : '' }}</span>
         <span>{{ tl.t('Pudła') }}: {{ pudlaSkill() }}/3</span>
         <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
       } @else if (slug === 'test-stroopa') {
