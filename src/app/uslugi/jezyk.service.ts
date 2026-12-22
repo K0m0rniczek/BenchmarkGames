@@ -1491,7 +1491,7 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 'Przepisz dłuższe zdanie, zachowując dokładność.':'Retype a longer sentence while staying accurate.',
 'Zapamiętaj zdanie. Po chwili zniknie i trzeba będzie wpisać je z pamięci.':'Memorise the sentence. It will disappear, and you will need to type it from memory.',
 'Przepisz zdanie dokładnie i bez zbędnych przerw.':'Retype the sentence accurately and without unnecessary pauses.',
-'Przepisz zdanie dokładnie i bez zbędnych przerw.':'Retype the sentence accurately and without unnecessary pauses.',
+
 'Znajdź pole o innym odcieniu pośród podobnych kolorów.':'Find the tile with a different shade among similar colours.',
 'Różnica odcienia jest bardzo niewielka. Pomyłka kończy próbę.':'The shade difference is tiny. One mistake ends the attempt.',
 'Odmienne pole zmienia położenie. Obserwuj planszę.':'The odd tile changes position. Keep watching the board.',
@@ -1505,6 +1505,7 @@ const TLUMACZENIA_MINIGIER_EN: Record<string, string> = {
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'The pointer rotates in the opposite direction. Score 5 hits.',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'Accuracy, rhythm and focus help you achieve better results in every practice session.',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'A steady rhythm helps you type quickly and accurately.'
+'Czas':'Time',
 };
 TLUMACZENIA.en = { ...(TLUMACZENIA.en ?? {}), ...TLUMACZENIA_MINIGIER_EN };
 
@@ -1565,6 +1566,7 @@ const TLUMACZENIA_MINIGIER_ES: Record<string, string> = {
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'El indicador gira en sentido contrario. Acierta 5 veces.',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La precisión, el ritmo y la concentración ayudan a lograr mejores resultados en cada sesión.',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un ritmo constante ayuda a escribir con rapidez y precisión.'
+'Czas':'Tiempo',
 };
 TLUMACZENIA.es = { ...(TLUMACZENIA.es ?? {}), ...TLUMACZENIA_MINIGIER_ES };
 
@@ -1625,6 +1627,7 @@ const TLUMACZENIA_MINIGIER_FR: Record<string, string> = {
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'L’aiguille tourne dans le sens inverse. Réussissez 5 fois.',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'La précision, le rythme et la concentration aident à obtenir de meilleurs résultats à chaque séance.',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'Un rythme régulier aide à écrire vite et précisément.'
+'Czas':'Temps',
 };
 TLUMACZENIA.fr = { ...(TLUMACZENIA.fr ?? {}), ...TLUMACZENIA_MINIGIER_FR };
 
@@ -1685,6 +1688,7 @@ const TLUMACZENIA_MINIGIER_HI: Record<string, string> = {
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'संकेतक विपरीत दिशा में घूमता है। 5 बार हिट करें।',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'सटीकता, लय और एकाग्रता हर अभ्यास में बेहतर परिणाम पाने में मदद करते हैं।',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'स्थिर लय तेज़ और सटीक टाइपिंग में मदद करती है।'
+'Czas':'समय',
 };
 TLUMACZENIA.hi = { ...(TLUMACZENIA.hi ?? {}), ...TLUMACZENIA_MINIGIER_HI };
 
@@ -1745,6 +1749,7 @@ const TLUMACZENIA_MINIGIER_ZH: Record<string, string> = {
 'Wskaźnik obraca się w przeciwnym kierunku. Traf 5 razy.':'指针会反方向旋转。请命中5次。',
 'Dokładność, rytm i koncentracja pomagają osiągać lepsze wyniki podczas każdego treningu.':'准确性、节奏和专注有助于每次练习取得更好的成绩。',
 'Spokojny rytm pomaga pisać szybko i dokładnie.':'稳定的节奏有助于快速而准确地打字。'
+'Czas':'时间',
 };
 TLUMACZENIA.zh = { ...(TLUMACZENIA.zh ?? {}), ...TLUMACZENIA_MINIGIER_ZH };
 
