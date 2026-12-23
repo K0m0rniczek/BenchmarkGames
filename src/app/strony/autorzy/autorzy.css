@@ -1,0 +1,9 @@
+.ramka { border: 3px solid #6b9572; border-radius: 12px; padding: 12px; max-height: 560px; overflow-y: auto; }
+.autor { display: flex; gap: 18px; align-items: center; border: 2px dashed #6b9572; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+img, .puste { width: 88px; height: 88px; flex: 0 0 88px; border-radius: 50%; object-fit: cover; }
+.puste { border: 3px dashed #6b9572; box-sizing: border-box; }
+h2 { margin: 0; }
+b { color: #c8202f; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+p { line-height: 1.5; }
+.autor > div { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .autor { flex-direction: column; text-align: center; } }

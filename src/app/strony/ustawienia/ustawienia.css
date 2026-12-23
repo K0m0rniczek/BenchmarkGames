@@ -84,3 +84,6 @@ html.motyw-ciemny .kafelek-jezyka.aktywny{background:#325442;border-color:#90dcb
 html.motyw-ciemny .kafelek-jezyka small{color:#b6cec1}
 @media(max-width:700px){.mapa-jezykow-naglowek{align-items:flex-start;flex-direction:column}.mapa-jezykow-naglowek>small{text-align:left}.mapa-jezykow{min-height:145px}.znacznik-jezyka{width:34px;height:34px}.znacznik-jezyka span{font-size:19px}.kafelki-jezykow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.kafelki-jezykow{grid-template-columns:1fr}.podglad-jezyka{align-items:flex-start;flex-wrap:wrap}.jezyk-status{margin-left:auto}}
+.mapa-jezykow{aspect-ratio:1800 / 715;min-height:0}
+.sylwetka-swiata{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;padding:0;margin:0;transform:none}
+.znacznik-jezyka{width:30px;height:30px}.znacznik-jezyka span{font-size:17px}

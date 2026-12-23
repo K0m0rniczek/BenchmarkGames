@@ -4,13 +4,13 @@
       <div class="wpis">
         <div class="gora">
           <h3>{{ w.tytul }}</h3>
-          <button type="button" (click)="przelacz(w)" title="Zmień format daty">{{ data(w) }}</button>
+          <button type="button" (click)="przelacz(w)" [title]="tl.t('Zmień format daty')">{{ data(w) }}</button>
         </div>
         <p>{{ w.tresc }}</p>
         @if (w.link) {
-          <a [routerLink]="w.link">{{ w.linkTekst || 'Zobacz więcej' }} →</a>
+          <a [routerLink]="w.link">{{ w.linkTekst || tl.t('Zobacz więcej') }} →</a>
         }
       </div>
-    } @empty { <p>Brak aktualności.</p> }
+    } @empty { <p>{{ tl.t('Brak aktualności.') }}</p> }
   </div>
 </div>

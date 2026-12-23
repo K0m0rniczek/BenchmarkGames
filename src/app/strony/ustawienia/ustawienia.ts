@@ -16,8 +16,9 @@ export class Ustawienia {
   readonly opcjaPodgladu = computed(() => this.tl.opcje.find(opcja => opcja.kod === (this.podswietlonyJezyk() ?? this.tl.jezyk())) ?? this.tl.opcje[0]);
   // Przybliżone położenie państw na podkładzie mapy politycznej świata.
   readonly pozycjeMapy: Record<KodJezyka, { x: number; y: number }> = {
-    pl: { x: 56, y: 22 }, en: { x: 47, y: 19 }, es: { x: 47, y: 32 },
-    fr: { x: 52, y: 27 }, hi: { x: 71, y: 42 }, zh: { x: 79, y: 32 }
+    // x = (długość + 180) / 360, y = (85 - szerokość) / 143 — zgodnie z mapa-swiata.svg
+    pl: { x: 56.9, y: 21 }, en: { x: 47.8, y: 17.5 }, es: { x: 47.2, y: 35.7 },
+    fr: { x: 50.8, y: 26.6 }, hi: { x: 71.7, y: 44 }, zh: { x: 79.2, y: 35 }
   };
 
   podgladJezyka(kod: KodJezyka | null): void { this.podswietlonyJezyk.set(kod); }

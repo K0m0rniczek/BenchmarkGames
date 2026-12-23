@@ -21,7 +21,7 @@
       <small>{{ tl.t('Najedź na znacznik, aby zobaczyć język. Kliknij, aby go wybrać.') }}</small>
     </div>
     <div class="mapa-jezykow" [attr.aria-label]="tl.t('Wybierz język na mapie')">
-      <img class="sylwetka-swiata" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/BlankMap-World-Sovereign_Nations.svg" [alt]="tl.t('Mapa świata z granicami państw')" loading="lazy" decoding="async" />
+      <img class="sylwetka-swiata" src="mapa-swiata.svg" [alt]="tl.t('Mapa świata z granicami państw')" loading="lazy" decoding="async" />
       @for (opcja of tl.opcje; track opcja.kod) {
         <button type="button" class="znacznik-jezyka"
           [class.aktywny]="tl.jezyk() === opcja.kod"

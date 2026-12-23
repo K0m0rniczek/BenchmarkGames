@@ -1,4 +1,12 @@
 <app-nawigacja />
 <main class="kartka">
   <h1>{{ tl.t('Autorzy') }}</h1>
+  <div class="ramka">
+    @for (o of autorzy(); track o.nazwa) {
+      <div class="autor">
+        @if (o.zdjecie) { <img [src]="o.zdjecie" [alt]="o.nazwa"> } @else { <span class="puste" aria-hidden="true"></span> }
+        <div><h2>{{ o.nazwa }}</h2><b>{{ o.rola }}</b><p>{{ o.opis }}</p></div>
+      </div>
+    }
+  </div>
 </main>

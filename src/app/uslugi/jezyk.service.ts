@@ -1,5 +1,6 @@
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { TLUMACZENIA_SWIETA } from './tlumaczenia/swieta';
 import { TLUMACZENIA } from './tlumaczenia/podstawowe';
 import { UZUPELNIENIA } from './tlumaczenia/uzupelnienia';
 import { TLUMACZENIA_WIDOKOW } from './tlumaczenia/widokow';
@@ -38,7 +39,7 @@ export class JezykService {
 
   t(tekst: string): string {
     if (this.jezyk() === 'pl') return tekst;
-    return TLUMACZENIA[this.jezyk()]?.[tekst] ?? tekst;
+    return TLUMACZENIA_SWIETA[this.jezyk()]?.[tekst] ?? TLUMACZENIA[this.jezyk()]?.[tekst] ?? tekst;
   }
 
   locale(): string {
