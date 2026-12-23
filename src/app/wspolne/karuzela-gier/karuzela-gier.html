@@ -1,12 +1,13 @@
 <div class="kolo" (mouseenter)="wstrzymana = true" (mouseleave)="wstrzymana = false">
   <span class="wskaznik" aria-hidden="true">▼</span>
   @for (p of pola(); track $index) {
-    <a class="karta-karuzeli" [routerLink]="['/gra', p.gra.slug]" [style.left.%]="p.x" [style.top.%]="p.y" [style.--kolor]="p.gra.kolor" [class.wybrana]="wylosowana() && p.naGorze">
+    <a class="karta-karuzeli" [routerLink]="['/gra', p.gra.slug]" [style.--x]="p.x" [style.--z]="p.z" [style.z-index]="p.warstwa" [style.--kolor]="p.gra.kolor" [class.wybrana]="wylosowana() && p.naFroncie">
       <i class="snieg" aria-hidden="true"></i>
       <b>{{ p.gra.symbol }}</b>
       <strong>{{ tl.t(p.gra.nazwa) }}</strong>
     </a>
   }
+</div>
   <div class="srodek">
     <strong aria-live="polite">{{ losuje() ? '…' : tl.t(gornaGra().nazwa) }}</strong>
     <button type="button" (click)="losuj()" [disabled]="losuje()">🎲 {{ tl.t('Losuj grę') }}</button>
@@ -14,4 +15,3 @@
       <a [routerLink]="['/gra', gornaGra().slug]">{{ tl.t('Zagraj') }} →</a>
     }
   </div>
-</div>

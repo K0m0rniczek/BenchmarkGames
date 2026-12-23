@@ -7,7 +7,7 @@ import { JezykService } from '../../uslugi/jezyk.service';
 const POLA = 5;
 const KROK = 360 / POLA;
 const mod = (a: number, n: number) => ((a % n) + n) % n;
-// Pole zmienia grę, gdy przechodzi przez dół koła.
+// Pole zmienia grę, gdy przechodzi przez tył koła.
 const graNaPolu = (pole: number, kat: number) =>
   mod(pole + POLA * Math.floor((kat + pole * KROK + 180) / 360), WSZYSTKIE_GRY.length);
 
@@ -27,12 +27,13 @@ export class KaruzelaGier implements OnDestroy {
     const rad = stopnie * Math.PI / 180;
     return {
       gra: WSZYSTKIE_GRY[graNaPolu(pole, this.kat())],
-      x: 50 + 37 * Math.sin(rad),
-      y: 50 - 37 * Math.cos(rad),
-      naGorze: Math.abs(mod(stopnie + 180, 360) - 180) < KROK / 2
+      x: Math.sin(rad),
+      z: Math.cos(rad), // 1 = z przodu, -1 = z tyłu
+      warstwa: 20 + Math.round(Math.cos(rad) * 10),
+      naFroncie: Math.abs(mod(stopnie + 180, 360) - 180) < KROK / 2
     };
   }));
-  readonly gornaGra = computed(() => this.pola().find(p => p.naGorze)!.gra);
+  readonly gornaGra = computed(() => this.pola().find(p => p.naFroncie)!.gra);
 
   constructor() {
     this.klatka = requestAnimationFrame(this.kreci);
@@ -53,7 +54,7 @@ export class KaruzelaGier implements OnDestroy {
   losuj(): void {
     if (this.losuje()) return;
     const cel = Math.floor(Math.random() * WSZYSTKIE_GRY.length);
-    // Co najmniej 4 pełne obroty, potem pierwszy przystanek z wylosowaną grą na górze.
+    // Co najmniej 4 pełne obroty, potem pierwszy przystanek z wylosowaną grą z przodu.
     let s = Math.ceil(-this.kat() / KROK) + 4 * POLA;
     while (graNaPolu(mod(s, POLA), -s * KROK) !== cel) s++;
     const koniec = () => { this.losuje.set(false); this.wylosowana.set(true); };
