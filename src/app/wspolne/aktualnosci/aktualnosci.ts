@@ -1,4 +1,5 @@
-import { Component, OnDestroy, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, afterNextRender, signal, viewChild } from '@angular/core';
+import autoAnimate from '@formkit/auto-animate';
 import { RouterLink } from '@angular/router';
 
 interface Wpis { data: string; tytul: string; tresc: string; link?: string; linkTekst?: string; }
@@ -6,6 +7,10 @@ interface Wpis { data: string; tytul: string; tresc: string; link?: string; link
 @Component({ selector: 'app-aktualnosci', imports: [RouterLink], templateUrl: './aktualnosci.html', styleUrl: './aktualnosci.css' })
 export class Aktualnosci implements OnDestroy {
   readonly wpisy = signal<Wpis[]>([]);
+  private readonly lista = viewChild.required<ElementRef<HTMLElement>>('lista');
+  // AutoAnimate: nowe wpisy płynnie wsuwają się na listę.
+  private readonly plynnie = afterNextRender(() => autoAnimate(this.lista().nativeElement));
+
   private readonly slowne = signal(new Set<string>());
 
   data(w: Wpis): string {

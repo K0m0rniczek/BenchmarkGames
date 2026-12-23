@@ -1,8 +1,10 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal, ElementRef, afterNextRender } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MiniGra, WSZYSTKIE_GRY } from '../../dane/gry';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { Aktualnosci } from '../../wspolne/aktualnosci/aktualnosci';
+import confetti from 'canvas-confetti';
+import { animate, inView } from 'motion';
 import { JezykService } from '../../uslugi/jezyk.service';
 
 @Component({
@@ -12,6 +14,22 @@ import { JezykService } from '../../uslugi/jezyk.service';
   styleUrl: './glowna.css'
 })
 export class Glowna implements OnInit, OnDestroy {
+  private readonly strona = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  // Motion: sekcje wjeżdżają, gdy pojawią się na ekranie.
+  private readonly wjazd = afterNextRender(() => {
+    if (document.documentElement.classList.contains('ograniczone-animacje') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const el of this.strona.nativeElement.querySelectorAll<HTMLElement>('.hero, .sekcja-gier, .dolny-pasek, .aktualnosci')) {
+      inView(el, () => { animate(el, { opacity: [0, 1], y: [40, 0] }, { duration: 0.6 }); }, { amount: 0.15 });
+    }
+  });
+
+  // canvas-confetti: świąteczny wystrzał po kliknięciu życzeń.
+  swietuj(): void {
+    if (document.documentElement.classList.contains('ograniczone-animacje')) return;
+    confetti({ particleCount: 140, spread: 90, origin: { y: 0.3 }, colors: ['#c8202f', '#1f6b43', '#f4c542', '#ffffff'], disableForReducedMotion: true });
+  }
+
   readonly tl = inject(JezykService);
   readonly widoczneGry = signal<MiniGra[]>([]);
   readonly losowaMinigra = signal<MiniGra>(WSZYSTKIE_GRY[1]);
