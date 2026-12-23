@@ -9,3 +9,5 @@ p { margin: 8px 0 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 
 :host-context(html.motyw-ciemny) { color: #d5ddd6; }
 :host-context(html.motyw-ciemny) .wpis { background: #1b2420; border-color: #6b9572; }
 :host-context(html.motyw-ciemny) .ramka { background: #131a17; border-color: #6b9572; }
+a { display: inline-block; margin-top: 8px; color: #c8202f; font-weight: 700; }
+:host-context(html.motyw-ciemny) a { color: #ff8a93; }

@@ -7,6 +7,9 @@
           <button type="button" (click)="przelacz(w)" title="Zmień format daty">{{ data(w) }}</button>
         </div>
         <p>{{ w.tresc }}</p>
+        @if (w.link) {
+          <a [routerLink]="w.link">{{ w.linkTekst || 'Zobacz więcej' }} →</a>
+        }
       </div>
     } @empty { <p>Brak aktualności.</p> }
   </div>

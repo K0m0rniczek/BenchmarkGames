@@ -1,8 +1,9 @@
 import { Component, OnDestroy, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-interface Wpis { data: string; tytul: string; tresc: string; }
+interface Wpis { data: string; tytul: string; tresc: string; link?: string; linkTekst?: string; }
 
-@Component({ selector: 'app-aktualnosci', templateUrl: './aktualnosci.html', styleUrl: './aktualnosci.css' })
+@Component({ selector: 'app-aktualnosci', imports: [RouterLink], templateUrl: './aktualnosci.html', styleUrl: './aktualnosci.css' })
 export class Aktualnosci implements OnDestroy {
   readonly wpisy = signal<Wpis[]>([]);
   private readonly slowne = signal(new Set<string>());
