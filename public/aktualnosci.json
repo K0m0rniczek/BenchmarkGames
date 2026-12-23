@@ -2,11 +2,26 @@
   {
     "data": "2026-12-23",
     "tytul": "Świąteczny wystrój",
-    "tresc": "Nowe kolory, choinki, bałwanki, prezenty i śnieg.\nWesołych Świąt!"
+    "tresc": "Nowe kolory, choinki, bałwanki, prezenty i śnieg. Wesołych Świąt!"
   },
   {
     "data": "2026-12-23",
-    "tytul": "Strona Nowości",
-    "tresc": "Tutaj znajdziesz informacje o zmianach na stronie."
+    "tytul": "Ciekawostka: jak szybki jest Twój refleks?",
+    "tresc": "Według danych serwisu Human Benchmark mediana czasu reakcji to około 273 ms. Sprzęt też ma wpływ na wynik. Sprawdź się w teście Czas reakcji!"
+  },
+  {
+    "data": "2026-12-22",
+    "tytul": "Zmiany w minigrach",
+    "tresc": "Kary za pudła w Uderz krecika, natychmiastowa obsługa spacji, zwężający się łuk i przyspieszający wskaźnik w Próbie zręczności oraz odliczanie w teście różnicy kolorów."
+  },
+  {
+    "data": "2026-12-22",
+    "tytul": "Wyniki w statystykach",
+    "tresc": "Rezultaty nowych minigier zapisują się i pojawiają w historii wyników."
+  },
+  {
+    "data": "2026-12-22",
+    "tytul": "Więcej tłumaczeń",
+    "tresc": "Uzupełniliśmy tłumaczenia widoków i nowych minigier."
   }
 ]

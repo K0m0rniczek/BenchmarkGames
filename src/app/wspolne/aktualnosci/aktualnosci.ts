@@ -5,6 +5,21 @@ interface Wpis { data: string; tytul: string; tresc: string; }
 @Component({ selector: 'app-aktualnosci', templateUrl: './aktualnosci.html', styleUrl: './aktualnosci.css' })
 export class Aktualnosci implements OnDestroy {
   readonly wpisy = signal<Wpis[]>([]);
+  private readonly slowne = signal(new Set<string>());
+
+  data(w: Wpis): string {
+    if (!this.slowne().has(w.data + w.tytul)) return w.data.split('-').reverse().join('.');
+    return new Date(w.data).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  przelacz(w: Wpis): void {
+    this.slowne.update(stare => {
+      const nowe = new Set(stare), klucz = w.data + w.tytul;
+      if (!nowe.delete(klucz)) nowe.add(klucz);
+      return nowe;
+    });
+  }
+
   // Lista pobiera się na nowo co minutę, bez odświeżania strony.
   private readonly licznik = setInterval(() => this.pobierz(), 60_000);
 

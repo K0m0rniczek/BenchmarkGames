@@ -1,8 +1,13 @@
-<div class="lista">
-  @for (w of wpisy(); track w.data + w.tytul) {
-    <details>
-      <summary><span>{{ w.tytul }}</span><time [attr.datetime]="w.data">{{ w.data.split('-').reverse().join('.') }}</time></summary>
-      <p>{{ w.tresc }}</p>
-    </details>
-  } @empty { <p>Brak aktualności.</p> }
+<div class="ramka">
+  <div class="lista">
+    @for (w of wpisy(); track w.data + w.tytul) {
+      <div class="wpis">
+        <div class="gora">
+          <h3>{{ w.tytul }}</h3>
+          <button type="button" (click)="przelacz(w)" title="Zmień format daty">{{ data(w) }}</button>
+        </div>
+        <p>{{ w.tresc }}</p>
+      </div>
+    } @empty { <p>Brak aktualności.</p> }
+  </div>
 </div>
