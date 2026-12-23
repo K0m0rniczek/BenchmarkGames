@@ -1,38 +1,75 @@
-import { Component, ElementRef, OnDestroy, inject, signal, viewChild } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { animate } from 'motion';
 import { WSZYSTKIE_GRY } from '../../dane/gry';
 import { JezykService } from '../../uslugi/jezyk.service';
+
+const POLA = 5;
+const KROK = 360 / POLA;
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+// Pole zmienia grę, gdy przechodzi przez dół koła.
+const graNaPolu = (pole: number, kat: number) =>
+  mod(pole + POLA * Math.floor((kat + pole * KROK + 180) / 360), WSZYSTKIE_GRY.length);
 
 @Component({ selector: 'app-karuzela-gier', imports: [RouterLink], templateUrl: './karuzela-gier.html', styleUrl: './karuzela-gier.css' })
 export class KaruzelaGier implements OnDestroy {
   readonly tl = inject(JezykService);
-  readonly gry = WSZYSTKIE_GRY;
-  readonly wylosowana = signal('');
-  private readonly tasma = viewChild.required<ElementRef<HTMLElement>>('tasma');
+  private readonly kat = signal(0);
+  readonly losuje = signal(false);
+  readonly wylosowana = signal(false);
   wstrzymana = false;
-  private pauzaDo = 0;
-  private readonly zegar = setInterval(() => {
-    const spokoj = document.documentElement.classList.contains('ograniczone-animacje') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!spokoj && !this.wstrzymana && Date.now() > this.pauzaDo) this.przesun(1);
-  }, 3000);
+  private obrot?: ReturnType<typeof animate>;
+  private klatka = 0;
+  private poprzedni = 0;
 
-  // Po ostatniej karcie wraca na początek (i odwrotnie).
-  przesun(kierunek: 1 | -1): void {
-    const el = this.tasma().nativeElement;
-    const koniec = el.scrollWidth - el.clientWidth;
-    if (kierunek === 1 && el.scrollLeft >= koniec - 5) el.scrollTo({ left: 0, behavior: 'smooth' });
-    else if (kierunek === -1 && el.scrollLeft <= 5) el.scrollTo({ left: koniec, behavior: 'smooth' });
-    else el.scrollBy({ left: kierunek * 246, behavior: 'smooth' });
+  readonly pola = computed(() => Array.from({ length: POLA }, (_, pole) => {
+    const stopnie = this.kat() + pole * KROK;
+    const rad = stopnie * Math.PI / 180;
+    return {
+      gra: WSZYSTKIE_GRY[graNaPolu(pole, this.kat())],
+      x: 50 + 37 * Math.sin(rad),
+      y: 50 - 37 * Math.cos(rad),
+      naGorze: Math.abs(mod(stopnie + 180, 360) - 180) < KROK / 2
+    };
+  }));
+  readonly gornaGra = computed(() => this.pola().find(p => p.naGorze)!.gra);
+
+  constructor() {
+    this.klatka = requestAnimationFrame(this.kreci);
+  }
+
+  // Powolny obrót, dopóki nikt nie losuje ani nie celuje myszką.
+  private readonly kreci = (czas: number) => {
+    const dt = Math.min(czas - this.poprzedni, 50) / 1000;
+    this.poprzedni = czas;
+    if (!this.spokoj() && !this.wstrzymana && !this.losuje() && !this.wylosowana()) this.kat.update(k => k - 8 * dt);
+    this.klatka = requestAnimationFrame(this.kreci);
+  };
+
+  private spokoj(): boolean {
+    return document.documentElement.classList.contains('ograniczone-animacje') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   losuj(): void {
-    const i = Math.floor(Math.random() * this.gry.length);
-    const el = this.tasma().nativeElement;
-    const karta = el.children[i] as HTMLElement;
-    this.wylosowana.set(this.gry[i].slug);
-    this.pauzaDo = Date.now() + 8000;
-    el.scrollTo({ left: karta.offsetLeft - (el.clientWidth - karta.offsetWidth) / 2, behavior: 'smooth' });
+    if (this.losuje()) return;
+    const cel = Math.floor(Math.random() * WSZYSTKIE_GRY.length);
+    // Co najmniej 4 pełne obroty, potem pierwszy przystanek z wylosowaną grą na górze.
+    let s = Math.ceil(-this.kat() / KROK) + 4 * POLA;
+    while (graNaPolu(mod(s, POLA), -s * KROK) !== cel) s++;
+    const koniec = () => { this.losuje.set(false); this.wylosowana.set(true); };
+    this.wylosowana.set(false);
+    this.losuje.set(true);
+    if (this.spokoj()) { this.kat.set(-s * KROK); koniec(); return; }
+    this.obrot = animate(this.kat(), -s * KROK, {
+      duration: 6,
+      ease: [0.4, 0, 0.1, 1], // rozpędza się, potem długo hamuje
+      onUpdate: v => this.kat.set(v),
+      onComplete: () => { this.kat.set(-s * KROK); koniec(); }
+    });
   }
 
-  ngOnDestroy(): void { clearInterval(this.zegar); }
+  ngOnDestroy(): void {
+    cancelAnimationFrame(this.klatka);
+    this.obrot?.stop();
+  }
 }

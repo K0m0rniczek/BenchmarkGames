@@ -1,16 +1,17 @@
-<div class="tasma" #tasma (mouseenter)="wstrzymana = true" (mouseleave)="wstrzymana = false" (focusin)="wstrzymana = true" (focusout)="wstrzymana = false" (touchstart)="wstrzymana = true">
-  @for (gra of gry; track gra.slug) {
-    <a class="karta-karuzeli" [routerLink]="['/gra', gra.slug]" [style.--kolor]="gra.kolor" [class.wybrana]="wylosowana() === gra.slug">
+<div class="kolo" (mouseenter)="wstrzymana = true" (mouseleave)="wstrzymana = false">
+  <span class="wskaznik" aria-hidden="true">▼</span>
+  @for (p of pola(); track $index) {
+    <a class="karta-karuzeli" [routerLink]="['/gra', p.gra.slug]" [style.left.%]="p.x" [style.top.%]="p.y" [style.--kolor]="p.gra.kolor" [class.wybrana]="wylosowana() && p.naGorze">
       <i class="snieg" aria-hidden="true"></i>
-      <small>{{ tl.t(gra.kategoria) }}</small>
-      <b>{{ gra.symbol }}</b>
-      <strong>{{ tl.t(gra.nazwa) }}</strong>
-      <span>{{ tl.t(gra.opis) }}</span>
+      <b>{{ p.gra.symbol }}</b>
+      <strong>{{ tl.t(p.gra.nazwa) }}</strong>
     </a>
   }
-</div>
-<div class="sterowanie">
-  <button type="button" (click)="przesun(-1)" [attr.aria-label]="tl.t('Poprzednia')">←</button>
-  <button type="button" (click)="losuj()">🎲 {{ tl.t('Losuj grę') }}</button>
-  <button type="button" (click)="przesun(1)" [attr.aria-label]="tl.t('Następna')">→</button>
+  <div class="srodek">
+    <strong aria-live="polite">{{ losuje() ? '…' : tl.t(gornaGra().nazwa) }}</strong>
+    <button type="button" (click)="losuj()" [disabled]="losuje()">🎲 {{ tl.t('Losuj grę') }}</button>
+    @if (wylosowana()) {
+      <a [routerLink]="['/gra', gornaGra().slug]">{{ tl.t('Zagraj') }} →</a>
+    }
+  </div>
 </div>

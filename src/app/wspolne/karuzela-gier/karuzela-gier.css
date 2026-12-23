@@ -1,12 +1,16 @@
 :host { display: block; margin-top: 24px; }
-.tasma { position: relative; display: flex; gap: 16px; overflow-x: auto; padding: 18px 8px; scrollbar-width: none; }
-.karta-karuzeli { position: relative; flex: 0 0 230px; min-height: 230px; display: flex; flex-direction: column; gap: 8px; padding: 30px 18px 18px; box-sizing: border-box; background: #fffef9; color: #244031; text-decoration: none; border-radius: 6px 10px; transition: translate .25s, scale .25s; }
-.karta-karuzeli:hover, .karta-karuzeli:focus-visible { translate: 0 -8px; }
-.karta-karuzeli.wybrana { scale: 1.07; background: color-mix(in srgb, var(--kolor) 22%, #fffef9); }
-small { text-transform: uppercase; font-weight: 700; }
-b { font-size: 46px; line-height: 1.2; color: var(--kolor); }
-strong { font: 700 22px 'Kalam', cursive; }
-.sterowanie { display: flex; justify-content: center; gap: 12px; }
-button { padding: 8px 18px; border: 2px solid #244031; border-radius: 8px 12px; background: #fffef9; color: #244031; font: 700 17px 'Kalam', cursive; cursor: pointer; }
+.kolo { position: relative; width: min(640px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.kolo::before { content: ""; position: absolute; inset: 13%; border: 3px dashed #c8202f; border-radius: 50%; }
+.wskaznik { position: absolute; top: -18px; left: 50%; translate: -50% 0; z-index: 3; font-size: 32px; color: #c8202f; }
+.karta-karuzeli { position: absolute; translate: -50% -50%; width: 25%; aspect-ratio: 1; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; text-align: center; background: #fffef9; color: #244031; text-decoration: none; border-radius: 16px; transition: scale .3s; }
+.wybrana { scale: 1.15; background: color-mix(in srgb, var(--kolor) 25%, #fffef9); z-index: 1; }
+b { font-size: clamp(24px, 6vw, 44px); line-height: 1.1; color: var(--kolor); }
+.karta-karuzeli strong { font: 700 clamp(11px, 2.4vw, 17px) 'Kalam', cursive; }
+.srodek { position: absolute; inset: 31%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #244031; }
+.srodek strong { font: 700 clamp(15px, 3.6vw, 26px) 'Kalam', cursive; }
+button { padding: 8px 14px; border: 2px solid #244031; border-radius: 8px 12px; background: #fffef9; color: #244031; font: 700 clamp(13px, 2.6vw, 18px) 'Kalam', cursive; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; }
+.srodek a { color: #c8202f; font-weight: 700; }
 :host-context(html.motyw-ciemny) :is(.karta-karuzeli, button) { background: #1b2420; color: #d5ddd6; border-color: #6b9572; }
-:host-context(html.motyw-ciemny) .karta-karuzeli.wybrana { background: color-mix(in srgb, var(--kolor) 30%, #1b2420); }
+:host-context(html.motyw-ciemny) .wybrana { background: color-mix(in srgb, var(--kolor) 30%, #1b2420); }
+:host-context(html.motyw-ciemny) .srodek { color: #d5ddd6; }
