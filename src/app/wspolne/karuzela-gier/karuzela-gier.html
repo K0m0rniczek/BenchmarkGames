@@ -1,7 +1,7 @@
 <div class="kolo" (mouseenter)="wstrzymana = true" (mouseleave)="wstrzymana = false">
   <span class="wskaznik" aria-hidden="true">▼</span>
   @for (p of pola(); track $index) {
-    <a class="karta-karuzeli" [routerLink]="['/gra', p.gra.slug]" [style.--x]="p.x" [style.--z]="p.z" [style.z-index]="p.warstwa" [style.--kolor]="p.gra.kolor" [class.wybrana]="wylosowana() && p.naFroncie">
+    <a class="karta-karuzeli" [routerLink]="['/gra', p.gra.slug]" [style.--x]="p.x" [style.--z]="p.z" [style.z-index]="p.warstwa" [style.--s]="p.skala" [style.opacity]="p.widocznosc" [style.--kolor]="p.gra.kolor" [class.wybrana]="wylosowana() && p.naFroncie">
       <i class="snieg" aria-hidden="true"></i>
       <b>{{ p.gra.symbol }}</b>
       <strong>{{ tl.t(p.gra.nazwa) }}</strong>

@@ -1,10 +1,10 @@
 :host { display: block; margin-top: 32px; }
-.kolo { --r: min(350px, 35vw); position: relative; width: min(820px, 100%); height: clamp(280px, 50vw, 430px); margin: 0 auto; perspective: 1100px; }
-.kolo::before { content: ""; position: absolute; left: 50%; top: 66%; width: calc(var(--r) * 2.3); height: 26%; translate: -50% -50%; border: 3px dashed #c8202f; border-radius: 50%; background: radial-gradient(closest-side, rgb(36 64 49 / .18), transparent); }
-.wskaznik { position: absolute; top: -6px; left: 50%; translate: -50% 0; z-index: 40; font-size: 32px; color: #c8202f; }
-.karta-karuzeli { --s: 1; position: absolute; left: 50%; top: 48%; width: clamp(96px, 20vw, 160px); aspect-ratio: 5 / 6; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; text-align: center; background: #fffef9; color: #244031; text-decoration: none; border-radius: 16px; filter: brightness(calc(.86 + var(--z) * .14));
-  transform: translate(-50%, -50%) translate3d(calc(var(--x) * var(--r)), calc(var(--z) * clamp(30px, 7vw, 70px)), calc(var(--z) * var(--r) * .6)) rotateY(calc(var(--x) * 38deg)) scale(var(--s)); }
-.wybrana { --s: 1.1; background: color-mix(in srgb, var(--kolor) 25%, #fffef9); }
+.kolo { --r: min(350px, 35vw); position: relative; width: min(880px, 100%); height: clamp(280px, 46vw, 390px); margin: 0 auto; }
+.kolo::before { content: ""; position: absolute; left: 50%; top: 66%; width: calc(var(--r) * 2.2); height: 28%; translate: -50% -50%; border: 3px dashed #c8202f; border-radius: 50%; background: radial-gradient(closest-side, rgb(36 64 49 / .18), transparent); }
+.wskaznik { position: absolute; top: -6px; left: 50%; translate: -50% 0; z-index: 400; font-size: 32px; color: #c8202f; }
+.karta-karuzeli { position: absolute; left: 50%; top: 50%; width: clamp(96px, 21vw, 170px); aspect-ratio: 5 / 6; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; text-align: center; background: #fffef9; color: #244031; text-decoration: none; border-radius: 16px; transition: background-color .5s;
+  transform: translate(-50%, -50%) translate(calc(var(--x) * var(--r)), calc(var(--z) * clamp(30px, 6vw, 58px))) scale(var(--s)); }
+.wybrana { background: color-mix(in srgb, var(--kolor) 25%, #fffef9); }
 b { font-size: clamp(24px, 6vw, 44px); line-height: 1.1; color: var(--kolor); }
 .karta-karuzeli strong { font: 700 clamp(11px, 2.4vw, 17px) 'Kalam', cursive; }
 .srodek { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #244031; }

@@ -19,9 +19,6 @@ export class KaruzelaGier implements OnDestroy {
   readonly wylosowana = signal(false);
   wstrzymana = false;
   private obrot?: ReturnType<typeof animate>;
-  private klatka = 0;
-  private poprzedni = 0;
-
   readonly pola = computed(() => Array.from({ length: POLA }, (_, pole) => {
     const stopnie = this.kat() + pole * KROK;
     const rad = stopnie * Math.PI / 180;
@@ -29,23 +26,21 @@ export class KaruzelaGier implements OnDestroy {
       gra: WSZYSTKIE_GRY[graNaPolu(pole, this.kat())],
       x: Math.sin(rad),
       z: Math.cos(rad), // 1 = z przodu, -1 = z tyłu
-      warstwa: 20 + Math.round(Math.cos(rad) * 10),
+      warstwa: 200 + Math.round(Math.cos(rad) * 100),
+      skala: 0.8 + Math.cos(rad) * 0.2,
+      // Z tyłu karta znika, więc podmiana gry nie mignie.
+      widocznosc: Math.min(1, (Math.cos(rad) + 1) * 2.5),
       naFroncie: Math.abs(mod(stopnie + 180, 360) - 180) < KROK / 2
     };
   }));
   readonly gornaGra = computed(() => this.pola().find(p => p.naFroncie)!.gra);
 
-  constructor() {
-    this.klatka = requestAnimationFrame(this.kreci);
-  }
-
-  // Powolny obrót, dopóki nikt nie losuje ani nie celuje myszką.
-  private readonly kreci = (czas: number) => {
-    const dt = Math.min(czas - this.poprzedni, 50) / 1000;
-    this.poprzedni = czas;
-    if (!this.spokoj() && !this.wstrzymana && !this.losuje() && !this.wylosowana()) this.kat.update(k => k - 8 * dt);
-    this.klatka = requestAnimationFrame(this.kreci);
-  };
+  // Co chwilę płynnie przesuwa o jedno miejsce, więc jedna gra zawsze stoi z przodu.
+  private readonly zegar = setInterval(() => {
+    if (this.spokoj() || this.wstrzymana || this.losuje() || this.wylosowana()) return;
+    const cel = (Math.round(this.kat() / KROK) - 1) * KROK;
+    this.obrot = animate(this.kat(), cel, { duration: 1.2, ease: 'easeInOut', onUpdate: v => this.kat.set(v) });
+  }, 3000);
 
   private spokoj(): boolean {
     return document.documentElement.classList.contains('ograniczone-animacje') || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,6 +53,7 @@ export class KaruzelaGier implements OnDestroy {
     let s = Math.ceil(-this.kat() / KROK) + 4 * POLA;
     while (graNaPolu(mod(s, POLA), -s * KROK) !== cel) s++;
     const koniec = () => { this.losuje.set(false); this.wylosowana.set(true); };
+    this.obrot?.stop();
     this.wylosowana.set(false);
     this.losuje.set(true);
     if (this.spokoj()) { this.kat.set(-s * KROK); koniec(); return; }
@@ -70,7 +66,7 @@ export class KaruzelaGier implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    cancelAnimationFrame(this.klatka);
+    clearInterval(this.zegar);
     this.obrot?.stop();
   }
 }

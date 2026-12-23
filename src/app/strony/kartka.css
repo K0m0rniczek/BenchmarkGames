@@ -7,3 +7,8 @@ p { font-size: 18px; line-height: 32px; margin: 0; }
 /* Tryb ciemny: przygaszona kartka */
 :host-context(html.motyw-ciemny) main { color: #d5ddd6; background: linear-gradient(90deg, transparent 36px, rgb(220 90 100 / .35) 36px 38px, transparent 38px), repeating-linear-gradient(transparent 0 31px, rgb(140 180 230 / .1) 31px 32px), #1b2420; }
 :host-context(html.motyw-ciemny) h1 { color: #ff8a93; }
+
+details { border-bottom: 2px dashed #6b9572; padding: 10px 0; }
+summary { cursor: pointer; font: 700 20px 'Kalam', cursive; }
+a { color: #c8202f; font-weight: 700; }
+:host-context(html.motyw-ciemny) a { color: #ff8a93; }
