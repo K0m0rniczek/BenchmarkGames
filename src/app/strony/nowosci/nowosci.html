@@ -1,5 +1,16 @@
 <app-nawigacja />
 <main class="kartka">
   <h1>{{ tl.t('Nowości') }}</h1>
-  <app-aktualnosci />
+  <div class="ramka">
+    @for (w of wydania(); track w.wersja) {
+      <article class="wydanie">
+        <h2>{{ w.nazwa }}</h2>
+        <small>{{ w.wersja }}</small>
+        <h3>{{ tl.t('Nowości') }}:</h3>
+        <ul>
+          @for (log of w.logi; track $index) { <li>{{ log }}</li> } @empty { <li class="luka"></li> }
+        </ul>
+      </article>
+    }
+  </div>
 </main>

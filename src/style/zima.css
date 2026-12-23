@@ -15,3 +15,17 @@ app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-karuzeli, .doln
 
 /* Leżący śnieg */
 .snieg { position: absolute; z-index: 2; top: -5px; left: 4px; right: 4px; height: 26px; pointer-events: none; border-radius: 10px 14px 0 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%2726%27%3E%3Cpath%20fill%3D%27%23fff%27%20stroke%3D%27%23a9c8e4%27%20d%3D%27M-2%200H182V9C174%208%20172%2013%20165%2012S158%208%20150%2010%20146%2021%20142%2021%20139%2011%20132%2011%20122%2017%20112%2015%20100%208%2090%2010%2080%2014%2074%2013%2071%2025%2067%2025%2064%2013%2056%2012%2044%2017%2034%2014%2024%208%2018%2010%2014%2018%2011%2018%208%209-2%209Z%27/%3E%3C/svg%3E") repeat-x; filter: drop-shadow(0 2px 2px rgb(60 100 140 / .35)); }
+
+/* Przejście między stronami */
+::view-transition-old(root) { animation: strona-wychodzi .18s ease-in both; }
+::view-transition-new(root) { animation: strona-wchodzi .32s ease-out both; }
+@keyframes strona-wychodzi { to { opacity: 0; translate: -30px 0; } }
+@keyframes strona-wchodzi { from { opacity: 0; translate: 30px 0; } }
+html.ograniczone-animacje::view-transition-group(*), html.ograniczone-animacje::view-transition-old(*), html.ograniczone-animacje::view-transition-new(*) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* Wpisy z plików JSON wsuwają się, gdy tylko się pojawią */
+.wydanie, .autor { animation: wpis-wjezdza .5s ease-out both; }
+@keyframes wpis-wjezdza { from { opacity: 0; translate: -48px 0; } }
+html.ograniczone-animacje :is(.wydanie, .autor) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wydanie, .autor { animation: none; } }

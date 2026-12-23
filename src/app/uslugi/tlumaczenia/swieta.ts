@@ -21,7 +21,8 @@ export const TLUMACZENIA_SWIETA: Record<string, Record<string, string>> = {
   "Sprawdź, czy w Ustawieniach strony lub w systemie nie masz włączonego ograniczania animacji.": "Check whether reduced motion is on in the site settings or your system.",
   "Kontakt": "Contact",
   "Masz pytanie albo znalazłeś błąd?": "Have a question or found a bug?",
-  "Napisz zgłoszenie na GitHubie": "Open an issue on GitHub"
+  "Napisz zgłoszenie na GitHubie": "Open an issue on GitHub",
+  "Prace nad tą stroną trwają.": "This page is under construction."
  },
  "es": {
   "Nowości": "Novedades",
@@ -45,7 +46,8 @@ export const TLUMACZENIA_SWIETA: Record<string, Record<string, string>> = {
   "Sprawdź, czy w Ustawieniach strony lub w systemie nie masz włączonego ograniczania animacji.": "Comprueba si la reducción de movimiento está activada en el sitio o el sistema.",
   "Kontakt": "Contacto",
   "Masz pytanie albo znalazłeś błąd?": "¿Tienes una pregunta o has visto un error?",
-  "Napisz zgłoszenie na GitHubie": "Abre una incidencia en GitHub"
+  "Napisz zgłoszenie na GitHubie": "Abre una incidencia en GitHub",
+  "Prace nad tą stroną trwają.": "Estamos trabajando en esta página."
  },
  "fr": {
   "Nowości": "Actualités",
@@ -69,7 +71,8 @@ export const TLUMACZENIA_SWIETA: Record<string, Record<string, string>> = {
   "Sprawdź, czy w Ustawieniach strony lub w systemie nie masz włączonego ograniczania animacji.": "Vérifiez si la réduction des animations est activée sur le site ou le système.",
   "Kontakt": "Contact",
   "Masz pytanie albo znalazłeś błąd?": "Une question ou un bug ?",
-  "Napisz zgłoszenie na GitHubie": "Ouvrez un ticket sur GitHub"
+  "Napisz zgłoszenie na GitHubie": "Ouvrez un ticket sur GitHub",
+  "Prace nad tą stroną trwają.": "Cette page est en construction."
  },
  "hi": {
   "Nowości": "नया क्या है",
@@ -93,7 +96,8 @@ export const TLUMACZENIA_SWIETA: Record<string, Record<string, string>> = {
   "Sprawdź, czy w Ustawieniach strony lub w systemie nie masz włączonego ograniczania animacji.": "जाँचें कि साइट या सिस्टम में कम एनीमेशन चालू तो नहीं।",
   "Kontakt": "संपर्क",
   "Masz pytanie albo znalazłeś błąd?": "कोई सवाल है या गड़बड़ी मिली?",
-  "Napisz zgłoszenie na GitHubie": "GitHub पर रिपोर्ट करें"
+  "Napisz zgłoszenie na GitHubie": "GitHub पर रिपोर्ट करें",
+  "Prace nad tą stroną trwają.": "इस पेज पर काम चल रहा है।"
  },
  "zh": {
   "Nowości": "新消息",
@@ -117,6 +121,7 @@ export const TLUMACZENIA_SWIETA: Record<string, Record<string, string>> = {
   "Sprawdź, czy w Ustawieniach strony lub w systemie nie masz włączonego ograniczania animacji.": "请检查网站或系统是否开启了减少动画。",
   "Kontakt": "联系我们",
   "Masz pytanie albo znalazłeś błąd?": "有问题或发现了错误？",
-  "Napisz zgłoszenie na GitHubie": "在 GitHub 上提交问题"
+  "Napisz zgłoszenie na GitHubie": "在 GitHub 上提交问题",
+  "Prace nad tą stroną trwają.": "此页面正在建设中。"
  }
 };

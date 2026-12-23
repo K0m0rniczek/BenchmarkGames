@@ -1,0 +1,7 @@
+.ramka { border: 3px solid #6b9572; border-radius: 12px; padding: 12px; max-height: 620px; overflow-y: auto; }
+.wydanie { border: 2px dashed #6b9572; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; overflow-wrap: anywhere; }
+h2 { margin: 0; }
+small { font-size: 14px; opacity: .7; }
+h3 { font: 700 19px 'Kalam', cursive; margin: 14px 0 6px; }
+ul { margin: 0; padding-left: 22px; line-height: 1.8; }
+.luka { list-style: none; height: 90px; border-bottom: 2px dotted #6b9572; }
