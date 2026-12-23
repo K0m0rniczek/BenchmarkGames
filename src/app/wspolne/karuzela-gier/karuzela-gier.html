@@ -1,0 +1,16 @@
+<div class="tasma" #tasma (mouseenter)="wstrzymana = true" (mouseleave)="wstrzymana = false" (focusin)="wstrzymana = true" (focusout)="wstrzymana = false" (touchstart)="wstrzymana = true">
+  @for (gra of gry; track gra.slug) {
+    <a class="karta-karuzeli" [routerLink]="['/gra', gra.slug]" [style.--kolor]="gra.kolor" [class.wybrana]="wylosowana() === gra.slug">
+      <i class="snieg" aria-hidden="true"></i>
+      <small>{{ tl.t(gra.kategoria) }}</small>
+      <b>{{ gra.symbol }}</b>
+      <strong>{{ tl.t(gra.nazwa) }}</strong>
+      <span>{{ tl.t(gra.opis) }}</span>
+    </a>
+  }
+</div>
+<div class="sterowanie">
+  <button type="button" (click)="przesun(-1)" [attr.aria-label]="tl.t('Poprzednia')">←</button>
+  <button type="button" (click)="losuj()">🎲 {{ tl.t('Losuj grę') }}</button>
+  <button type="button" (click)="przesun(1)" [attr.aria-label]="tl.t('Następna')">→</button>
+</div>

@@ -33,51 +33,7 @@
       <a class="link-wszystkie" routerLink="/gry">{{ tl.t("Wszystkie gry") }} <span>→</span></a>
     </div>
 
-    <div class="siatka-gier" [class.zmienia-zestaw]="zmianaZestawu()" [attr.aria-label]="tl.t('Losowo wybrane gry')">
-      <svg class="dekoracje-gier" viewBox="0 0 1000 500" aria-hidden="true">
-        <path d="M22 110 Q70 45 118 105 T210 94" class="rysunek-fioletowy" />
-        <path d="M34 128 l18 -18 18 18 -18 18z" class="rysunek-koralowy" />
-        <path d="M770 22 q35 20 70 0 q-18 40 -52 44" class="rysunek-mietowy" />
-        <path d="M900 110 l9 22 23 2 -18 14 5 22 -19 -12 -20 12 6 -22 -18 -14 23 -2z" class="rysunek-zolty" />
-        <path d="M15 365 q42 -28 80 0 t80 0" class="rysunek-mietowy" />
-        <path d="M875 345 q35 -35 70 0 q-35 42 -70 0z" class="rysunek-fioletowy" />
-        <path d="M845 390 l15 -18 15 18 -15 18z" class="rysunek-koralowy" />
-        <path d="M480 12 q-28 25 0 50 q28 -25 0 -50z" class="rysunek-zolty" />
-        <path d="M460 82 q20 -22 40 0" class="rysunek-fioletowy" />
-      </svg>
-      @for (gra of widoczneGry(); track gra.slug; let i = $index) {
-        <button
-          type="button"
-          class="karta-gry"
-          [style.--kolor]="gra.kolor"
-          [class.odpalana]="uruchamianaGra() === gra.slug"
-          [disabled]="uruchamianaGra() !== null"
-          (click)="otworzGre(gra)"><i class="snieg" aria-hidden="true"></i>
-          <span class="karta-meta"><b>{{ tl.t(gra.kategoria) }}</b><i>↗</i></span>
-          <span class="karta-symbol">{{ gra.symbol }}</span>
-          <span class="karta-dol">
-            <strong>{{ tl.t(gra.nazwa) }}</strong>
-            <small>{{ tl.t(gra.opis) }}</small>
-          </span>
-          @if (!gra.gotowa) {
-            <span class="status-gry">{{ tl.t("Wkrótce") }}</span>
-          }
-        </button>
-      }
-
-      <button
-        type="button"
-        class="losowa-minigra"
-        [style.--kolor]="losowaMinigra().kolor"
-        [class.odpalana]="uruchamianaGra() === losowaMinigra().slug"
-        [disabled]="uruchamianaGra() !== null"
-        (click)="otworzGre(losowaMinigra())"><i class="snieg" aria-hidden="true"></i>
-        <small>{{ tl.t("LOSOWA MINIGRA") }}</small>
-        <strong>{{ tl.t(losowaMinigra().nazwa) }}</strong>
-        <span>{{ tl.t("Sprawdź się") }} <b>↗</b></span>
-      </button>
-    </div>
-
+    <app-karuzela-gier />
   </section>
 
   <section class="dolny-pasek"><i class="snieg" aria-hidden="true"></i>

@@ -1,7 +1,7 @@
 /* Spadający śnieg rysuje komponent app-snieg. */
 app-root > router-outlet ~ :not(app-gra) { display: block; position: relative; isolation: isolate; }
 /* Neonowe światełka na ramkach (bez minigier) */
-app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-gry:not(.odpalana), .losowa-minigra:not(.odpalana), .dolny-pasek, main.kartka, .naglowek-podstrony, .karta-katalogu, .historia, .kafelek-stat, .panel-glowny, .lista-panel, .ustawienia-sekcja, .stopka-podstrony) {
+app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-karuzeli, .dolny-pasek, main.kartka, .naglowek-podstrony, .karta-katalogu, .historia, .kafelek-stat, .panel-glowny, .lista-panel, .ustawienia-sekcja, .stopka-podstrony) {
   /* kreski z outline leżą na pełnym pierścieniu z box-shadow, więc kolory idą na zmianę */
   outline: 3px dashed transparent; outline-offset: 0; border-color: transparent !important; animation: swiatelka 12s ease-in-out infinite;
 }
@@ -12,3 +12,6 @@ app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-gry:not(.odpala
   75% { outline-color: #3cc8ff; box-shadow: 0 0 0 3px #ffc93c, 0 0 14px 3px #3cc8ff88; }
 }
 @media (prefers-reduced-motion: reduce) { app-root > router-outlet ~ :not(app-gra) * { animation: none !important; } }
+
+/* Leżący śnieg */
+.snieg { position: absolute; z-index: 2; top: -5px; left: 4px; right: 4px; height: 26px; pointer-events: none; border-radius: 10px 14px 0 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%2726%27%3E%3Cpath%20fill%3D%27%23fff%27%20stroke%3D%27%23a9c8e4%27%20d%3D%27M-2%200H182V9C174%208%20172%2013%20165%2012S158%208%20150%2010%20146%2021%20142%2021%20139%2011%20132%2011%20122%2017%20112%2015%20100%208%2090%2010%2080%2014%2074%2013%2071%2025%2067%2025%2064%2013%2056%2012%2044%2017%2034%2014%2024%208%2018%2010%2014%2018%2011%2018%208%209-2%209Z%27/%3E%3C/svg%3E") repeat-x; filter: drop-shadow(0 2px 2px rgb(60 100 140 / .35)); }

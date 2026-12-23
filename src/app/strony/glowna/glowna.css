@@ -32,22 +32,6 @@
 .link-wszystkie{color:#349360;text-decoration:none;font-size:12px;font-weight:1000}
 .link-wszystkie span{margin-left:8px;color:#ff6d7c}
 .link-wszystkie:hover{text-decoration:underline}
-.siatka-gier{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);grid-template-rows:164px 106px 164px;gap:14px 16px;max-width:930px;margin:29px auto 0}
-.karta-gry{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;padding:15px 17px 14px;background:#fffefe;border:2px solid #244031;border-radius:16px 13px 18px 12px;color:#244031;text-align:left;cursor:pointer;box-shadow:4px 4px 0 var(--kolor);transition:transform .18s,box-shadow .18s}
-.karta-gry:before{content:'';position:absolute;z-index:-1;width:95px;height:95px;right:13px;top:32px;background:color-mix(in srgb,var(--kolor) 20%,white);border:1.5px solid var(--kolor);border-radius:49% 51% 42% 58% / 54% 37% 63% 46%;transform:rotate(14deg)}
-.karta-gry:nth-child(1){grid-column:1;grid-row:1;transform:rotate(-1deg)}
-.karta-gry:nth-child(2){grid-column:3;grid-row:1;transform:rotate(1.2deg)}
-.karta-gry:nth-child(3){grid-column:1;grid-row:3;transform:rotate(.8deg)}
-.karta-gry:nth-child(4){grid-column:3;grid-row:3;transform:rotate(-1.1deg)}
-.karta-gry:hover{transform:translateY(-4px) rotate(0);box-shadow:7px 8px 0 var(--kolor)}
-.karta-gry:disabled,.losowa-minigra:disabled{cursor:default}
-.karta-meta{display:flex;justify-content:space-between;color:#5f7569;font-size:9px;font-weight:1000;letter-spacing:1.1px;text-transform:uppercase}
-.karta-meta i{font-size:18px;color:var(--kolor);font-style:normal}
-.karta-symbol{position:absolute;right:32px;top:49px;color:var(--kolor);font-family:'Fredoka',sans-serif;font-size:39px;line-height:1;font-weight:700}
-.karta-dol{position:relative;z-index:1;display:block;max-width:78%}
-.karta-dol strong,.karta-dol small{display:block}
-.karta-dol strong{font-family:'Fredoka',sans-serif;font-size:20px;line-height:1.1;font-weight:600}
-.karta-dol small{margin-top:5px;color:#5a7064;font-size:10px;line-height:1.35;font-weight:700}
 .status-gry{position:absolute;right:13px;bottom:14px;padding:5px 7px;background:#fffaef;border:1px solid #eee2c7;border-radius:7px;color:#538269;font-size:8px;font-weight:1000;text-transform:uppercase}
 .losowa-minigra{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;background:#ff6d7c;border:2px solid #244031;border-radius:17px 12px 18px 11px;color:#244031;text-align:center;cursor:pointer;box-shadow:4px 4px 0 #244031;transform:rotate(-1deg);transition:transform .15s,box-shadow .15s}
 .losowa-minigra:hover{transform:rotate(0) scale(1.045);box-shadow:6px 6px 0 #244031}
@@ -55,7 +39,6 @@
 .losowa-minigra strong{font-family:'Fredoka',sans-serif;font-size:17px;line-height:1.12;font-weight:600}
 .losowa-minigra>span{font-size:9px;color:#3a5b49;font-weight:900}
 .losowa-minigra>span b{margin-left:5px;color:#fff}
-.karta-gry.odpalana,.losowa-minigra.odpalana{transform:scale(.97);opacity:.65}
 .dopisek-losowania{margin:19px 0 0;text-align:center;color:#658373;font-size:10px;font-weight:700}
 .dolny-pasek{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:65px;padding:27px 30px;background:#c9eecf;border:2px solid #244031;border-radius:17px 12px 16px 12px;box-shadow:5px 5px 0 #244031}
 .dolny-pasek .nadtytul{margin-bottom:7px;color:#2e6a4a}
@@ -79,28 +62,15 @@
 .nadtytul{font-family:'Patrick Hand',cursive;letter-spacing:1.2px;text-transform:none;font-size:15px}
 .opis-hero,.karta-dol small,.dopisek-losowania,.dolny-pasek p:last-child{font-family:'Patrick Hand',cursive;font-size:15px}
 .przycisk-glowny,.link-prosty,.link-wszystkie,.karta-meta,.status-gry,.losowa-minigra small,.losowa-minigra>span{font-family:'Patrick Hand',cursive;font-size:14px}
-.karta-gry{background:rgba(255,254,249,.93);border-style:dashed;border-width:2px;border-radius:4px 8px 5px 7px;box-shadow:3px 3px 0 var(--kolor)}
-.karta-gry:before{border-style:dashed;opacity:.8}
 .karta-dnia{border-style:dashed;border-radius:5px 8px 4px 7px}
 .przycisk-glowny,.losowa-minigra,.dolny-pasek{border-style:dashed;border-radius:5px 7px 4px 8px}
 .stopka{border-top-style:dashed;font-family:'Patrick Hand',cursive}
 
 
 /* Odręczne dekoracje w tle siatki — nie wpływają na układ kafelków */
-.siatka-gier{position:relative;isolation:isolate}
-.dekoracje-gier{position:absolute;z-index:-1;inset:-38px -34px;width:calc(100% + 68px);height:calc(100% + 76px);overflow:visible;pointer-events:none}
-.dekoracje-gier path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 7;opacity:.78}
-.dekoracje-gier .rysunek-fioletowy{stroke:#41ba79}
-.dekoracje-gier .rysunek-koralowy{stroke:#f16b78}
-.dekoracje-gier .rysunek-mietowy{stroke:#62bc71}
-.dekoracje-gier .rysunek-zolty{stroke:#d9ae3d}
-.karta-gry,.losowa-minigra{z-index:1}
 .hero h1{font-size:clamp(62px,7vw,91px)}
 .naglowek-sekcji h2,.dolny-pasek h2{font-size:clamp(39px,4vw,45px)}
 .opis-hero,.karta-dol small,.dopisek-losowania,.dolny-pasek p:last-child{font-size:16px;line-height:1.55}
-.karta-dol strong{font-size:23px}
-.karta-dol small{font-size:13px}
-.karta-meta,.status-gry,.losowa-minigra small,.losowa-minigra>span,.przycisk-glowny,.link-prosty,.link-wszystkie{font-size:15px}
 @media(max-width:760px){.dekoracje-gier{inset:-20px -10px;width:calc(100% + 20px);height:calc(100% + 40px)}.karta-dol small{font-size:12px}.hero h1{font-size:64px}}
 
 
@@ -112,8 +82,6 @@
 
 
 /* Czytelniejsze przejście losowanych kart i link do statystyk */
-.siatka-gier{transition:opacity .28s ease,transform .28s ease}
-.siatka-gier.zmienia-zestaw{opacity:0;transform:translateY(9px) scale(.99);pointer-events:none}
 .dolny-pasek>a{font-family:'Patrick Hand',cursive;font-size:21px;font-weight:700}
 .dolny-pasek>a span{font-size:23px}
 @media(prefers-reduced-motion:reduce){.siatka-gier{transition:none}}
@@ -126,7 +94,6 @@
 
 .zyczenia { text-align: center; margin: 0 0 20px; color: #c8202f; font: 700 clamp(30px, 5vw, 48px) 'Kalam', cursive; }
 .losowa-minigra, .dolny-pasek { position: relative; }
-.snieg { position: absolute; z-index: 2; top: -5px; left: 4px; right: 4px; height: 26px; pointer-events: none; border-radius: 10px 14px 0 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%2726%27%3E%3Cpath%20fill%3D%27%23fff%27%20stroke%3D%27%23a9c8e4%27%20d%3D%27M-2%200H182V9C174%208%20172%2013%20165%2012S158%208%20150%2010%20146%2021%20142%2021%20139%2011%20132%2011%20122%2017%20112%2015%20100%208%2090%2010%2080%2014%2074%2013%2071%2025%2067%2025%2064%2013%2056%2012%2044%2017%2034%2014%2024%208%2018%2010%2014%2018%2011%2018%208%209-2%209Z%27/%3E%3C/svg%3E") repeat-x; filter: drop-shadow(0 2px 2px rgb(60 100 140 / .35)); }
 .aktualnosci { max-width: 1180px; margin: 40px auto; padding: 0 28px; }
 .aktualnosci h2 { font: 700 34px 'Kalam', cursive; }
 .zyczenia { display: block; margin-inline: auto; background: none; border: 0; cursor: pointer; transition: scale .2s; }
