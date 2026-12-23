@@ -2,11 +2,12 @@ import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MiniGra, WSZYSTKIE_GRY } from '../../dane/gry';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
+import { Aktualnosci } from '../../wspolne/aktualnosci/aktualnosci';
 import { JezykService } from '../../uslugi/jezyk.service';
 
 @Component({
   selector: 'app-glowna',
-  imports: [RouterLink, Nawigacja],
+  imports: [RouterLink, Nawigacja, Aktualnosci],
   templateUrl: './glowna.html',
   styleUrl: './glowna.css'
 })

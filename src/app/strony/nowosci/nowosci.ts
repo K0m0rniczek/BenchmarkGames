@@ -1,14 +1,9 @@
 import { Component, inject } from '@angular/core';
+import { Aktualnosci } from '../../wspolne/aktualnosci/aktualnosci';
 import { JezykService } from '../../uslugi/jezyk.service';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 
-@Component({ selector: 'app-nowosci', imports: [Nawigacja], templateUrl: './nowosci.html', styleUrl: './nowosci.css' })
+@Component({ selector: 'app-nowosci', imports: [Nawigacja, Aktualnosci], templateUrl: './nowosci.html', styleUrl: './nowosci.css' })
 export class Nowosci {
   readonly tl = inject(JezykService);
-  // Nowe wpisy dodawaj na górze listy.
-  readonly wpisy = [
-    { tytul: 'Świąteczny wystrój', opis: 'Nowe kolory, choinki, bałwanki, prezenty i śnieg.' },
-    { tytul: 'Strona Nowości', opis: 'Tutaj znajdziesz informacje o zmianach na stronie.' },
-    { tytul: 'Zeszytowa strona główna', opis: 'Linie i margines jak w szkolnym zeszycie.' }
-  ];
 }

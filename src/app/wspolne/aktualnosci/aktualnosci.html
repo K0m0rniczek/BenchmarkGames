@@ -1,0 +1,8 @@
+<div class="lista">
+  @for (w of wpisy(); track w.data + w.tytul) {
+    <details>
+      <summary><span>{{ w.tytul }}</span><time [attr.datetime]="w.data">{{ w.data.split('-').reverse().join('.') }}</time></summary>
+      <p>{{ w.tresc }}</p>
+    </details>
+  } @empty { <p>Brak aktualności.</p> }
+</div>

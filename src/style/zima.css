@@ -1,14 +1,5 @@
-/* Śnieg w tle: trzy warstwy płatków. Kafle mają wysokość dzielącą 600px, więc pętla nie przeskakuje. */
+/* Spadający śnieg rysuje komponent app-snieg. */
 app-root > router-outlet ~ :not(app-gra) { display: block; position: relative; isolation: isolate; }
-app-root > router-outlet ~ :not(app-gra)::before {
-  content: ""; --platek: #8fbbe0; opacity: .7; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(circle, var(--platek) 3px, transparent 4px), radial-gradient(circle, var(--platek) 2px, transparent 3px), radial-gradient(circle, var(--platek) 1.5px, transparent 2.5px);
-  background-size: 190px 200px, 130px 150px, 90px 100px;
-  animation: opady 18s linear infinite;
-}
-html.motyw-ciemny app-root > router-outlet ~ :not(app-gra)::before { --platek: rgb(255 255 255 / .75); }
-@keyframes opady { from { background-position: 0 0, 40px 20px, 20px 60px; } to { background-position: 0 600px, 40px 620px, 20px 660px; } }
-
 /* Neonowe światełka na ramkach (bez minigier) */
 app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-gry:not(.odpalana), .losowa-minigra:not(.odpalana), .dolny-pasek, main.kartka, .naglowek-podstrony, .karta-katalogu, .historia, .kafelek-stat, .panel-glowny, .lista-panel, .ustawienia-sekcja, .stopka-podstrony) {
   /* kreski z outline leżą na pełnym pierścieniu z box-shadow, więc kolory idą na zmianę */
@@ -20,4 +11,4 @@ app-root > router-outlet ~ :not(app-gra) :is(.karta-dnia, .karta-gry:not(.odpala
   50% { outline-color: #2ee67a; box-shadow: 0 0 0 3px #ff3b4e, 0 0 14px 3px #2ee67a88; }
   75% { outline-color: #3cc8ff; box-shadow: 0 0 0 3px #ffc93c, 0 0 14px 3px #3cc8ff88; }
 }
-@media (prefers-reduced-motion: reduce) { app-root > router-outlet ~ :not(app-gra)::before, app-root > router-outlet ~ :not(app-gra) * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { app-root > router-outlet ~ :not(app-gra) * { animation: none !important; } }

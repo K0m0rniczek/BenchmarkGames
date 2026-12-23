@@ -1,0 +1,8 @@
+:host { display: block; color: #244031; }
+.lista { max-height: 420px; overflow-y: auto; padding: 6px; }
+details { background: #fffef9; border: 2px dashed #244031; border-radius: 6px 10px; margin-bottom: 12px; }
+summary { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; cursor: pointer; font: 700 20px 'Kalam', cursive; }
+time { white-space: nowrap; font-size: 16px; opacity: .7; }
+p { margin: 0; padding: 0 18px 16px; white-space: pre-line; overflow-wrap: anywhere; font-size: 17px; }
+:host-context(html.motyw-ciemny) { color: #d5ddd6; }
+:host-context(html.motyw-ciemny) details { background: #1b2420; border-color: #6b9572; }
