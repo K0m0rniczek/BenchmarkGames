@@ -1,29 +1,16 @@
 [
+   {
+    "data": "2026-12-24",
+    "tytul": "Motywy",
+    "tresc": "Wpadłem na pomysł by zachować ten motyw świąteczny, i żeby dało się go zmieniać w następnych patchach\n planuje również dodać więcej motywów, więc przymykajcie na to oko",
+    "link": "",
+    "linkTekst": ""
+  },
   {
     "data": "2026-12-23",
-    "tytul": "Świąteczny wystrój",
-    "tresc": "Nowe kolory, choinki, bałwanki, prezenty i śnieg. Wesołych Świąt!",
+    "tytul": "v0.3.0 - Kilka nowości i Wesołych Świąt!",
+    "tresc": "Wesołych Świąt wszystkim! W tej wersji dodałem wszystkie pozostałe minigierki, jak i kilka drobnych poprawek i dodatków\n Pełny changelog:",
     "link": "/nowosci",
     "linkTekst": "Przejdź do Nowości"
-  },
-  {
-    "data": "2026-12-23",
-    "tytul": "Ciekawostka: jak szybki jest Twój refleks?",
-    "tresc": "Według danych serwisu Human Benchmark mediana czasu reakcji to około 273 ms. Sprzęt też ma wpływ na wynik. Sprawdź się w teście Czas reakcji!"
-  },
-  {
-    "data": "2026-12-22",
-    "tytul": "Zmiany w minigrach",
-    "tresc": "Kary za pudła w Uderz krecika, natychmiastowa obsługa spacji, zwężający się łuk i przyspieszający wskaźnik w Próbie zręczności oraz odliczanie w teście różnicy kolorów."
-  },
-  {
-    "data": "2026-12-22",
-    "tytul": "Wyniki w statystykach",
-    "tresc": "Rezultaty nowych minigier zapisują się i pojawiają w historii wyników."
-  },
-  {
-    "data": "2026-12-22",
-    "tytul": "Więcej tłumaczeń",
-    "tresc": "Uzupełniliśmy tłumaczenia widoków i nowych minigier."
   }
 ]
